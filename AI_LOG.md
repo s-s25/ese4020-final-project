@@ -10,3 +10,4 @@ One line per major step done with Claude Code (model: Claude Fable 5.1). Dates a
 - 11-06: Claude Code wrote src/check_lcd.py and found the DST-day artifact in LCDv2 (missing/duplicated hour at every station incl. PHX/HNL); verified with synoptic FM-12 hours that DATE is local standard time as documented.
 - 11-06: Claude Code wrote src/baseline_week_out.py, src/run_bootstrap.py, src/check_bts_times.py and the Makefile.
 - 11-06: Claude Code ran src.clean_bts (all proposal counts reproduced exactly), src.check_bts_times and src.write_timezones_md; timed single saga fits on fold 0 (ridge C=1: 539 s, lasso C=1: 159 s) and launched the 14-setting x 5-fold grid on the 1M subsample with 10 workers.
+- 11-06: Claude Code ran the week-out grid (42 min), fixed a 0/0 bug in the weighted average precision found by the bootstrap, ran src.run_bootstrap, src.make_figure and src.make_baseline_txt; launched the two-hours-out features (src.features_two_hours_out) and grid.

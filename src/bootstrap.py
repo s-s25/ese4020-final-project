@@ -50,7 +50,7 @@ class WeightedMetrics:
         pos, tot = self._group_sums(w)
         tp = np.cumsum(pos)
         n_pred = np.cumsum(tot)
-        precision = tp / n_pred
+        precision = np.divide(tp, n_pred, out=np.zeros_like(tp), where=n_pred > 0)  # unsampled groups
         recall = tp / tp[-1]
         d_recall = np.diff(np.r_[0.0, recall])
         return float(np.sum(d_recall * precision))

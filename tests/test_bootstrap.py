@@ -29,6 +29,16 @@ def test_weighted_metrics_match_sklearn_unweighted_and_weighted():
     assert abs(m.brier(w) - brier_score_loss(y, p, sample_weight=w)) < 1e-12
 
 
+def test_zero_weight_leading_group_gives_finite_ap():
+    _, y, p = _data()
+    m = WeightedMetrics(y, p)
+    w = np.ones(len(y))
+    w[p == p.max()] = 0          # the top-scored group gets no weight, as when its day is not resampled
+    ap = m.average_precision(w)
+    assert np.isfinite(ap)
+    assert abs(ap - average_precision_score(y[w > 0], p[w > 0])) < 1e-10
+
+
 def test_constant_scores_floor():
     _, y, _ = _data()
     m = WeightedMetrics(y, np.zeros(len(y)))

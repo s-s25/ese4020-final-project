@@ -1,0 +1,26 @@
+{
+ "2024": {
+  "n": 2349446,
+  "inbound_status_share": {
+   "airborne": 0.6059,
+   "landed": 0.2928,
+   "unknown": 0.0577,
+   "not_departed": 0.0437
+  },
+  "inbound_known_share": 0.9423353420338242,
+  "turn_sched_min_median": 71.0,
+  "n_duplicate_keys_in_full": 1
+ },
+ "2025": {
+  "n": 2319320,
+  "inbound_status_share": {
+   "airborne": 0.5958,
+   "landed": 0.3022,
+   "unknown": 0.06,
+   "not_departed": 0.042
+  },
+  "inbound_known_share": 0.9400035355190315,
+  "turn_sched_min_median": 73.0,
+  "n_duplicate_keys_in_full": 6
+ }
+}
