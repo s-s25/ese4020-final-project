@@ -30,7 +30,7 @@ def main() -> None:
     ax.text(xs[-1] + 0.38, fl["estimate"], "route-and-hour\nfloor (95% CI band)", va="center", ha="left",
             fontsize=8, color=GRAY)
     done = [pt for pt in POINTS if pt in res]
-    est = [res[pt]["day_bootstrap"]["logistic_week_out" if pt == "week_out" else "logistic"]["auc"] for pt in done]
+    est = [res[pt]["day_bootstrap"]["logistic"]["auc"] for pt in done]
     y = [e["estimate"] for e in est]
     lo = [e["estimate"] - e["ci_low"] for e in est]
     hi = [e["ci_high"] - e["estimate"] for e in est]

@@ -31,8 +31,14 @@ TWO_HOURS = pd.Timedelta(hours=2)
 MORNING_LOCAL_HOUR = 6
 
 
+# BTS airports missing from airportsdata (checked against the full 2024 file: only PBI).
+_TZ_OVERRIDES = {"PBI": "America/New_York"}  # Palm Beach International, Florida
+
+
 def airport_tz(iata: str) -> str:
     """IANA time-zone name for an airport, e.g. 'America/Chicago' for ORD."""
+    if iata in _TZ_OVERRIDES:
+        return _TZ_OVERRIDES[iata]
     return _AIRPORTS[iata]["tz"]
 
 
@@ -134,6 +140,17 @@ def cutoffs(flight_date, crs_dep: int, origin: str) -> dict[str, pd.Timestamp | 
             "two_hours_out": cutoff_two_hours_out(dep)}
 
 
+def is_before_cutoff(event_time, cutoff) -> np.ndarray | bool:
+    """Vectorised core of the rule: event strictly before cutoff. Both must be timezone-aware."""
+    for x, name in ((event_time, "event_time"), (cutoff, "cutoff")):
+        tz = getattr(x, "tz", None) or getattr(getattr(x, "dt", None), "tz", None) or getattr(x, "tzinfo", None)
+        if tz is None:
+            raise ValueError(f"{name} must be timezone-aware (UTC)")
+    if isinstance(event_time, (pd.Timestamp, dt.datetime)):
+        return bool(event_time < cutoff)
+    return np.asarray(event_time < cutoff)
+
+
 def before_cutoff(cutoff: pd.Timestamp | None, events: pd.DataFrame, time_col: str) -> pd.DataFrame:
     """THE cutoff rule: keep only events whose timestamp is strictly before the cutoff.
 
@@ -143,11 +160,7 @@ def before_cutoff(cutoff: pd.Timestamp | None, events: pd.DataFrame, time_col: s
     """
     if cutoff is None:
         return events.iloc[0:0]
-    if cutoff.tzinfo is None:
-        raise ValueError("cutoff must be timezone-aware (UTC)")
-    if events[time_col].dt.tz is None:
-        raise ValueError(f"events[{time_col!r}] must be timezone-aware")
-    return events[events[time_col] < cutoff]
+    return events[is_before_cutoff(events[time_col], cutoff)]
 
 
 def latest_before_cutoff(flights: pd.DataFrame, cutoff_col: str, events: pd.DataFrame, time_col: str,

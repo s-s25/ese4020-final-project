@@ -24,6 +24,11 @@ baseline:            ## week-out logistic baseline: CV grid, OOF predictions, fl
 bootstrap:           ## day-level bootstrap intervals -> results/baseline_week_out.json
 	$(PY) -m src.run_bootstrap 2>&1 | tee logs/bootstrap.log
 
+two_hours_out:       ## stretch: inbound-aircraft features, logistic grid and bootstrap at T-2h
+	$(PY) -m src.features_two_hours_out 2>&1 | tee logs/features_two_hours_out.log
+	$(PY) -m src.baseline_week_out --point two_hours_out --n-jobs 10 2>&1 | tee logs/baseline_two_hours_out.log
+	$(PY) -m src.run_bootstrap --point two_hours_out 2>&1 | tee logs/bootstrap_two_hours_out.log
+
 figure:              ## baseline.png
 	$(PY) -m src.make_figure
 

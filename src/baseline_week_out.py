@@ -1,10 +1,11 @@
-"""Week-out logistic baseline on the fixed 1-million-flight 2024 subsample.
+"""Logistic baseline on the fixed 1-million-flight 2024 subsample, at one prediction point.
 
 5-fold GroupKFold grouped by calendar week. Everything learned from data (one-hot vocabularies,
 Distance scaling, route-and-hour rates for the floor) is fit on the training folds only.
 
-Outputs: results/cv_grid.csv, results/oof_week_out.parquet, results/baseline_week_out_cv.json
-Usage:  python -m src.baseline_week_out [--time-only] [--n-sub N] [--n-jobs J]
+Outputs (week_out): results/cv_grid.csv, results/oof_week_out.parquet, results/baseline_week_out_cv.json
+Other points get the suffix _{point} on cv_grid and the same oof/cv names with that point.
+Usage:  python -m src.baseline_week_out [--point week_out|two_hours_out] [--time-only] [--n-sub N] [--n-jobs J]
 """
 import argparse
 import json
@@ -21,11 +22,15 @@ from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_s
 from sklearn.model_selection import GroupKFold
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from src.clean_bts import WEEK_OUT_FEATURES
 from src.config import PROCESSED, RESULTS, SEED, TRAIN_YEAR
 
 CAT = ["Reporting_Airline", "Origin", "Dest", "dep_hour", "DayOfWeek", "Month"]
 NUM = ["Distance"]
+POINTS = {
+    "week_out": {"table": "bts_core30_{year}.parquet", "cat": CAT, "num": NUM},
+    "two_hours_out": {"table": "feat_two_hours_out_{year}.parquet", "cat": CAT + ["inbound_status"],
+                      "num": NUM + ["turn_sched_min", "inbound_delay_so_far_min", "inbound_known"]},
+}
 N_FOLDS = 5
 N_SUB = 1_000_000
 C_GRID = np.logspace(-4, 2, 7)
@@ -33,10 +38,10 @@ PENALTIES = ["l2", "l1"]
 MAX_ITER = 2000
 
 
-def make_preprocessor() -> ColumnTransformer:
+def make_preprocessor(cat=CAT, num=NUM) -> ColumnTransformer:
     return ColumnTransformer([
-        ("cat", OneHotEncoder(handle_unknown="ignore", dtype=np.float32), CAT),
-        ("num", StandardScaler(), NUM),
+        ("cat", OneHotEncoder(handle_unknown="ignore", dtype=np.float32), cat),
+        ("num", StandardScaler(), num),
     ], sparse_threshold=1.0)
 
 
@@ -66,10 +71,15 @@ def main() -> None:
     ap.add_argument("--time-only", action="store_true", help="time one fit on one fold and exit")
     ap.add_argument("--n-sub", type=int, default=N_SUB)
     ap.add_argument("--n-jobs", type=int, default=7)
+    ap.add_argument("--point", choices=list(POINTS), default="week_out")
     args = ap.parse_args()
+    spec = POINTS[args.point]
+    cat, num = spec["cat"], spec["num"]
+    features = cat + num
+    suffix = "" if args.point == "week_out" else f"_{args.point}"
 
-    df = pd.read_parquet(PROCESSED / f"bts_core30_{TRAIN_YEAR}.parquet",
-                         columns=WEEK_OUT_FEATURES + ["y", "FlightDate", "week"])
+    df = pd.read_parquet(PROCESSED / spec["table"].format(year=TRAIN_YEAR),
+                         columns=features + ["y", "FlightDate", "week"])
     sub = df.sample(n=args.n_sub, random_state=SEED).reset_index(drop=True)
     del df
     print(f"subsample: {len(sub):,} rows, seed {SEED}, delay rate {sub['y'].mean():.4f}", flush=True)
@@ -79,7 +89,7 @@ def main() -> None:
     fold_info = []
     prepped = []
     for k, (tr, va) in enumerate(folds):
-        pre = make_preprocessor().fit(sub.iloc[tr])        # fit on the training fold only
+        pre = make_preprocessor(cat, num).fit(sub.iloc[tr])  # fit on the training fold only
         Xtr, Xva = pre.transform(sub.iloc[tr]), pre.transform(sub.iloc[va])
         prepped.append((Xtr, sub["y"].to_numpy()[tr], Xva))
         wk_tr, wk_va = set(sub["week"].iloc[tr]), set(sub["week"].iloc[va])
@@ -120,7 +130,7 @@ def main() -> None:
         grid[f"auc_fold{k}"] = grid.apply(
             lambda r: per_fold[(per_fold.penalty == r.penalty) & (per_fold.C == r.C) & (per_fold.fold == k)]["auc"].iloc[0], axis=1)
     grid = grid.sort_values("mean_auc", ascending=False).reset_index(drop=True)
-    grid.to_csv(RESULTS / "cv_grid.csv", index=False)
+    grid.to_csv(RESULTS / f"cv_grid{suffix}.csv", index=False)
     print(grid[["penalty", "C", "mean_auc", "sd_auc", "se_auc", "convergence_warnings", "mean_fit_seconds"]].to_string(), flush=True)
 
     best = grid.iloc[0]
@@ -140,7 +150,7 @@ def main() -> None:
     for k, (_, va) in enumerate(folds):
         fold_col[va] = k
     oof["fold"] = fold_col
-    oof.to_parquet(RESULTS / "oof_week_out.parquet", index=False)
+    oof.to_parquet(RESULTS / f"oof_{args.point}.parquet", index=False)
 
     def scores(pp):
         return {"auc": float(roc_auc_score(y, pp)), "ap": float(average_precision_score(y, pp)),
@@ -151,7 +161,7 @@ def main() -> None:
         "train_year": TRAIN_YEAR, "seed": SEED, "n_subsample": int(len(sub)),
         "subsample_delay_rate": float(y.mean()), "n_folds": N_FOLDS, "group": "ISO calendar week",
         "cv_splitter": "sklearn GroupKFold(n_splits=5), shuffle=False (deterministic)",
-        "folds": fold_info, "features": WEEK_OUT_FEATURES, "n_inputs": len(WEEK_OUT_FEATURES),
+        "point": args.point, "folds": fold_info, "features": features, "n_inputs": len(features),
         "grid": {"penalty": PENALTIES, "C": [float(c) for c in C_GRID], "n_settings": len(PENALTIES) * len(C_GRID)},
         "solver": "saga", "max_iter": MAX_ITER, "grid_wall_seconds": grid_seconds, "n_jobs": args.n_jobs,
         "total_convergence_warnings": int(grid["convergence_warnings"].sum()),
@@ -162,13 +172,13 @@ def main() -> None:
         "gap_best_minus_second_auc": float(grid.iloc[0]["mean_auc"] - grid.iloc[1]["mean_auc"]),
         "gap_best_minus_worst_auc": float(grid.iloc[0]["mean_auc"] - grid.iloc[-1]["mean_auc"]),
         "n_settings_within_one_se_of_best": int((grid["mean_auc"] >= best["mean_auc"] - best["se_auc"]).sum()),
-        "oof_metrics": {"logistic_week_out": scores(p), "floor_route_hour": scores(p_rh),
+        "oof_metrics": {"logistic": scores(p), "floor_route_hour": scores(p_rh),
                         "floor_always_on_time": scores(p_ontime)},
         "floor_route_hour_unseen_share": float(np.mean([
             (~sub.iloc[va].set_index(["Origin", "Dest", "dep_hour"]).index.isin(
                 sub.iloc[tr].set_index(["Origin", "Dest", "dep_hour"]).index)).mean() for tr, va in folds])),
     }
-    with open(RESULTS / "baseline_week_out_cv.json", "w") as f:
+    with open(RESULTS / f"baseline_{args.point}_cv.json", "w") as f:
         json.dump(info, f, indent=1)
     print(json.dumps(info["chosen"], indent=1)); print(json.dumps(info["oof_metrics"], indent=1))
     print(f"DONE in {time.time() - t0:.0f}s", flush=True)

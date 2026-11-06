@@ -21,9 +21,9 @@ def main() -> None:
     y24, y25 = ds["years"]["2024"], ds["years"]["2025"]
     ch = cv["chosen"]
     db = bw["day_bootstrap"]
-    lg, rh, ot = db["logistic_week_out"], db["floor_route_hour"], db["floor_always_on_time"]
+    lg, rh, ot = db["logistic"], db["floor_route_hour"], db["floor_always_on_time"]
     gap = bw["paired_gaps"]["logistic_minus_route_hour_floor_auc"]
-    naive = bw["naive_flight_bootstrap_for_comparison"]["logistic_week_out_auc"]
+    naive = bw["naive_flight_bootstrap_for_comparison"]["logistic_auc"]
     ratio = bw["naive_flight_bootstrap_for_comparison"]["width_ratio_day_over_flight"]
     pen_name = {"l2": "ridge (l2)", "l1": "lasso (l1)"}[ch["penalty"]]
     repo = REPO_URL_FILE.read_text().strip() if REPO_URL_FILE.exists() else "[FILL IN: repo link]"
