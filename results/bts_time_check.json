@@ -1,0 +1,57 @@
+{
+ "n": 2349446,
+ "crs_dep_2400": 1,
+ "dep_time_2400": 409,
+ "crs_arr_2400": 0,
+ "arr_time_2400": 1379,
+ "dep_clock_matches_sched_plus_delay_pct": 99.9991,
+ "dep_clock_matches_on_dst_days_pct": 99.9772,
+ "n_flights_on_dst_days": 13141,
+ "arr_clock_matches_sched_plus_delay_pct": 99.9651,
+ "arr_clock_matches_on_dst_days_pct": 97.2224,
+ "scheduled_block_hours_min": 0.3,
+ "scheduled_block_hours_max": 11.833333333333334,
+ "scheduled_block_hours_median": 2.7333333333333334,
+ "flights_crossing_midnight_utc_rollover": 132800,
+ "implied_speed_mph_p1": 132.0,
+ "implied_speed_mph_p99": 477.95918367346934,
+ "n_implied_speed_over_700mph": 16,
+ "n_block_under_30min": 7,
+ "dep_mismatch_examples": [
+  {
+   "FlightDate": "2024-03-10",
+   "Origin": "DEN",
+   "CRSDepTime": "146",
+   "DepDelay": "449.0",
+   "DepTime": "915.0"
+  },
+  {
+   "FlightDate": "2024-03-09",
+   "Origin": "ATL",
+   "CRSDepTime": "1909",
+   "DepDelay": "1146.0",
+   "DepTime": "1415.0"
+  },
+  {
+   "FlightDate": "2024-03-09",
+   "Origin": "JFK",
+   "CRSDepTime": "2150",
+   "DepDelay": "494.0",
+   "DepTime": "604.0"
+  },
+  {
+   "FlightDate": "2024-03-09",
+   "Origin": "BOS",
+   "CRSDepTime": "1501",
+   "DepDelay": "949.0",
+   "DepTime": "650.0"
+  },
+  {
+   "FlightDate": "2024-03-09",
+   "Origin": "JFK",
+   "CRSDepTime": "2000",
+   "DepDelay": "567.0",
+   "DepTime": "527.0"
+  }
+ ]
+}

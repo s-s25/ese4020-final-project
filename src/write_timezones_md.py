@@ -26,6 +26,8 @@ def main() -> None:
         f"- Scheduled departure in UTC + DepDelay, read back on the origin clock, equals DepTime for {bts['dep_clock_matches_sched_plus_delay_pct']}% of flights",
         f"  ({bts['dep_clock_matches_on_dst_days_pct']}% of the {bts['n_flights_on_dst_days']:,} flights on the two daylight-saving changeover days). Arrival: {bts['arr_clock_matches_sched_plus_delay_pct']}%",
         f"  ({bts['arr_clock_matches_on_dst_days_pct']}% on changeover days). So actual times are the same local clock as the schedule, and DepDelay/ArrDelay are the safe way to place actual events in UTC.",
+        "- The few mismatches are flights whose delay spans the 02:00 changeover (e.g. DEN 01:46 scheduled, DepDelay 449, DepTime 09:15 on",
+        "  2024-03-10): BTS delays are clock differences, so across the spring-forward hour they overstate elapsed time by 60 min. Two nights a year; we accept it.",
         f"- Scheduled block time from the UTC conversion: min {bts['scheduled_block_hours_min']:.2f} h, median {bts['scheduled_block_hours_median']:.2f} h, max {bts['scheduled_block_hours_max']:.2f} h;",
         f"  {bts['flights_crossing_midnight_utc_rollover']:,} flights have a scheduled arrival clock time earlier than departure in UTC and roll to the next day (red-eyes).",
         f"  Implied speed 1st-99th percentile {bts['implied_speed_mph_p1']:.0f}-{bts['implied_speed_mph_p99']:.0f} mph; {bts['n_implied_speed_over_700mph']} flights over 700 mph, {bts['n_block_under_30min']} with block under 30 min.",
