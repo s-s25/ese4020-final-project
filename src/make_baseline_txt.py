@@ -43,7 +43,7 @@ def main() -> None:
         two_txt = (f" Stretch, BTS only: adding scheduled turn time and the inbound plane's status and delay at T-2h via the cutoff function "
                    f"({t2['cv']['n_inputs']} inputs; {100*f2['airborne']:.0f}% still airborne) gives AUC {fmt_ci(l2)}, "
                    f"gap over the floor {g2['diff_estimate']:+.3f} [{g2['diff_ci_low']:+.3f}, {g2['diff_ci_high']:+.3f}].")
-        next_danny = "Danny: check the inbound-leg matching (6% of flights have no prior leg), then rerun two hours out on all of 2024."
+        next_danny = "Danny: check inbound-leg matching (6% unmatched), then rerun two hours out on all of 2024."
     else:
         two_txt = ""
         next_danny = "Danny: two-hours-out inbound-aircraft features from the full BTS file through the cutoff function, then the same pipeline at that point."
@@ -54,25 +54,25 @@ def main() -> None:
 Group [FILL IN], Stephen and Danny
 
 ## Changes since the proposal
-Per the feedback: one cutoff function (scheduled departure in UTC; an event counts only if stamped strictly before the cutoff) serves both the inbound features and the morning-of weather at both airports. We verified each source's clock (BTS local clock time, LCDv2 local standard time). The error bar is a day-level bootstrap on out-of-fold 2024 predictions; the route-and-hour floor is fit inside each training fold.
+Per the feedback: one cutoff function (scheduled departure in UTC; events count only if stamped strictly before it) serves the inbound features and the morning-of weather at both airports. We verified each source's clock (BTS local clock time, LCDv2 local standard time). Error bars: a day-level bootstrap on out-of-fold 2024 predictions; the route-and-hour floor is fit inside each training fold.
 
 ## Data
-BTS 2024: {y24['n_full_file']:,} flights, {y24['raw_columns_per_csv'][0]} columns; Core 30 to Core 30 {y24['n_core30_all']:,}; dropped {y24['cancelled']:,} cancelled ({y24['cancelled_pct']}%) and {y24['diverted']:,} diverted ({y24['diverted_pct']}%); feature table {y24['feature_table_shape_week_out'][0]:,} x {y24['feature_table_shape_week_out'][1]}; output ArrDel15, rate {y24['delay_rate_pct']}%; no missing tail numbers. 2025: {y25['feature_table_shape_week_out'][0]:,} x {y25['feature_table_shape_week_out'][1]}. All counts match the proposal. Inputs: carrier, origin, destination, departure hour, weekday, month, distance. LCDv2 ({lcd['n_files']} station-years) is downloaded, not joined.
+BTS 2024: {y24['n_full_file']:,} flights, {y24['raw_columns_per_csv'][0]} columns; Core 30 to Core 30 {y24['n_core30_all']:,}; dropped {y24['cancelled']:,} cancelled ({y24['cancelled_pct']}%) and {y24['diverted']:,} diverted ({y24['diverted_pct']}%); feature table {y24['feature_table_shape_week_out'][0]:,} x {y24['feature_table_shape_week_out'][1]}; output ArrDel15, rate {y24['delay_rate_pct']}%; tail numbers complete. 2025: {y25['feature_table_shape_week_out'][0]:,} x {y25['feature_table_shape_week_out'][1]}. All counts match the proposal. Inputs: carrier, origin, destination, departure hour, weekday, month, distance. LCDv2 ({lcd['n_files']} station-years) downloaded, not joined.
 
 ## Split
-2025 is the test set, untouched until the end. Tuning uses a fixed random subsample of {cv['n_subsample']:,} 2024 flights (seed {cv['seed']}) with 5-fold GroupKFold by ISO calendar week ({y24['n_weeks']} weeks), so no week is split across folds. One-hot vocabularies, scaling and the floor's route-hour rates are fit inside each training fold; validation = the out-of-fold predictions. Seed {cv['seed']} everywhere.
+2025 is the test set, untouched until the end. Tuning uses a fixed random subsample of {cv['n_subsample']:,} 2024 flights (seed {cv['seed']}) and 5-fold GroupKFold by ISO calendar week ({y24['n_weeks']} weeks): no week is split across folds. One-hot vocabularies, scaling and the floor's route-hour rates are fit inside each training fold; validation = out-of-fold predictions. Seed {cv['seed']} everywhere.
 
 ## Baseline
-Logistic regression (saga, max_iter {cv['max_iter']}; {cv['total_convergence_warnings']} convergence warnings, all lasso C <= 0.01). Grid: ridge (l2), lasso (l1) x C in {{{', '.join(f'{c:g}' for c in grid_c)}}}, {cv['grid']['n_settings']} settings (results/cv_grid.csv). CV chose {pen_name}, C = {ch['C']:g}: mean CV AUC {ch['cv_mean_auc']:.4f}, fold SD {ch['cv_sd_auc']:.4f}, SE {ch['cv_se_auc']:.4f}.
+Logistic regression (saga, max_iter {cv['max_iter']}; {cv['total_convergence_warnings']} convergence warnings, all lasso C <= 0.01). Grid: ridge (l2), lasso (l1) x C in {{{', '.join(f'{c:g}' for c in grid_c)}}} ({cv['grid']['n_settings']} settings). CV chose {pen_name}, C = {ch['C']:g}: mean CV AUC {ch['cv_mean_auc']:.4f}, fold SD {ch['cv_sd_auc']:.4f}, SE {ch['cv_se_auc']:.4f}.
 
 ## Result
-Week out, out-of-fold: ROC AUC {fmt_ci(lg['auc'])}, average precision {fmt_ci(lg['ap'])}, Brier {fmt_ci(lg['brier'])}. Floors on the same rows: route-and-hour rate AUC {fmt_ci(rh['auc'])}, AP {fmt_ci(rh['ap'])}; always on time AUC {ot['auc']['estimate']:.1f}, AP {ot['ap']['estimate']:.3f}. Paired gap, logistic minus route-hour floor: AUC {gap['diff_estimate']:+.3f} [{gap['diff_ci_low']:+.3f}, {gap['diff_ci_high']:+.3f}]. Intervals: 95% percentile, {bw['n_boot']:,} resamples of whole days ({bw['n_days']} days); a per-flight bootstrap is {ratio:.1f} times too narrow.{two_txt}
+Week out, out-of-fold: ROC AUC {fmt_ci(lg['auc'])}, average precision {fmt_ci(lg['ap'])}, Brier {lg['brier']['estimate']:.3f}. Floors, same rows: route-and-hour rate AUC {fmt_ci(rh['auc'])}, AP {fmt_ci(rh['ap'])}; always on time AUC {ot['auc']['estimate']:.1f}, AP {ot['ap']['estimate']:.3f}. Paired gap over the route-hour floor: AUC {gap['diff_estimate']:+.3f} [{gap['diff_ci_low']:+.3f}, {gap['diff_ci_high']:+.3f}]. Intervals: 95% percentile, {bw['n_boot']:,} resamples of whole days; a per-flight bootstrap is {ratio:.1f} times too narrow.{two_txt}
 
 ## Issues found
-(1) Picking the best of {cv['grid']['n_settings']} settings on the same folds makes the CV AUC slightly optimistic, but the top three differ by under 0.00001 and {cv['n_settings_within_one_se_of_best']} settings lie within one SE of the best. (2) LCDv2 skips one hourly row on the spring-forward day and repeats one on the fall-back day in {lcd['n_files_with_clock_time_signature']} of {lcd['n_files']} station-years, even at Phoenix and Honolulu, which never change clocks: an artifact, and the synoptic rows prove the column is standard time. (3) Every 2025 weather file has a 91-hour gap ending 2 September 2025 (v1 to v2 switch); FLL 2024 lacks 29 days; LAS and TPA have many gaps; values are metric, some out of range.
+(1) Picking the best of {cv['grid']['n_settings']} settings on the same folds makes CV AUC slightly optimistic; the top three differ by under 0.00001 and {cv['n_settings_within_one_se_of_best']} lie within one SE of the best. (2) LCDv2 drops one hourly row on the spring-forward day and repeats one on the fall-back day in {lcd['n_files_with_clock_time_signature']} of {lcd['n_files']} station-years, even at Phoenix and Honolulu, which never change clocks: an artifact; synoptic rows confirm standard time. (3) All 2025 weather files have a 91-hour gap ending 2 September 2025 (v1 to v2 switch); FLL 2024 lacks 29 days; values are metric, some out of range.
 
 ## Next steps
-{next_danny} Stephen: weather join at both airports through the cutoff function, the morning-of run, then random forest and boosting (20 random-search trials each, same folds) and the three-point figure. Both: refit on all of 2024, draft the paper by 16 November.
+{next_danny} Stephen: weather join through the cutoff function, the morning-of run, then random forest and boosting (20 random-search trials each) and the three-point figure. Both: refit on 2024, draft by 16 November.
 
 ## Code
 {repo}
@@ -80,8 +80,9 @@ Week out, out-of-fold: ROC AUC {fmt_ci(lg['auc'])}, average precision {fmt_ci(lg
     (ROOT / "baseline.txt").write_text(txt)
     body = "\n".join(l for l in txt.splitlines() if not l.startswith("#"))
     n_words = len(body.split())
+    n_all = len(txt.replace("#", " ").split())
     print(txt)
-    print(f"WORD COUNT (headings excluded): {n_words}; tests passed: {n_tests}")
+    print(f"WORD COUNT (headings excluded): {n_words}; including headings: {n_all}; tests passed: {n_tests}")
     assert n_words < 500, "over 500 words"
 
 

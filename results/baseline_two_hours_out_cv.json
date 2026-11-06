@@ -1,0 +1,134 @@
+{
+ "train_year": 2024,
+ "seed": 4020,
+ "n_subsample": 1000000,
+ "subsample_delay_rate": 0.226616,
+ "n_folds": 5,
+ "group": "ISO calendar week",
+ "cv_splitter": "sklearn GroupKFold(n_splits=5), shuffle=False (deterministic)",
+ "point": "two_hours_out",
+ "folds": [
+  {
+   "fold": 0,
+   "n_train": 802355,
+   "n_val": 197645,
+   "n_weeks_val": 11,
+   "n_features": 123
+  },
+  {
+   "fold": 1,
+   "n_train": 791200,
+   "n_val": 208800,
+   "n_weeks_val": 11,
+   "n_features": 123
+  },
+  {
+   "fold": 2,
+   "n_train": 807565,
+   "n_val": 192435,
+   "n_weeks_val": 10,
+   "n_features": 123
+  },
+  {
+   "fold": 3,
+   "n_train": 791378,
+   "n_val": 208622,
+   "n_weeks_val": 11,
+   "n_features": 123
+  },
+  {
+   "fold": 4,
+   "n_train": 807502,
+   "n_val": 192498,
+   "n_weeks_val": 10,
+   "n_features": 123
+  }
+ ],
+ "features": [
+  "Reporting_Airline",
+  "Origin",
+  "Dest",
+  "dep_hour",
+  "DayOfWeek",
+  "Month",
+  "inbound_status",
+  "Distance",
+  "turn_sched_min",
+  "inbound_delay_so_far_min",
+  "inbound_known"
+ ],
+ "n_inputs": 11,
+ "grid": {
+  "penalty": [
+   "l2",
+   "l1"
+  ],
+  "C": [
+   0.0001,
+   0.001,
+   0.01,
+   0.1,
+   1.0,
+   10.0,
+   100.0
+  ],
+  "n_settings": 14
+ },
+ "solver": "saga",
+ "max_iter": 2000,
+ "grid_wall_seconds": 2862.3869531154633,
+ "n_jobs": 10,
+ "total_convergence_warnings": 4,
+ "chosen": {
+  "penalty": "l2",
+  "C": 0.01,
+  "cv_mean_auc": 0.7389009976613228,
+  "cv_sd_auc": 0.005997220820550276,
+  "cv_se_auc": 0.002682038686165497,
+  "cv_fold_aucs": [
+   0.7418210294683107,
+   0.7352982196595712,
+   0.7406931570690942,
+   0.7306478236418663,
+   0.746044758467771
+  ]
+ },
+ "top3_settings": [
+  {
+   "penalty": "l2",
+   "C": 0.01,
+   "mean_auc": 0.7389009976613228
+  },
+  {
+   "penalty": "l1",
+   "C": 0.1,
+   "mean_auc": 0.7388816179664854
+  },
+  {
+   "penalty": "l1",
+   "C": 1.0,
+   "mean_auc": 0.7388500381068448
+  }
+ ],
+ "gap_best_minus_second_auc": 1.9379694837340367e-05,
+ "gap_best_minus_worst_auc": 0.040091745967088976,
+ "n_settings_within_one_se_of_best": 11,
+ "oof_metrics": {
+  "logistic": {
+   "auc": 0.7378283819468424,
+   "ap": 0.49787421315294067,
+   "brier": 0.1480627804994583
+  },
+  "floor_route_hour": {
+   "auc": 0.651669735261019,
+   "ap": 0.33633187325579716,
+   "brier": 0.16728212682289942
+  },
+  "floor_always_on_time": {
+   "auc": 0.5,
+   "ap": 0.226616,
+   "brier": 0.2266159951686859
+  }
+ },
+ "floor_route_hour_unseen_share": 0.0005950857977565741
+}
