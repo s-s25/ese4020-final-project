@@ -1,0 +1,2018 @@
+{
+ "files": {
+  "ATL_2024": {
+   "rows": 13552,
+   "report_types": {
+    "FM-15": 8782,
+    "FM-12": 2874,
+    "FM-16": 1518,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8782,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 4.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:52:00",
+   "last": "2024-12-31 23:52:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 37.2,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "BOS_2024": {
+   "rows": 14047,
+   "report_types": {
+    "FM-15": 8782,
+    "FM-12": 2844,
+    "FM-16": 2043,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8782,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 2.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:54:00",
+   "last": "2024-12-31 23:54:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 36.7,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "BWI_2024": {
+   "rows": 13662,
+   "report_types": {
+    "FM-15": 8783,
+    "FM-12": 2872,
+    "FM-16": 1629,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8783,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 2.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:54:00",
+   "last": "2024-12-31 23:54:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 39.4,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "CLT_2024": {
+   "rows": 13918,
+   "report_types": {
+    "FM-15": 8775,
+    "FM-12": 2862,
+    "FM-16": 1903,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8775,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 5.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:52:00",
+   "last": "2024-12-31 23:52:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 37.8,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "DCA_2024": {
+   "rows": 14346,
+   "report_types": {
+    "FM-15": 8781,
+    "FM-12": 2859,
+    "FM-16": 2318,
+    "SOD": 366,
+    "SOM": 12,
+    "SHEF": 10
+   },
+   "fm15_rows": 8781,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 3.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:52:00",
+   "last": "2024-12-31 23:52:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 39.4,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "DEN_2024": {
+   "rows": 13523,
+   "report_types": {
+    "FM-15": 8779,
+    "FM-12": 2859,
+    "FM-16": 1507,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8779,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 3.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:53:00",
+   "last": "2024-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 38.3,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "DFW_2024": {
+   "rows": 13559,
+   "report_types": {
+    "FM-15": 8778,
+    "FM-12": 2865,
+    "FM-16": 1538,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8778,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 5.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:53:00",
+   "last": "2024-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 41.1,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "DTW_2024": {
+   "rows": 14956,
+   "report_types": {
+    "FM-15": 8778,
+    "FM-12": 2853,
+    "FM-16": 2432,
+    "SHEF": 515,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8778,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 5.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:53:00",
+   "last": "2024-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 34.4,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "EWR_2024": {
+   "rows": 13211,
+   "report_types": {
+    "FM-15": 8781,
+    "FM-12": 2867,
+    "FM-16": 1185,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8781,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 3.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:51:00",
+   "last": "2024-12-31 23:51:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 37.2,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "FLL_2024": {
+   "rows": 9654,
+   "report_types": {
+    "FM-15": 8063,
+    "FM-16": 1213,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8063,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 697.0,
+   "n_fm15_gaps_over_6h": 2,
+   "gaps_over_6h": [
+    {
+     "end": "2024-04-30 19:53:00",
+     "hours": 697.0
+    },
+    {
+     "end": "2024-12-02 19:53:00",
+     "hours": 17.0
+    }
+   ],
+   "first": "2024-01-01 00:53:00",
+   "last": "2024-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 36.1,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "HNL_2024": {
+   "rows": 12385,
+   "report_types": {
+    "FM-15": 8784,
+    "FM-12": 2860,
+    "SOD": 366,
+    "FM-16": 363,
+    "SOM": 12
+   },
+   "fm15_rows": 8784,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 2.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:53:00",
+   "last": "2024-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 32.2,
+   "max_visibility": 16.093,
+   "clock_time_signature": false
+  },
+  "IAD_2024": {
+   "rows": 13633,
+   "report_types": {
+    "FM-15": 8785,
+    "FM-12": 2876,
+    "FM-16": 1594,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8785,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 2.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:52:00",
+   "last": "2024-12-31 23:52:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 37.8,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "IAH_2024": {
+   "rows": 13560,
+   "report_types": {
+    "FM-15": 8783,
+    "FM-12": 2875,
+    "FM-16": 1524,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8783,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 2.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:53:00",
+   "last": "2024-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 38.9,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "JFK_2024": {
+   "rows": 13169,
+   "report_types": {
+    "FM-15": 8760,
+    "FM-12": 2868,
+    "FM-16": 1163,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8760,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 22.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2024-04-10 16:51:00",
+     "hours": 22.0
+    }
+   ],
+   "first": "2024-01-01 00:51:00",
+   "last": "2024-12-31 23:51:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 34.4,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "LAS_2024": {
+   "rows": 9251,
+   "report_types": {
+    "FM-15": 8406,
+    "FM-16": 464,
+    "SOD": 366,
+    "SOM": 12,
+    "FM-12": 3
+   },
+   "fm15_rows": 8406,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 64.0,
+   "n_fm15_gaps_over_6h": 11,
+   "gaps_over_6h": [
+    {
+     "end": "2024-05-01 00:56:00",
+     "hours": 11.0
+    },
+    {
+     "end": "2024-06-01 00:56:00",
+     "hours": 11.0
+    },
+    {
+     "end": "2024-06-30 18:56:00",
+     "hours": 8.0
+    },
+    {
+     "end": "2024-08-01 00:56:00",
+     "hours": 11.0
+    },
+    {
+     "end": "2024-08-30 16:56:00",
+     "hours": 8.0
+    },
+    {
+     "end": "2024-09-02 19:56:00",
+     "hours": 64.0
+    },
+    {
+     "end": "2024-11-22 13:56:00",
+     "hours": 13.0
+    },
+    {
+     "end": "2024-11-24 13:56:00",
+     "hours": 45.0
+    },
+    {
+     "end": "2024-11-27 12:56:00",
+     "hours": 14.0
+    },
+    {
+     "end": "2024-11-30 23:56:00",
+     "hours": 24.0
+    },
+    {
+     "end": "2024-12-03 19:56:00",
+     "hours": 15.0
+    }
+   ],
+   "first": "2024-01-01 00:56:00",
+   "last": "2024-12-31 23:56:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 47.8,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "LAX_2024": {
+   "rows": 14171,
+   "report_types": {
+    "FM-15": 8777,
+    "FM-12": 2868,
+    "FM-16": 2147,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8777,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 5.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:53:00",
+   "last": "2024-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 38.3,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "LGA_2024": {
+   "rows": 13525,
+   "report_types": {
+    "FM-15": 8781,
+    "FM-12": 2873,
+    "FM-16": 1493,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8781,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 5.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:51:00",
+   "last": "2024-12-31 23:51:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 38.3,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "MCO_2024": {
+   "rows": 13473,
+   "report_types": {
+    "FM-15": 8840,
+    "FM-12": 2854,
+    "FM-16": 1401,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8840,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 2.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:53:00",
+   "last": "2024-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 272.0,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "MDW_2024": {
+   "rows": 12202,
+   "report_types": {
+    "FM-15": 8783,
+    "FM-16": 1612,
+    "FM-12": 1429,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8783,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 2.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:53:00",
+   "last": "2024-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 36.1,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "MEM_2024": {
+   "rows": 11147,
+   "report_types": {
+    "FM-15": 8715,
+    "FM-16": 2052,
+    "SOD": 366,
+    "SOM": 12,
+    "SHEF": 1,
+    "FM-12": 1
+   },
+   "fm15_rows": 8715,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 48.0,
+   "n_fm15_gaps_over_6h": 2,
+   "gaps_over_6h": [
+    {
+     "end": "2024-01-30 23:54:00",
+     "hours": 48.0
+    },
+    {
+     "end": "2024-10-31 20:54:00",
+     "hours": 7.0
+    }
+   ],
+   "first": "2024-01-01 00:54:00",
+   "last": "2024-12-31 23:54:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 37.2,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "MIA_2024": {
+   "rows": 13257,
+   "report_types": {
+    "FM-15": 8784,
+    "FM-12": 2871,
+    "FM-16": 1224,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8784,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 2.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:53:00",
+   "last": "2024-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 36.7,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "MSP_2024": {
+   "rows": 14275,
+   "report_types": {
+    "FM-15": 8778,
+    "FM-12": 2854,
+    "FM-16": 2259,
+    "SOD": 366,
+    "SOM": 12,
+    "MESOW": 6
+   },
+   "fm15_rows": 8778,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 5.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:53:00",
+   "last": "2024-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 32.8,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "ORD_2024": {
+   "rows": 14222,
+   "report_types": {
+    "FM-15": 8785,
+    "FM-12": 2866,
+    "FM-16": 2193,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8785,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 2.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:51:00",
+   "last": "2024-12-31 23:51:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 37.2,
+   "max_visibility": 177.028,
+   "clock_time_signature": true
+  },
+  "PHL_2024": {
+   "rows": 14389,
+   "report_types": {
+    "FM-15": 8786,
+    "FM-12": 2858,
+    "FM-16": 2367,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8786,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 2.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:54:00",
+   "last": "2024-12-31 23:54:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 36.7,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "PHX_2024": {
+   "rows": 12392,
+   "report_types": {
+    "FM-15": 8782,
+    "FM-12": 2876,
+    "SOD": 366,
+    "FM-16": 356,
+    "SOM": 12
+   },
+   "fm15_rows": 8782,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 2.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:51:00",
+   "last": "2024-12-31 23:51:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 47.2,
+   "max_visibility": 16.093,
+   "clock_time_signature": false
+  },
+  "SAN_2024": {
+   "rows": 14482,
+   "report_types": {
+    "FM-15": 8792,
+    "FM-12": 2862,
+    "FM-16": 2450,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8792,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 2.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:51:00",
+   "last": "2024-12-31 23:51:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 34.4,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "SEA_2024": {
+   "rows": 14357,
+   "report_types": {
+    "FM-15": 8764,
+    "FM-12": 2839,
+    "FM-16": 2376,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8764,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 10.0,
+   "n_fm15_gaps_over_6h": 2,
+   "gaps_over_6h": [
+    {
+     "end": "2024-04-10 00:53:00",
+     "hours": 7.0
+    },
+    {
+     "end": "2024-04-10 13:53:00",
+     "hours": 10.0
+    }
+   ],
+   "first": "2024-01-01 00:53:00",
+   "last": "2024-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 80.0,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "SFO_2024": {
+   "rows": 13227,
+   "report_types": {
+    "FM-15": 8773,
+    "FM-12": 2877,
+    "FM-16": 1199,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8773,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 5.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:56:00",
+   "last": "2024-12-31 23:56:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 36.7,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "SLC_2024": {
+   "rows": 13306,
+   "report_types": {
+    "FM-15": 8784,
+    "FM-12": 2867,
+    "FM-16": 1277,
+    "SOD": 366,
+    "SOM": 12
+   },
+   "fm15_rows": 8784,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 2.0,
+   "n_fm15_gaps_over_6h": 0,
+   "gaps_over_6h": [],
+   "first": "2024-01-01 00:54:00",
+   "last": "2024-12-31 23:54:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 40.0,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "TPA_2024": {
+   "rows": 10216,
+   "report_types": {
+    "FM-15": 8416,
+    "FM-16": 1420,
+    "SOD": 366,
+    "SOM": 12,
+    "FM-12": 2
+   },
+   "fm15_rows": 8416,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 64.0,
+   "n_fm15_gaps_over_6h": 15,
+   "gaps_over_6h": [
+    {
+     "end": "2024-02-29 19:53:00",
+     "hours": 25.0
+    },
+    {
+     "end": "2024-05-01 00:53:00",
+     "hours": 8.0
+    },
+    {
+     "end": "2024-06-01 00:53:00",
+     "hours": 8.0
+    },
+    {
+     "end": "2024-06-28 15:53:00",
+     "hours": 7.0
+    },
+    {
+     "end": "2024-06-29 22:53:00",
+     "hours": 7.0
+    },
+    {
+     "end": "2024-07-31 23:53:00",
+     "hours": 7.0
+    },
+    {
+     "end": "2024-09-02 22:53:00",
+     "hours": 64.0
+    },
+    {
+     "end": "2024-10-11 19:53:00",
+     "hours": 19.0
+    },
+    {
+     "end": "2024-10-12 23:53:00",
+     "hours": 12.0
+    },
+    {
+     "end": "2024-10-31 21:53:00",
+     "hours": 7.0
+    },
+    {
+     "end": "2024-11-22 16:53:00",
+     "hours": 13.0
+    },
+    {
+     "end": "2024-11-24 16:53:00",
+     "hours": 45.0
+    },
+    {
+     "end": "2024-11-27 15:53:00",
+     "hours": 13.0
+    },
+    {
+     "end": "2024-12-01 00:53:00",
+     "hours": 22.0
+    },
+    {
+     "end": "2024-12-03 22:53:00",
+     "hours": 15.0
+    }
+   ],
+   "first": "2024-01-01 00:53:00",
+   "last": "2024-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 36.1,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "ATL_2025": {
+   "rows": 13408,
+   "report_types": {
+    "FM-15": 8650,
+    "FM-12": 2840,
+    "FM-16": 1541,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8650,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 12:52:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:52:00",
+   "last": "2025-12-31 23:52:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 37.2,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "BOS_2025": {
+   "rows": 13671,
+   "report_types": {
+    "FM-15": 8629,
+    "FM-12": 2830,
+    "FM-16": 1835,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8629,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 12:54:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:54:00",
+   "last": "2025-12-31 23:54:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 38.3,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "BWI_2025": {
+   "rows": 13340,
+   "report_types": {
+    "FM-15": 8655,
+    "FM-12": 2844,
+    "FM-16": 1464,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8655,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 12:54:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:54:00",
+   "last": "2025-12-31 23:54:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 36.7,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "CLT_2025": {
+   "rows": 13511,
+   "report_types": {
+    "FM-15": 8644,
+    "FM-12": 2828,
+    "FM-16": 1662,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8644,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 12:52:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:52:00",
+   "last": "2025-12-31 23:52:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 38.3,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "DCA_2025": {
+   "rows": 13975,
+   "report_types": {
+    "FM-15": 8653,
+    "FM-12": 2839,
+    "FM-16": 2106,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8653,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 12:52:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:52:00",
+   "last": "2025-12-31 23:52:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 36.7,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "DEN_2025": {
+   "rows": 13509,
+   "report_types": {
+    "FM-15": 8648,
+    "FM-12": 2835,
+    "FM-16": 1649,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8648,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 92.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 11:53:00",
+     "hours": 92.0
+    }
+   ],
+   "first": "2025-01-01 00:53:00",
+   "last": "2025-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 37.8,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "DFW_2025": {
+   "rows": 13030,
+   "report_types": {
+    "FM-15": 8641,
+    "FM-12": 2841,
+    "FM-16": 1171,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8641,
+   "fm15_on_spring_forward_day": 22,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 92.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 12:53:00",
+     "hours": 92.0
+    }
+   ],
+   "first": "2025-01-01 00:53:00",
+   "last": "2025-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 38.9,
+   "max_visibility": 16.093,
+   "clock_time_signature": false
+  },
+  "DTW_2025": {
+   "rows": 14206,
+   "report_types": {
+    "FM-15": 8645,
+    "FM-12": 2842,
+    "FM-16": 2342,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8645,
+   "fm15_on_spring_forward_day": 22,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 92.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 13:53:00",
+     "hours": 92.0
+    }
+   ],
+   "first": "2025-01-01 00:53:00",
+   "last": "2025-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 35.0,
+   "max_visibility": 16.093,
+   "clock_time_signature": false
+  },
+  "EWR_2025": {
+   "rows": 12970,
+   "report_types": {
+    "FM-15": 8638,
+    "FM-12": 2842,
+    "FM-16": 1113,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8638,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 12:51:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:51:00",
+   "last": "2025-12-31 23:51:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 39.4,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "FLL_2025": {
+   "rows": 10045,
+   "report_types": {
+    "FM-15": 8649,
+    "FM-16": 1019,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8649,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 92.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 13:53:00",
+     "hours": 92.0
+    }
+   ],
+   "first": "2025-01-01 00:53:00",
+   "last": "2025-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 34.4,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "HNL_2025": {
+   "rows": 12061,
+   "report_types": {
+    "FM-15": 8654,
+    "FM-12": 2849,
+    "SOD": 363,
+    "FM-16": 183,
+    "SOM": 12
+   },
+   "fm15_rows": 8654,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 07:53:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:53:00",
+   "last": "2025-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 32.8,
+   "max_visibility": 16.093,
+   "clock_time_signature": false
+  },
+  "IAD_2025": {
+   "rows": 13233,
+   "report_types": {
+    "FM-15": 8640,
+    "FM-12": 2838,
+    "FM-16": 1378,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8640,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 12:52:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:52:00",
+   "last": "2025-12-31 23:52:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 36.1,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "IAH_2025": {
+   "rows": 12976,
+   "report_types": {
+    "FM-15": 8628,
+    "FM-12": 2839,
+    "FM-16": 1132,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8628,
+   "fm15_on_spring_forward_day": 22,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 11:53:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:53:00",
+   "last": "2025-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 38.3,
+   "max_visibility": 16.093,
+   "clock_time_signature": false
+  },
+  "JFK_2025": {
+   "rows": 12977,
+   "report_types": {
+    "FM-15": 8646,
+    "FM-12": 2834,
+    "FM-16": 1120,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8646,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 12:51:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:51:00",
+   "last": "2025-12-31 23:51:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 38.9,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "LAS_2025": {
+   "rows": 12196,
+   "report_types": {
+    "FM-15": 8650,
+    "FM-12": 2844,
+    "SOD": 365,
+    "FM-16": 325,
+    "SOM": 12
+   },
+   "fm15_rows": 8650,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 09:56:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:56:00",
+   "last": "2025-12-31 23:56:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 44.4,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "LAX_2025": {
+   "rows": 13968,
+   "report_types": {
+    "FM-15": 8651,
+    "FM-12": 2844,
+    "FM-16": 2096,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8651,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 09:53:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:53:00",
+   "last": "2025-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 32.2,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "LGA_2025": {
+   "rows": 13208,
+   "report_types": {
+    "FM-15": 8647,
+    "FM-12": 2840,
+    "FM-16": 1344,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8647,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 12:51:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:51:00",
+   "last": "2025-12-31 23:51:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 37.8,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "MCO_2025": {
+   "rows": 13292,
+   "report_types": {
+    "FM-15": 8651,
+    "FM-12": 2824,
+    "FM-16": 1440,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8651,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 12:53:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:53:00",
+   "last": "2025-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 36.7,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "MDW_2025": {
+   "rows": 11856,
+   "report_types": {
+    "FM-15": 8649,
+    "FM-12": 1419,
+    "FM-16": 1411,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8649,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 92.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 12:53:00",
+     "hours": 92.0
+    }
+   ],
+   "first": "2025-01-01 00:53:00",
+   "last": "2025-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 35.6,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "MEM_2025": {
+   "rows": 13754,
+   "report_types": {
+    "FM-15": 8651,
+    "FM-12": 2848,
+    "FM-16": 1874,
+    "SOD": 365,
+    "SOM": 12,
+    "SHEF": 4
+   },
+   "fm15_rows": 8651,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 11:54:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:54:00",
+   "last": "2025-12-31 23:54:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 37.8,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "MIA_2025": {
+   "rows": 12969,
+   "report_types": {
+    "FM-15": 8652,
+    "FM-12": 2840,
+    "FM-16": 1100,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8652,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 92.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 13:53:00",
+     "hours": 92.0
+    }
+   ],
+   "first": "2025-01-01 00:53:00",
+   "last": "2025-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 35.0,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "MSP_2025": {
+   "rows": 13602,
+   "report_types": {
+    "FM-15": 8583,
+    "FM-12": 2818,
+    "FM-16": 1824,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8583,
+   "fm15_on_spring_forward_day": 22,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 11:53:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:53:00",
+   "last": "2025-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 35.6,
+   "max_visibility": 16.093,
+   "clock_time_signature": false
+  },
+  "ORD_2025": {
+   "rows": 13797,
+   "report_types": {
+    "FM-15": 8656,
+    "FM-12": 2843,
+    "FM-16": 1921,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8656,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 11:51:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:51:00",
+   "last": "2025-12-31 23:51:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 34.4,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "PHL_2025": {
+   "rows": 14465,
+   "report_types": {
+    "FM-15": 8651,
+    "FM-12": 2843,
+    "FM-16": 2594,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8651,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 12:54:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:54:00",
+   "last": "2025-12-31 23:54:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 37.8,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "PHX_2025": {
+   "rows": 12210,
+   "report_types": {
+    "FM-15": 8643,
+    "FM-12": 2850,
+    "SOD": 365,
+    "FM-16": 340,
+    "SOM": 12
+   },
+   "fm15_rows": 8643,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 10:51:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:51:00",
+   "last": "2025-12-31 23:51:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 47.8,
+   "max_visibility": 16.093,
+   "clock_time_signature": false
+  },
+  "SAN_2025": {
+   "rows": 14600,
+   "report_types": {
+    "FM-15": 8654,
+    "FM-12": 2837,
+    "FM-16": 2732,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8654,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 09:51:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:51:00",
+   "last": "2025-12-31 23:51:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 31.1,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "SEA_2025": {
+   "rows": 13870,
+   "report_types": {
+    "FM-15": 8646,
+    "FM-12": 2829,
+    "FM-16": 2018,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8646,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 09:53:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:53:00",
+   "last": "2025-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 33.3,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "SFO_2025": {
+   "rows": 13392,
+   "report_types": {
+    "FM-15": 8650,
+    "FM-12": 2848,
+    "FM-16": 1517,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8650,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 09:56:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:56:00",
+   "last": "2025-12-31 23:56:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 32.2,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "SLC_2025": {
+   "rows": 12777,
+   "report_types": {
+    "FM-15": 8661,
+    "FM-12": 2847,
+    "FM-16": 894,
+    "SOD": 363,
+    "SOM": 12
+   },
+   "fm15_rows": 8661,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 10:54:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:54:00",
+   "last": "2025-12-31 23:54:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 39.4,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  },
+  "TPA_2025": {
+   "rows": 13477,
+   "report_types": {
+    "FM-15": 8666,
+    "FM-12": 2833,
+    "FM-16": 1601,
+    "SOD": 365,
+    "SOM": 12
+   },
+   "fm15_rows": 8666,
+   "fm15_on_spring_forward_day": 23,
+   "fm15_on_fall_back_day": 25,
+   "duplicated_fm15_timestamps_on_fall_back_day": 1,
+   "max_fm15_gap_hours": 91.0,
+   "n_fm15_gaps_over_6h": 1,
+   "gaps_over_6h": [
+    {
+     "end": "2025-09-02 12:53:00",
+     "hours": 91.0
+    }
+   ],
+   "first": "2025-01-01 00:53:00",
+   "last": "2025-12-31 23:53:00",
+   "sorted_by_date": true,
+   "max_dry_bulb": 37.2,
+   "max_visibility": 16.093,
+   "clock_time_signature": true
+  }
+ },
+ "summary": {
+  "n_files": 60,
+  "n_files_with_clock_time_signature": 52,
+  "files_without_signature": [
+   "HNL_2024",
+   "PHX_2024",
+   "DFW_2025",
+   "DTW_2025",
+   "HNL_2025",
+   "IAH_2025",
+   "MSP_2025",
+   "PHX_2025"
+  ],
+  "files_with_gap_over_6h": {
+   "FLL_2024": [
+    {
+     "end": "2024-04-30 19:53:00",
+     "hours": 697.0
+    },
+    {
+     "end": "2024-12-02 19:53:00",
+     "hours": 17.0
+    }
+   ],
+   "JFK_2024": [
+    {
+     "end": "2024-04-10 16:51:00",
+     "hours": 22.0
+    }
+   ],
+   "LAS_2024": [
+    {
+     "end": "2024-05-01 00:56:00",
+     "hours": 11.0
+    },
+    {
+     "end": "2024-06-01 00:56:00",
+     "hours": 11.0
+    },
+    {
+     "end": "2024-06-30 18:56:00",
+     "hours": 8.0
+    },
+    {
+     "end": "2024-08-01 00:56:00",
+     "hours": 11.0
+    },
+    {
+     "end": "2024-08-30 16:56:00",
+     "hours": 8.0
+    },
+    {
+     "end": "2024-09-02 19:56:00",
+     "hours": 64.0
+    },
+    {
+     "end": "2024-11-22 13:56:00",
+     "hours": 13.0
+    },
+    {
+     "end": "2024-11-24 13:56:00",
+     "hours": 45.0
+    },
+    {
+     "end": "2024-11-27 12:56:00",
+     "hours": 14.0
+    },
+    {
+     "end": "2024-11-30 23:56:00",
+     "hours": 24.0
+    },
+    {
+     "end": "2024-12-03 19:56:00",
+     "hours": 15.0
+    }
+   ],
+   "MEM_2024": [
+    {
+     "end": "2024-01-30 23:54:00",
+     "hours": 48.0
+    },
+    {
+     "end": "2024-10-31 20:54:00",
+     "hours": 7.0
+    }
+   ],
+   "SEA_2024": [
+    {
+     "end": "2024-04-10 00:53:00",
+     "hours": 7.0
+    },
+    {
+     "end": "2024-04-10 13:53:00",
+     "hours": 10.0
+    }
+   ],
+   "TPA_2024": [
+    {
+     "end": "2024-02-29 19:53:00",
+     "hours": 25.0
+    },
+    {
+     "end": "2024-05-01 00:53:00",
+     "hours": 8.0
+    },
+    {
+     "end": "2024-06-01 00:53:00",
+     "hours": 8.0
+    },
+    {
+     "end": "2024-06-28 15:53:00",
+     "hours": 7.0
+    },
+    {
+     "end": "2024-06-29 22:53:00",
+     "hours": 7.0
+    },
+    {
+     "end": "2024-07-31 23:53:00",
+     "hours": 7.0
+    },
+    {
+     "end": "2024-09-02 22:53:00",
+     "hours": 64.0
+    },
+    {
+     "end": "2024-10-11 19:53:00",
+     "hours": 19.0
+    },
+    {
+     "end": "2024-10-12 23:53:00",
+     "hours": 12.0
+    },
+    {
+     "end": "2024-10-31 21:53:00",
+     "hours": 7.0
+    },
+    {
+     "end": "2024-11-22 16:53:00",
+     "hours": 13.0
+    },
+    {
+     "end": "2024-11-24 16:53:00",
+     "hours": 45.0
+    },
+    {
+     "end": "2024-11-27 15:53:00",
+     "hours": 13.0
+    },
+    {
+     "end": "2024-12-01 00:53:00",
+     "hours": 22.0
+    },
+    {
+     "end": "2024-12-03 22:53:00",
+     "hours": 15.0
+    }
+   ],
+   "ATL_2025": [
+    {
+     "end": "2025-09-02 12:52:00",
+     "hours": 91.0
+    }
+   ],
+   "BOS_2025": [
+    {
+     "end": "2025-09-02 12:54:00",
+     "hours": 91.0
+    }
+   ],
+   "BWI_2025": [
+    {
+     "end": "2025-09-02 12:54:00",
+     "hours": 91.0
+    }
+   ],
+   "CLT_2025": [
+    {
+     "end": "2025-09-02 12:52:00",
+     "hours": 91.0
+    }
+   ],
+   "DCA_2025": [
+    {
+     "end": "2025-09-02 12:52:00",
+     "hours": 91.0
+    }
+   ],
+   "DEN_2025": [
+    {
+     "end": "2025-09-02 11:53:00",
+     "hours": 92.0
+    }
+   ],
+   "DFW_2025": [
+    {
+     "end": "2025-09-02 12:53:00",
+     "hours": 92.0
+    }
+   ],
+   "DTW_2025": [
+    {
+     "end": "2025-09-02 13:53:00",
+     "hours": 92.0
+    }
+   ],
+   "EWR_2025": [
+    {
+     "end": "2025-09-02 12:51:00",
+     "hours": 91.0
+    }
+   ],
+   "FLL_2025": [
+    {
+     "end": "2025-09-02 13:53:00",
+     "hours": 92.0
+    }
+   ],
+   "HNL_2025": [
+    {
+     "end": "2025-09-02 07:53:00",
+     "hours": 91.0
+    }
+   ],
+   "IAD_2025": [
+    {
+     "end": "2025-09-02 12:52:00",
+     "hours": 91.0
+    }
+   ],
+   "IAH_2025": [
+    {
+     "end": "2025-09-02 11:53:00",
+     "hours": 91.0
+    }
+   ],
+   "JFK_2025": [
+    {
+     "end": "2025-09-02 12:51:00",
+     "hours": 91.0
+    }
+   ],
+   "LAS_2025": [
+    {
+     "end": "2025-09-02 09:56:00",
+     "hours": 91.0
+    }
+   ],
+   "LAX_2025": [
+    {
+     "end": "2025-09-02 09:53:00",
+     "hours": 91.0
+    }
+   ],
+   "LGA_2025": [
+    {
+     "end": "2025-09-02 12:51:00",
+     "hours": 91.0
+    }
+   ],
+   "MCO_2025": [
+    {
+     "end": "2025-09-02 12:53:00",
+     "hours": 91.0
+    }
+   ],
+   "MDW_2025": [
+    {
+     "end": "2025-09-02 12:53:00",
+     "hours": 92.0
+    }
+   ],
+   "MEM_2025": [
+    {
+     "end": "2025-09-02 11:54:00",
+     "hours": 91.0
+    }
+   ],
+   "MIA_2025": [
+    {
+     "end": "2025-09-02 13:53:00",
+     "hours": 92.0
+    }
+   ],
+   "MSP_2025": [
+    {
+     "end": "2025-09-02 11:53:00",
+     "hours": 91.0
+    }
+   ],
+   "ORD_2025": [
+    {
+     "end": "2025-09-02 11:51:00",
+     "hours": 91.0
+    }
+   ],
+   "PHL_2025": [
+    {
+     "end": "2025-09-02 12:54:00",
+     "hours": 91.0
+    }
+   ],
+   "PHX_2025": [
+    {
+     "end": "2025-09-02 10:51:00",
+     "hours": 91.0
+    }
+   ],
+   "SAN_2025": [
+    {
+     "end": "2025-09-02 09:51:00",
+     "hours": 91.0
+    }
+   ],
+   "SEA_2025": [
+    {
+     "end": "2025-09-02 09:53:00",
+     "hours": 91.0
+    }
+   ],
+   "SFO_2025": [
+    {
+     "end": "2025-09-02 09:56:00",
+     "hours": 91.0
+    }
+   ],
+   "SLC_2025": [
+    {
+     "end": "2025-09-02 10:54:00",
+     "hours": 91.0
+    }
+   ],
+   "TPA_2025": [
+    {
+     "end": "2025-09-02 12:53:00",
+     "hours": 91.0
+    }
+   ]
+  },
+  "max_dry_bulb_over_all_files": 272.0,
+  "max_visibility_over_all_files": 177.028,
+  "units_note": "max dry-bulb < 60 and max visibility ~16.09 => metric units (degC, km, m/s, mm)"
+ }
+}

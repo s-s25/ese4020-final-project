@@ -1,0 +1,31 @@
+# ESE 4020 final project: baseline checkpoint pipeline. Every target is rerunnable from scratch.
+PY := .venv/bin/python
+SHELL := /bin/bash
+
+.PHONY: all venv download clean_data test baseline bootstrap figure txt
+
+all: download clean_data test baseline bootstrap figure txt
+
+venv:
+	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+download:            ## BTS 2024-2025 zips + LCDv2 station-years into data/raw/ (cached)
+	mkdir -p logs && $(PY) -m src.download 2>&1 | tee logs/download.log
+
+clean_data:          ## raw zips -> data/processed/*.parquet + results/data_summary.json
+	$(PY) -m src.clean_bts 2>&1 | tee logs/clean_bts.log
+
+test:                ## cutoff-rule and bootstrap unit tests
+	$(PY) -m pytest -q tests
+
+baseline:            ## week-out logistic baseline: CV grid, OOF predictions, floors
+	$(PY) -m src.baseline_week_out 2>&1 | tee logs/baseline_week_out.log
+
+bootstrap:           ## day-level bootstrap intervals -> results/baseline_week_out.json
+	$(PY) -m src.run_bootstrap 2>&1 | tee logs/bootstrap.log
+
+figure:              ## baseline.png
+	$(PY) -m src.make_figure
+
+txt:                 ## baseline.txt from results/*.json, with word count
+	$(PY) -m src.make_baseline_txt
