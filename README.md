@@ -4,11 +4,26 @@
 Question: how much do later information (week out -> morning of -> two hours out) and model
 flexibility improve prediction of 15+ minute arrival delays on 2025 Core 30 routes? See docs/proposal.md.
 
+## Getting the data
+
+`data/` is not in git. Two ways to fill `data/raw/` (BTS zips + NOAA LCDv2 CSVs, 1.2 GB):
+
+- **Shared snapshot (fast, recommended):** the exact files behind the checkpoint results are in
+  [this Google Drive folder](https://drive.google.com/drive/folders/1PpxI3oaogHQi5cTQZQ8HgbB15K7T6X55)
+  (ask Stephen for access). Download it from the Drive web UI, unzip, and copy its `data/raw/` into
+  this repo so you have `data/raw/bts/*.zip` and `data/raw/lcd/*.csv`.
+- **From the sources:** `make download` (about 20 min; transtats.bts.gov is slow and sometimes times out).
+  It skips files that are already present, so it also fills in anything missing from the snapshot.
+
+Then run `make verify_data`: it checks all 84 files against `docs/data_raw.sha256` (SHA-256, taken
+2026-11-06). A mismatch after `make download` means a source has revised a file since the checkpoint.
+
 ## Reproduce the baseline checkpoint
 
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-make download      # BTS 2024-2025 monthly zips (~700 MB) + NOAA LCDv2 station-years into data/raw/
+make download      # BTS 2024-2025 monthly zips (~700 MB) + NOAA LCDv2 station-years into data/raw/ (or see above)
+make verify_data   # data/raw matches the checkpoint snapshot
 make clean_data    # -> data/processed/*.parquet, results/data_summary.json
 make test          # cutoff rule, bootstrap, inbound-feature tests
 make baseline      # week-out logistic grid (5-fold week-grouped CV on a 1M 2024 subsample, seed 4020)

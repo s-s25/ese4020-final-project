@@ -2,7 +2,7 @@
 PY := .venv/bin/python
 SHELL := /bin/bash
 
-.PHONY: all venv download clean_data test baseline bootstrap figure txt
+.PHONY: all venv download verify_data clean_data test baseline bootstrap figure txt
 
 all: download clean_data test baseline bootstrap figure txt
 
@@ -11,6 +11,9 @@ venv:
 
 download:            ## BTS 2024-2025 zips + LCDv2 station-years into data/raw/ (cached)
 	mkdir -p logs && $(PY) -m src.download 2>&1 | tee logs/download.log
+
+verify_data:         ## check data/raw against the 2026-11-06 snapshot (docs/data_raw.sha256)
+	shasum -a 256 -c --quiet docs/data_raw.sha256 && echo "data/raw matches the snapshot"
 
 clean_data:          ## raw zips -> data/processed/*.parquet + results/data_summary.json
 	$(PY) -m src.clean_bts 2>&1 | tee logs/clean_bts.log
