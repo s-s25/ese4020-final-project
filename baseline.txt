@@ -1,7 +1,7 @@
 # How much do later information and boosting improve flight-delay prediction?
 
 ## Group
-Group [FILL IN], Stephen and Danny
+Group: MHC, Stephen and Danny
 
 ## Changes since the proposal
 Per the feedback: one cutoff function (scheduled departure in UTC; events count only if stamped strictly before it) serves the inbound features and the morning-of weather at both airports. We verified each source's clock (BTS local clock time, LCDv2 local standard time). Error bars: a day-level bootstrap on out-of-fold 2024 predictions; the route-and-hour floor is fit inside each training fold.
