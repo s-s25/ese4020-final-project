@@ -1,0 +1,122 @@
+{
+ "load": {
+  "n_station_years": 60,
+  "raw_rows_all_report_types": 791412,
+  "raw_columns_per_file": [
+   125
+  ],
+  "n_metar_rows": 614287,
+  "n_duplicate_utc_dropped": 121,
+  "hourly_table_shape": [
+   614166,
+   8
+  ],
+  "missing_share": {
+   "wx_temp": 0.0003,
+   "wx_vis": 0.0002,
+   "wx_wind": 0.0008,
+   "wx_precip": 0.2411,
+   "wx_ceil": 0.0281,
+   "wx_adverse": 0.0
+  },
+  "adverse_share": 0.04173138858223998,
+  "median_minutes_between_reports": 60.0
+ },
+ "max_stale_hours": 3,
+ "join": {
+  "2024": {
+   "morning_of": {
+    "min_report_age_min": 1.0,
+    "median_report_age_min": 7.0,
+    "share_missing_or_stale": {
+     "wx_o_temp": 0.0041,
+     "wx_o_vis": 0.004,
+     "wx_o_wind": 0.0041,
+     "wx_o_precip": 0.0324,
+     "wx_o_ceil": 0.0149,
+     "wx_o_adverse": 0.004,
+     "wx_d_temp": 0.0041,
+     "wx_d_vis": 0.004,
+     "wx_d_wind": 0.0042,
+     "wx_d_precip": 0.0326,
+     "wx_d_ceil": 0.0149,
+     "wx_d_adverse": 0.004
+    },
+    "share_cutoff_is_two_hours_out": 0.19178946866623026,
+    "table_shape": [
+     2349446,
+     36
+    ]
+   },
+   "two_hours_out_wx": {
+    "min_report_age_min": 1.0,
+    "median_report_age_min": 25.0,
+    "share_missing_or_stale": {
+     "wx_o_temp": 0.0043,
+     "wx_o_vis": 0.0043,
+     "wx_o_wind": 0.0047,
+     "wx_o_precip": 0.0568,
+     "wx_o_ceil": 0.0153,
+     "wx_o_adverse": 0.0043,
+     "wx_d_temp": 0.0044,
+     "wx_d_vis": 0.0044,
+     "wx_d_wind": 0.0047,
+     "wx_d_precip": 0.0564,
+     "wx_d_ceil": 0.0154,
+     "wx_d_adverse": 0.0043
+    },
+    "table_shape": [
+     2349446,
+     40
+    ]
+   }
+  },
+  "2025": {
+   "morning_of": {
+    "min_report_age_min": 1.0,
+    "median_report_age_min": 7.0,
+    "share_missing_or_stale": {
+     "wx_o_temp": 0.0102,
+     "wx_o_vis": 0.0103,
+     "wx_o_wind": 0.0103,
+     "wx_o_precip": 0.3353,
+     "wx_o_ceil": 0.0829,
+     "wx_o_adverse": 0.0102,
+     "wx_d_temp": 0.0102,
+     "wx_d_vis": 0.0103,
+     "wx_d_wind": 0.0104,
+     "wx_d_precip": 0.3366,
+     "wx_d_ceil": 0.0781,
+     "wx_d_adverse": 0.0102
+    },
+    "share_cutoff_is_two_hours_out": 0.19553403583809048,
+    "table_shape": [
+     2319320,
+     36
+    ]
+   },
+   "two_hours_out_wx": {
+    "min_report_age_min": 1.0,
+    "median_report_age_min": 25.0,
+    "share_missing_or_stale": {
+     "wx_o_temp": 0.0097,
+     "wx_o_vis": 0.0098,
+     "wx_o_wind": 0.0101,
+     "wx_o_precip": 0.3548,
+     "wx_o_ceil": 0.0535,
+     "wx_o_adverse": 0.0096,
+     "wx_d_temp": 0.0097,
+     "wx_d_vis": 0.0098,
+     "wx_d_wind": 0.0101,
+     "wx_d_precip": 0.3544,
+     "wx_d_ceil": 0.0536,
+     "wx_d_adverse": 0.0096
+    },
+    "table_shape": [
+     2319320,
+     40
+    ]
+   }
+  }
+ }
+}

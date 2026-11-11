@@ -1,0 +1,164 @@
+\documentclass{article}
+% Course checkpoint (ESE 4020, due 16 November 2026), set in the official NeurIPS 2026 style
+% (neurips_2026.sty, unmodified, from media.neurips.cc). "preprint" shows author names and prints
+% "Preprint." in the footer: this is a course exercise, not a NeurIPS submission.
+\usepackage[preprint]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=1.4em}
+
+\input{gen/numbers}
+\newcommand{\done}{\textcolor{teal}{\textbf{[have]}}}
+\newcommand{\todo}{\textcolor{orange!80!black}{\textbf{[to do]}}}
+\newcommand{\ens}{\textcolor{orange!80!black}{\textbf{[after Module 7]}}}
+
+\title{How Much Do Later Information and Model Flexibility Improve Flight-Delay Prediction?\\[4pt]
+\normalsize Feasibility checkpoint: data, baseline and paper outline (16 November 2026)}
+
+\author{%
+  Stephen Schmidt \qquad Danny % TODO: Danny's surname
+  \\ Group MHC, ESE 4020 final project
+  \\ \url{https://github.com/s-s25/ese4020-final-project} (private; access on request)
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For 2025 flights between the 30 busiest US airports (FAA Core 30), we ask how much the ROC AUC for predicting a 15+ minute arrival delay rises as the prediction point moves from a week out (schedule only) to the morning of departure (plus airport weather) to two hours out (plus the inbound aircraft's status), and whether flexible models gain more from the extra information than logistic regression does. This checkpoint reports the loaded data (\NCoreTwentyFour{} flights in 2024, \NCoreTwentyFive{} in 2025, \LcdHourlyRows{} weather reports), a logistic-regression baseline at all three prediction points (2024 out-of-fold AUC \AUCWeekOut{} $\to$ \AUCMorningOf{} $\to$ \AUCTwoHrs{}, against a route-and-hour floor of \AUCFloor{}), and the section-by-section plan for the paper. The 2025 test set has not been touched.
+\end{abstract}
+
+% ---------------------------------------------------------------------------------------------
+\section{Data: acquired and loaded}
+
+\paragraph{Sources.} BTS Reporting Carrier On-Time Performance~\cite{bts_ontime}, all 24 monthly files for 2024--2025 (one row per domestic flight, \NRawCols{} columns). NOAA Local Climatological Data v2~\cite{noaa_lcd}, one file per airport and year for the 30 airports (\LcdRawCols{} columns). Both are US government data with no restrictions on publishing derived figures. Raw files: 1.2\,GB, pinned by SHA-256 (\texttt{make verify\_data}).
+
+\begin{table}[h]
+\centering
+\caption{Size and shape of every table the experiments use. Rows are flights unless stated. All tables are built by \texttt{make clean\_data} and \texttt{python -m src.weather}.}
+\label{tab:data}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Table & 2024 & 2025 & Notes \\
+\midrule
+BTS full file (all US airports) & \NFullTwentyFour{} & \NFullTwentyFive{} & \NRawCols{} raw columns; source of inbound legs \\
+Core 30 $\to$ Core 30, flown & \NCoreTwentyFour{} & \NCoreTwentyFive{} & cancelled (\CancelPctTwentyFour{}) and diverted (\DivertPctTwentyFour{}) removed \\
+\quad arrival delay $\geq$ 15 min & \DelayRateTwentyFour{} & \DelayRateTwentyFive{} & the label \texttt{ArrDel15}; no missing tail numbers \\
+Week-out inputs & 7 & 7 & carrier, origin, destination, hour, weekday, month, distance \\
+Morning-of table & \multicolumn{2}{c}{\MorningShapeTwentyFour{} / \MorningShapeTwentyFive{}} & 19 inputs: week out + 6 weather variables $\times$ 2 airports \\
+Two-hours-out table & \multicolumn{2}{c}{\TwoShapeTwentyFour{} / \TwoShapeTwentyFive{}} & 23 inputs: + inbound leg (4) + weather at $T-2$\,h \\
+\midrule
+LCDv2 raw, 60 station-years & \multicolumn{2}{c}{\LcdRawRows{} rows $\times$ \LcdRawCols{}} & all report types \\
+Hourly weather table & \multicolumn{2}{c}{\LcdHourlyRows{} $\times$ \LcdHourlyCols{}} & routine + special METARs, UTC; \LcdDupDropped{} duplicate stamps dropped \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{One cutoff rule.} Every time-stamped input passes through one function: an event counts only if its UTC time is strictly before the flight's cutoff. Week out has no time-stamped inputs; morning of uses the earlier of 06:00 origin clock time and $T-2$\,h (they coincide for \MorningIsTwoHrs{} of flights, the early departures); two hours out uses $T-2$\,h, where $T$ is the scheduled departure. BTS times are local clock time and LCDv2 times are local \emph{standard} time; both clocks were verified (Appendix~\ref{app:issues}). The weather for each airport is the latest report before the cutoff (median age \MorningMedianAge{} min in the morning, \TwoMedianAge{} min at $T-2$\,h). A report older than \MaxStale{}\,h counts as missing and is imputed with the training-fold median.
+
+% ---------------------------------------------------------------------------------------------
+\section{Baseline: logistic regression at all three prediction points}
+
+\paragraph{Protocol (Modules 3--5).} Logistic regression with one-hot categorical inputs and standardized numeric inputs, ridge or lasso penalty, $C \in \{10^{-4},\dots,10^{2}\}$ (saga solver). Tuning uses a fixed random \NSub{}-flight subsample of 2024 (seed 4020) and 5-fold cross-validation grouped by calendar week (\NWeeks{} weeks), so no week is split across folds. Encodings, scaling, imputation and the floor's route-hour rates are all fit inside the training folds. Reported numbers are out-of-fold predictions on all \NSub{} rows. 95\% intervals come from \NBoot{} bootstrap resamples of whole days (\NDays{}), since same-day flights share weather and cascading delays; a per-flight bootstrap gives intervals \WidthRatio{} times narrower. Every point uses the same rows and folds, so gaps between points are paired. The 2025 test set is not used.
+
+\begin{table}[h]
+\centering
+\caption{Out-of-fold 2024 results (95\% day-level bootstrap intervals). Floors: always ``on time'' (AUC 0.5, AP \APOnTime{}) and each route and hour's training-fold delay rate.}
+\label{tab:baseline}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Prediction point & Inputs & Chosen penalty, $C$ & ROC AUC & Avg.\ precision & AUC gain over floor \\
+\midrule
+Route-and-hour floor & -- & -- & \AUCFloor{} [\AUCLoFloor, \AUCHiFloor] & \APFloor{} & -- \\
+Week out & \NInWeekOut{} & \PenWeekOut, \CWeekOut & \AUCWeekOut{} [\AUCLoWeekOut, \AUCHiWeekOut] & \APWeekOut{} & \GapFloorWeekOut{} [\GapFloorLoWeekOut, \GapFloorHiWeekOut] \\
+Morning of & \NInMorningOf{} & \PenMorningOf, \CMorningOf & \AUCMorningOf{} [\AUCLoMorningOf, \AUCHiMorningOf] & \APMorningOf{} & \GapFloorMorningOf{} [\GapFloorLoMorningOf, \GapFloorHiMorningOf] \\
+Two hours out & \NInTwoHrs{} & \PenTwoHrs, \CTwoHrs & \AUCTwoHrs{} [\AUCLoTwoHrs, \AUCHiTwoHrs] & \APTwoHrs{} & \GapFloorTwoHrs{} [\GapFloorLoTwoHrs, \GapFloorHiTwoHrs] \\
+\quad without weather & \NInTwoHrsBts{} & \PenTwoHrsBts, \CTwoHrsBts & \AUCTwoHrsBts{} [\AUCLoTwoHrsBts, \AUCHiTwoHrsBts] & \APTwoHrsBts{} & \GapFloorTwoHrsBts{} [\GapFloorLoTwoHrsBts, \GapFloorHiTwoHrsBts] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.72\linewidth]{../figures/three_points.pdf}
+\caption{The proposal's key figure, logistic regression only so far: 2024 out-of-fold AUC by prediction point with 95\% day-level intervals. The final paper adds random forest and boosting lines and reports 2025 test AUC.}
+\label{fig:points}
+\end{figure}
+
+\paragraph{The number to beat.} Week out, AUC \AUCWeekOut{}. Paired gains: morning-of weather adds \GapMorningWeek{} [\GapLoMorningWeek, \GapHiMorningWeek]; two hours out adds \GapTwoMorning{} [\GapLoTwoMorning, \GapHiTwoMorning] on top of that, and \GapTwoWeek{} [\GapLoTwoWeek, \GapHiTwoWeek] over week out. Refreshed weather at $T-2$\,h adds \GapTwoWxBts{} [\GapLoTwoWxBts, \GapHiTwoWxBts] over the inbound-aircraft inputs alone.
+
+\paragraph{A leakage check that changed our plan.} \UnmatchedTwentyFour{} of 2024 flights have no matched inbound leg: the tail's previous flight ends at another airport (\ReasonElsewhere), its schedule overlaps this one (\ReasonOverlap), the turn exceeds 24\,h (\ReasonLongTurn), or it is the tail's first flight of the year (\ReasonFirstOfYear). These flights are late \UnmatchedDelay{} of the time against \MatchedDelay{} for matched flights. Most look like aircraft swaps, and BTS records the tail that actually flew, so a swap decided after the cutoff could leak through the ``inbound unknown'' input. On matched flights only (\MatchedShare{} of rows), two hours out still beats week out by \MatchedGap{} [\MatchedGapLo, \MatchedGapHi] (AUC \MatchedAUCWeekOut{} $\to$ \MatchedAUCTwoHrs{}). The paper will report both, and will treat the matched-only gain as the conservative estimate.
+
+% ---------------------------------------------------------------------------------------------
+\section{Paper outline (NeurIPS format, 6 pages of main text)}
+
+Status tags: \done{} result or text exists; \todo{} still to produce; \ens{} needs Module 7 (trees, bagging, random forests, boosting), which has not been taught yet. Page budgets add up to 6.
+
+\paragraph{Abstract} (150 words). Question, data, three prediction points, headline 2025 test AUCs with intervals, and whether flexibility helps. \todo{} (written last).
+
+\paragraph{1. Introduction and motivation} (0.75 p). Travellers choosing connection buffers and airlines planning crews need to know \emph{when} a delay warning becomes reliable. Separating the value of information (later prediction point) from the value of flexibility (better model) tells a forecaster whether to invest in data or in models. Contributions: (i) a leakage-controlled design with one cutoff rule shared by all inputs; (ii) a $3 \times 3$ comparison (prediction point $\times$ model) on identical rows and folds; (iii) honest uncertainty from a day-level bootstrap. \done{} proposal text; \todo{} rewrite.
+
+\paragraph{2. Related work} (0.5 p). Reviews of flight-delay prediction~\cite{sternberg2017,carvalho2021}. Rebollo and Balakrishnan~\cite{rebollo2014} use network delay states and random forests to predict delays 2--24\,h ahead, the closest work to our prediction-point question. Delay propagation through aircraft rotations~\cite{pyrgiotis2013} motivates the inbound-aircraft inputs. Leakage~\cite{kaufman2011}: many published flight-delay models report high accuracy using inputs (such as departure delay) that are unknown at prediction time; our cutoff rule is our answer. \todo{} read and confirm each claim.
+
+\paragraph{3. Data and prediction points} (1 p). Table~\ref{tab:data}; Core 30 scope; label definition; the cutoff rule and a timeline diagram of the three cutoffs (new Figure~1); clock checks for both sources. \done{} all numbers; \todo{} timeline diagram.
+
+\paragraph{4. Method} (0.75 p). Inputs at each point. Models: route-and-hour floor; logistic regression with ridge or lasso (baseline, Modules 3 and 5); random forest and gradient boosting \ens{} (Module 7). Tuning: every model gets 20 random-search trials on the fixed \NSub{}-flight subsample with the same week-grouped folds (Module 4), then a refit on all of 2024. Evaluation: one pass over 2025; ROC AUC with average precision alongside; day-level bootstrap intervals; paired bootstrap for every gap (a gap whose interval covers zero is a tie). \done{} logistic and floor; \ens{} trees.
+
+\paragraph{5. Experiments and results} (1.75 p). \emph{Figure 2} (key figure): 2025 test AUC by prediction point, one line per model, floor dashed (Figure~\ref{fig:points} is its logistic-only, 2024 version). \emph{Table 2}: AUC and AP with intervals for 3 points $\times$ 3 models plus floors; paired gaps for information (across points) and for flexibility (boosting minus logistic, per point). \emph{Robustness}: matched-inbound subset; weather ablation at $T-2$\,h. \done{} logistic, 2024 out of fold; \todo{} 2025 test pass; \ens{} trees.
+
+\paragraph{6. Discussion and limitations} (0.75 p). What the rise from left to right means for a traveller. Whether the gap between models widens; if boosting does not beat logistic, we report that plainly. Limitations: the inbound-tail leakage risk above; weather is the latest observation, not a forecast for arrival time; the LCDv2 feed change in September 2025 leaves precipitation blank when zero (missing for \PrecipMissingTwentyFive{} of 2025 morning-of flights against \PrecipMissingTwentyFour{} in 2024) and sky condition more often blank, a shift between train and test; Core 30 routes only; one year of training data. \todo{}.
+
+\paragraph{Ethics and AI use} (in Section 6 or the appendix). Public, non-personal data (tail numbers identify aircraft, not people); how we used Claude Code and how we checked it (\texttt{AI\_LOG.md}). \done{} log kept since day one.
+
+\paragraph{References and appendix} (not counted). Time-zone and clock checks; data issues (Appendix~\ref{app:issues}); full tuning grids and chosen settings; per-fold CV scores; per-flight versus per-day bootstrap widths. \done{} mostly in \texttt{results/}.
+
+\paragraph{Video} (5 minutes, both speak). Stephen: question, data and the cutoff rule (2.5 min). Danny: results, the key figure and limitations (2.5 min). \todo{}.
+
+% ---------------------------------------------------------------------------------------------
+\section{Plan to 11 December}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+When & Work & Who \\
+\midrule
+by 16 Nov & this checkpoint; logistic at all three points (done) & both \\
+17--22 Nov & refit logistic and floors on all of 2024; random-search harness shared by all models; timeline diagram & Stephen \\
+ & read related work and confirm each claim; draft Sections 1--3 & Danny \\
+week Module 7 is taught & random forest and boosting, 20 trials each at 3 points (scikit-learn's histogram boosting is fast on 2.3M rows) & Stephen \\
+by 4 Dec & refit every model on 2024; the single 2025 test pass; paired bootstraps; key figure and Table 2 & both \\
+4--9 Dec & Sections 4--6, abstract, appendix; record the video & both \\
+11 Dec & submit PDF and video link & both \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Risks and fallbacks.} (1) If the tree models run late, the information half of the question is already answerable with logistic regression and the floors. (2) Random-forest fits on 2.3M rows may be slow: we cap tree depth and sample size and fall back to the \NSub{}-flight subsample for the refit. (3) If the 2025 weather shift hurts test AUC, we report it and add a sensitivity run that treats blank precipitation as zero in both years. (4) A negative result (boosting no better than logistic) is reported as such.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\appendix
+\section{Data issues found so far}
+\label{app:issues}
+\begin{itemize}
+\item \textbf{LCDv2 clock.} \LcdArtifactFiles{} files skip one hourly report on the spring-forward day and repeat one on the fall-back day, even at Phoenix and Honolulu, which never change clocks. This is a pipeline artifact; the 3-hourly synoptic reports confirm that the timestamps are local standard time, as documented.
+\item \textbf{LCDv2 gaps.} Every 2025 file has a 91-hour gap ending 2 September 2025 (the v1-to-v2 switch); Fort Lauderdale 2024 lacks 29 days. Values are metric; a few are out of range (dry bulb 272\,\textdegree C), and these are set to missing.
+\item \textbf{LCDv2 after September 2025.} Hourly precipitation is blank when zero, and sky condition is blank more often (Section~6 of the outline).
+\item \textbf{BTS clock.} Scheduled departure in UTC plus \texttt{DepDelay}, read back on the origin's clock, equals \texttt{DepTime} for 99.999\% of flights, so delays place actual events in UTC. Delays that span the spring-forward hour overstate elapsed time by 60 minutes (two nights a year; accepted).
+\item \textbf{Tuning.} The three lasso settings with $C \le 0.01$ never converged in 2000 iterations and scored far below the best in the week-out grid, so the later grids skip them (11 settings rather than 14).
+\end{itemize}
+
+\end{document}
