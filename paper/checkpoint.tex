@@ -47,6 +47,7 @@ For 2025 flights between the 30 busiest US airports (FAA Core 30), we ask how mu
 \caption{Size and shape of every table the experiments use. Rows are flights unless stated. All tables are built by \texttt{make clean\_data} and \texttt{python -m src.weather}.}
 \label{tab:data}
 \small
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lrrl@{}}
 \toprule
 Table & 2024 & 2025 & Notes \\
@@ -61,7 +62,7 @@ Two-hours-out table & \multicolumn{2}{c}{\TwoShapeTwentyFour{} / \TwoShapeTwenty
 LCDv2 raw, 60 station-years & \multicolumn{2}{c}{\LcdRawRows{} rows $\times$ \LcdRawCols{}} & all report types \\
 Hourly weather table & \multicolumn{2}{c}{\LcdHourlyRows{} $\times$ \LcdHourlyCols{}} & routine + special METARs, UTC; \LcdDupDropped{} duplicate stamps dropped \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \paragraph{One cutoff rule.} Every time-stamped input passes through one function: an event counts only if its UTC time is strictly before the flight's cutoff. Week out has no time-stamped inputs; morning of uses the earlier of 06:00 origin clock time and $T-2$\,h (they coincide for \MorningIsTwoHrs{} of flights, the early departures); two hours out uses $T-2$\,h, where $T$ is the scheduled departure. BTS times are local clock time and LCDv2 times are local \emph{standard} time; both clocks were verified (Appendix~\ref{app:issues}). The weather for each airport is the latest report before the cutoff (median age \MorningMedianAge{} min in the morning, \TwoMedianAge{} min at $T-2$\,h). A report older than \MaxStale{}\,h counts as missing and is imputed with the training-fold median.
@@ -69,13 +70,14 @@ Hourly weather table & \multicolumn{2}{c}{\LcdHourlyRows{} $\times$ \LcdHourlyCo
 % ---------------------------------------------------------------------------------------------
 \section{Baseline: logistic regression at all three prediction points}
 
-\paragraph{Protocol (Modules 3--5).} Logistic regression with one-hot categorical inputs and standardized numeric inputs, ridge or lasso penalty, $C \in \{10^{-4},\dots,10^{2}\}$ (saga solver). Tuning uses a fixed random \NSub{}-flight subsample of 2024 (seed 4020) and 5-fold cross-validation grouped by calendar week (\NWeeks{} weeks), so no week is split across folds. Encodings, scaling, imputation and the floor's route-hour rates are all fit inside the training folds. Reported numbers are out-of-fold predictions on all \NSub{} rows. 95\% intervals come from \NBoot{} bootstrap resamples of whole days (\NDays{}), since same-day flights share weather and cascading delays; a per-flight bootstrap gives intervals \WidthRatio{} times narrower. Every point uses the same rows and folds, so gaps between points are paired. The 2025 test set is not used.
+\paragraph{Protocol (Modules 3--5).} Logistic regression with one-hot categorical inputs and standardized numeric inputs, ridge or lasso penalty, $C \in \{10^{-4},\dots,10^{2}\}$ (saga solver). Tuning uses a fixed random \NSub{}-flight subsample of 2024 (seed 4020) and 5-fold cross-validation grouped by calendar week (\NWeeks{} weeks), so no week is split across folds. Encodings, scaling, imputation and the floor's route-hour rates are all fit inside the training folds. Reported numbers are out-of-fold predictions on all \NSub{} rows. 95\% intervals come from \NBoot{} bootstrap resamples of whole days (\NDays{}), since same-day flights share weather and cascading delays; a per-flight bootstrap gives intervals \WidthRatio{} times narrower at week out. Every point uses the same rows and folds, so gaps between points are paired. The 2025 test set is not used.
 
 \begin{table}[h]
 \centering
 \caption{Out-of-fold 2024 results (95\% day-level bootstrap intervals). Floors: always ``on time'' (AUC 0.5, AP \APOnTime{}) and each route and hour's training-fold delay rate.}
 \label{tab:baseline}
 \small
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 Prediction point & Inputs & Chosen penalty, $C$ & ROC AUC & Avg.\ precision & AUC gain over floor \\
@@ -86,7 +88,7 @@ Morning of & \NInMorningOf{} & \PenMorningOf, \CMorningOf & \AUCMorningOf{} [\AU
 Two hours out & \NInTwoHrs{} & \PenTwoHrs, \CTwoHrs & \AUCTwoHrs{} [\AUCLoTwoHrs, \AUCHiTwoHrs] & \APTwoHrs{} & \GapFloorTwoHrs{} [\GapFloorLoTwoHrs, \GapFloorHiTwoHrs] \\
 \quad without weather & \NInTwoHrsBts{} & \PenTwoHrsBts, \CTwoHrsBts & \AUCTwoHrsBts{} [\AUCLoTwoHrsBts, \AUCHiTwoHrsBts] & \APTwoHrsBts{} & \GapFloorTwoHrsBts{} [\GapFloorLoTwoHrsBts, \GapFloorHiTwoHrsBts] \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[h]
@@ -158,7 +160,7 @@ by 4 Dec & refit every model on 2024; the single 2025 test pass; paired bootstra
 \item \textbf{LCDv2 gaps.} Every 2025 file has a 91-hour gap ending 2 September 2025 (the v1-to-v2 switch); Fort Lauderdale 2024 lacks 29 days. Values are metric; a few are out of range (dry bulb 272\,\textdegree C), and these are set to missing.
 \item \textbf{LCDv2 after September 2025.} Hourly precipitation is blank when zero, and sky condition is blank more often (Section~6 of the outline).
 \item \textbf{BTS clock.} Scheduled departure in UTC plus \texttt{DepDelay}, read back on the origin's clock, equals \texttt{DepTime} for 99.999\% of flights, so delays place actual events in UTC. Delays that span the spring-forward hour overstate elapsed time by 60 minutes (two nights a year; accepted).
-\item \textbf{Tuning.} The three lasso settings with $C \le 0.01$ never converged in 2000 iterations and scored far below the best in the week-out grid, so the later grids skip them (11 settings rather than 14).
+\item \textbf{Tuning.} The three lasso settings with $C \le 0.01$ never converged in 2000 iterations and scored far below the best in the week-out grid, so the later grids skip them (\NSetMorningOf{} settings rather than \NSetWeekOut{}).
 \end{itemize}
 
 \end{document}

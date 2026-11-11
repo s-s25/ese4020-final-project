@@ -48,7 +48,8 @@ def main() -> None:
         d = data["years"][y]
         M[f"NFull{tag}"] = n(d["n_full_file"])
         M[f"NCore{tag}"] = n(d["n_after_drop"])
-        M[f"DelayRate{tag}"] = f"{d['delay_rate_pct']:.1f}\\%"
+        # 2025 is the test set: its outcome rate is deliberately not computed (data_summary.json note)
+        M[f"DelayRate{tag}"] = f"{d['delay_rate_pct']:.1f}\\%" if "delay_rate_pct" in d else "held out"
         M[f"CancelPct{tag}"] = f"{d['cancelled_pct']:.1f}\\%"
         M[f"DivertPct{tag}"] = f"{d['diverted_pct']:.1f}\\%"
         j = wx["join"][y]

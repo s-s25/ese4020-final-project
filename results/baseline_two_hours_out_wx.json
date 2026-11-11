@@ -1,0 +1,340 @@
+{
+ "point": "two_hours_out_wx",
+ "source": "out-of-fold predictions on the 2024 subsample (results/oof_two_hours_out_wx.parquet)",
+ "n_rows": 1000000,
+ "n_days": 366,
+ "n_boot": 1000,
+ "seed": 4020,
+ "cv": {
+  "train_year": 2024,
+  "seed": 4020,
+  "n_subsample": 1000000,
+  "subsample_delay_rate": 0.226616,
+  "n_folds": 5,
+  "group": "ISO calendar week",
+  "cv_splitter": "sklearn GroupKFold(n_splits=5), shuffle=False (deterministic)",
+  "point": "two_hours_out_wx",
+  "folds": [
+   {
+    "fold": 0,
+    "n_train": 802355,
+    "n_val": 197645,
+    "n_weeks_val": 11,
+    "n_features": 135
+   },
+   {
+    "fold": 1,
+    "n_train": 791200,
+    "n_val": 208800,
+    "n_weeks_val": 11,
+    "n_features": 135
+   },
+   {
+    "fold": 2,
+    "n_train": 807565,
+    "n_val": 192435,
+    "n_weeks_val": 10,
+    "n_features": 135
+   },
+   {
+    "fold": 3,
+    "n_train": 791378,
+    "n_val": 208622,
+    "n_weeks_val": 11,
+    "n_features": 135
+   },
+   {
+    "fold": 4,
+    "n_train": 807502,
+    "n_val": 192498,
+    "n_weeks_val": 10,
+    "n_features": 135
+   }
+  ],
+  "features": [
+   "Reporting_Airline",
+   "Origin",
+   "Dest",
+   "dep_hour",
+   "DayOfWeek",
+   "Month",
+   "inbound_status",
+   "Distance",
+   "turn_sched_min",
+   "inbound_delay_so_far_min",
+   "inbound_known",
+   "wx_o_temp",
+   "wx_o_vis",
+   "wx_o_wind",
+   "wx_o_precip",
+   "wx_o_ceil",
+   "wx_o_adverse",
+   "wx_d_temp",
+   "wx_d_vis",
+   "wx_d_wind",
+   "wx_d_precip",
+   "wx_d_ceil",
+   "wx_d_adverse"
+  ],
+  "n_inputs": 23,
+  "grid": {
+   "penalty": [
+    "l2",
+    "l1"
+   ],
+   "C": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0
+   ],
+   "n_settings": 11,
+   "fast_grid_dropped_lasso_C_le_0.01": true
+  },
+  "solver": "saga",
+  "max_iter": 2000,
+  "grid_wall_seconds": 731.4093677997589,
+  "n_jobs": 12,
+  "total_convergence_warnings": 0,
+  "chosen": {
+   "penalty": "l2",
+   "C": 0.01,
+   "cv_mean_auc": 0.7557311731764516,
+   "cv_sd_auc": 0.0023290190959771003,
+   "cv_se_auc": 0.0010415690038999806,
+   "cv_fold_aucs": [
+    0.753954551850681,
+    0.7569958171861271,
+    0.7552131162599159,
+    0.7534051742982373,
+    0.7590872062872966
+   ]
+  },
+  "top3_settings": [
+   {
+    "penalty": "l2",
+    "C": 0.01,
+    "mean_auc": 0.7557311731764516
+   },
+   {
+    "penalty": "l1",
+    "C": 0.1,
+    "mean_auc": 0.7556955688607127
+   },
+   {
+    "penalty": "l1",
+    "C": 1.0,
+    "mean_auc": 0.7556587739575894
+   }
+  ],
+  "gap_best_minus_second_auc": 3.560431573890188e-05,
+  "gap_best_minus_worst_auc": 0.010535144216089698,
+  "n_settings_within_one_se_of_best": 10,
+  "oof_metrics": {
+   "logistic": {
+    "auc": 0.7550199854646035,
+    "ap": 0.5170963778398979,
+    "brier": 0.14472566545009613
+   },
+   "floor_route_hour": {
+    "auc": 0.651669735261019,
+    "ap": 0.33633187325579716,
+    "brier": 0.16728212682289942
+   },
+   "floor_always_on_time": {
+    "auc": 0.5,
+    "ap": 0.226616,
+    "brier": 0.2266159951686859
+   }
+  },
+  "floor_route_hour_unseen_share": 0.0005950857977565741
+ },
+ "day_bootstrap": {
+  "logistic": {
+   "auc": {
+    "metric": "auc",
+    "unit": "day",
+    "n_rows": 1000000,
+    "n_days": 366,
+    "n_boot": 1000,
+    "seed": 4020,
+    "estimate": 0.7550199854646035,
+    "ci_low": 0.7507168212551516,
+    "ci_high": 0.759339558624701,
+    "boot_sd": 0.002155845606915539
+   },
+   "ap": {
+    "metric": "ap",
+    "unit": "day",
+    "n_rows": 1000000,
+    "n_days": 366,
+    "n_boot": 1000,
+    "seed": 4020,
+    "estimate": 0.5170963778398979,
+    "ci_low": 0.5024013246569417,
+    "ci_high": 0.5311659010302802,
+    "boot_sd": 0.007313125920245126
+   },
+   "brier": {
+    "metric": "brier",
+    "unit": "day",
+    "n_rows": 1000000,
+    "n_days": 366,
+    "n_boot": 1000,
+    "seed": 4020,
+    "estimate": 0.14472567560623278,
+    "ci_low": 0.1411695673627456,
+    "ci_high": 0.1483502385772766,
+    "boot_sd": 0.0018284888713480901
+   }
+  },
+  "floor_route_hour": {
+   "auc": {
+    "metric": "auc",
+    "unit": "day",
+    "n_rows": 1000000,
+    "n_days": 366,
+    "n_boot": 1000,
+    "seed": 4020,
+    "estimate": 0.6516697352610189,
+    "ci_low": 0.647518876818782,
+    "ci_high": 0.6560844632584751,
+    "boot_sd": 0.002169020554680311
+   },
+   "ap": {
+    "metric": "ap",
+    "unit": "day",
+    "n_rows": 1000000,
+    "n_days": 366,
+    "n_boot": 1000,
+    "seed": 4020,
+    "estimate": 0.33633187325579716,
+    "ci_low": 0.3233314308744433,
+    "ci_high": 0.34964759030304404,
+    "boot_sd": 0.006738032614913522
+   },
+   "brier": {
+    "metric": "brier",
+    "unit": "day",
+    "n_rows": 1000000,
+    "n_days": 366,
+    "n_boot": 1000,
+    "seed": 4020,
+    "estimate": 0.16728212684826313,
+    "ci_low": 0.16284128284862903,
+    "ci_high": 0.17167919069548648,
+    "boot_sd": 0.002243179485932923
+   }
+  },
+  "floor_always_on_time": {
+   "auc": {
+    "metric": "auc",
+    "unit": "day",
+    "n_rows": 1000000,
+    "n_days": 366,
+    "n_boot": 1000,
+    "seed": 4020,
+    "estimate": 0.5,
+    "ci_low": 0.5,
+    "ci_high": 0.5,
+    "boot_sd": 0.0
+   },
+   "ap": {
+    "metric": "ap",
+    "unit": "day",
+    "n_rows": 1000000,
+    "n_days": 366,
+    "n_boot": 1000,
+    "seed": 4020,
+    "estimate": 0.226616,
+    "ci_low": 0.21719317139783426,
+    "ci_high": 0.23590542029006634,
+    "boot_sd": 0.00475877238907261
+   },
+   "brier": {
+    "metric": "brier",
+    "unit": "day",
+    "n_rows": 1000000,
+    "n_days": 366,
+    "n_boot": 1000,
+    "seed": 4020,
+    "estimate": 0.226616,
+    "ci_low": 0.21719317139783426,
+    "ci_high": 0.23590542029006634,
+    "boot_sd": 0.00475877238907261
+   }
+  }
+ },
+ "paired_gaps": {
+  "logistic_minus_route_hour_floor_auc": {
+   "metric": "auc",
+   "unit": "day",
+   "n_rows": 1000000,
+   "n_days": 366,
+   "n_boot": 1000,
+   "seed": 4020,
+   "estimate": 0.7550199854646035,
+   "ci_low": 0.7507168212551516,
+   "ci_high": 0.759339558624701,
+   "boot_sd": 0.002155845606915539,
+   "estimate_2": 0.6516697352610189,
+   "diff_estimate": 0.10335025020358457,
+   "diff_ci_low": 0.09819123739270595,
+   "diff_ci_high": 0.10814507261795037,
+   "diff_boot_sd": 0.0026181298857634963
+  },
+  "logistic_minus_route_hour_floor_ap": {
+   "metric": "ap",
+   "unit": "day",
+   "n_rows": 1000000,
+   "n_days": 366,
+   "n_boot": 1000,
+   "seed": 4020,
+   "estimate": 0.5170963778398979,
+   "ci_low": 0.5024013246569417,
+   "ci_high": 0.5311659010302802,
+   "boot_sd": 0.007313125920245126,
+   "estimate_2": 0.33633187325579716,
+   "diff_estimate": 0.18076450458410076,
+   "diff_ci_low": 0.17361824764406483,
+   "diff_ci_high": 0.1873113265287859,
+   "diff_boot_sd": 0.0035506947263610963
+  },
+  "logistic_minus_route_hour_floor_brier": {
+   "metric": "brier",
+   "unit": "day",
+   "n_rows": 1000000,
+   "n_days": 366,
+   "n_boot": 1000,
+   "seed": 4020,
+   "estimate": 0.14472567560623278,
+   "ci_low": 0.1411695673627456,
+   "ci_high": 0.1483502385772766,
+   "boot_sd": 0.0018284888713480901,
+   "estimate_2": 0.16728212684826313,
+   "diff_estimate": -0.022556451242030345,
+   "diff_ci_low": -0.023939922067562406,
+   "diff_ci_high": -0.02114522272331478,
+   "diff_boot_sd": 0.0006950668414493119
+  }
+ },
+ "naive_flight_bootstrap_for_comparison": {
+  "logistic_auc": {
+   "metric": "auc",
+   "unit": "flight",
+   "n_rows": 1000000,
+   "n_days": 366,
+   "n_boot": 1000,
+   "seed": 4020,
+   "estimate": 0.7550199854646035,
+   "ci_low": 0.7539053712418047,
+   "ci_high": 0.7562088604851155,
+   "boot_sd": 0.0005933929103771343
+  },
+  "width_ratio_day_over_flight": 3.743337371593699
+ },
+ "wall_seconds": 367.2688901424408
+}
