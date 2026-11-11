@@ -31,6 +31,19 @@ make bootstrap     # day-level bootstrap intervals -> results/baseline_week_out.
 make figure txt    # baseline.png, baseline.txt (every number comes from results/*.json)
 make two_hours_out # stretch: inbound-aircraft features and the same pipeline at T-2h
 ```
+
+## Checkpoint 16 November (data, baseline at all three points, paper outline)
+
+```
+make weather            # LCDv2 -> data/processed/weather_hourly.parquet; weather at both cutoffs (~1 min)
+make morning_of         # logistic grid + bootstrap at the morning-of point
+make two_hours_out_wx   # same at two hours out, weather refreshed at T-2h
+make check_inbound      # inbound-leg matching breakdown
+make compare            # paired gaps between points; matched-inbound robustness subset
+make pdf                # figures/three_points.pdf, paper/gen/numbers.tex, paper/checkpoint.pdf
+```
+The submitted file is `paper/checkpoint.pdf` (official NeurIPS 2026 style, `preprint` option).
+
 Long steps are best run under `nohup ... > logs/x.log &`. Random seed 4020 everywhere.
 `results/timezones.md` records what we found about each source's clock. `AI_LOG.md` logs AI use.
 Layout: `src/` scripts, `tests/` pytest, `data/` (ignored), `results/` machine-written outputs.

@@ -1,0 +1,89 @@
+{
+ "2024": {
+  "n_full": 7079061,
+  "full_rows_without_tail": 20152,
+  "n_core30_flown": 2349446,
+  "reason_share": {
+   "matched": 0.94234,
+   "previous_leg_ends_elsewhere": 0.0239,
+   "turn_over_24h": 0.02081,
+   "overlaps_previous_leg": 0.01184,
+   "first_flight_of_tail_in_year": 0.00112
+  },
+  "reason_count": {
+   "matched": 2213966,
+   "previous_leg_ends_elsewhere": 56152,
+   "turn_over_24h": 48888,
+   "overlaps_previous_leg": 27806,
+   "first_flight_of_tail_in_year": 2634
+  },
+  "first_flight_of_tail_on_jan_1_share_of_that_reason": 0.6962794229309036,
+  "ends_elsewhere_fixed_by_skipping_cancelled_legs_share": 0.1823443510471577,
+  "ends_elsewhere_prev_leg_other_carrier_share": 0.0,
+  "matched_prev_leg_cancelled_share": 0.0015614512598657792,
+  "matched_prev_leg_diverted_share": 0.002067330753950151,
+  "matched_prev_leg_other_carrier_share": 0.0,
+  "unknown_rate_by_carrier": {
+   "YX": 0.0283,
+   "WN": 0.0303,
+   "OO": 0.034,
+   "NK": 0.0344,
+   "MQ": 0.0366,
+   "OH": 0.0402,
+   "DL": 0.0429,
+   "F9": 0.0457,
+   "AS": 0.0479,
+   "9E": 0.0578,
+   "B6": 0.0801,
+   "UA": 0.0811,
+   "AA": 0.0812,
+   "HA": 0.1134,
+   "G4": 0.1431
+  },
+  "delay_rate_matched": 0.21258637309074402,
+  "delay_rate_unmatched": 0.4599793255329132
+ },
+ "2025": {
+  "n_full": 7001619,
+  "full_rows_without_tail": 12501,
+  "n_core30_flown": 2319320,
+  "reason_share": {
+   "matched": 0.94,
+   "previous_leg_ends_elsewhere": 0.02509,
+   "turn_over_24h": 0.02192,
+   "overlaps_previous_leg": 0.01183,
+   "first_flight_of_tail_in_year": 0.00116
+  },
+  "reason_count": {
+   "matched": 2180165,
+   "previous_leg_ends_elsewhere": 58198,
+   "turn_over_24h": 50829,
+   "overlaps_previous_leg": 27432,
+   "first_flight_of_tail_in_year": 2696
+  },
+  "first_flight_of_tail_on_jan_1_share_of_that_reason": 0.7077151335311572,
+  "ends_elsewhere_fixed_by_skipping_cancelled_legs_share": 0.20772191484243444,
+  "ends_elsewhere_prev_leg_other_carrier_share": 0.0,
+  "matched_prev_leg_cancelled_share": 0.0018072026658532726,
+  "matched_prev_leg_diverted_share": 0.0022686356307894126,
+  "matched_prev_leg_other_carrier_share": 0.0,
+  "unknown_rate_by_carrier": {
+   "WN": 0.0308,
+   "OO": 0.0356,
+   "YX": 0.0377,
+   "NK": 0.0393,
+   "MQ": 0.0409,
+   "DL": 0.0437,
+   "AS": 0.0481,
+   "F9": 0.0545,
+   "OH": 0.0694,
+   "UA": 0.079,
+   "AA": 0.083,
+   "B6": 0.0861,
+   "G4": 0.0909,
+   "HA": 0.1168
+  },
+  "delay_rate_matched": 0.22532469034194946,
+  "delay_rate_unmatched": 0.4509647488594055
+ }
+}

@@ -19,10 +19,13 @@ from sklearn.compose import ColumnTransformer
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
+from sklearn.impute import SimpleImputer
 from sklearn.model_selection import GroupKFold
+from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from src.config import PROCESSED, RESULTS, SEED, TRAIN_YEAR
+from src.weather import WX_COLS
 
 CAT = ["Reporting_Airline", "Origin", "Dest", "dep_hour", "DayOfWeek", "Month"]
 NUM = ["Distance"]
@@ -30,18 +33,27 @@ POINTS = {
     "week_out": {"table": "bts_core30_{year}.parquet", "cat": CAT, "num": NUM},
     "two_hours_out": {"table": "feat_two_hours_out_{year}.parquet", "cat": CAT + ["inbound_status"],
                       "num": NUM + ["turn_sched_min", "inbound_delay_so_far_min", "inbound_known"]},
+    # proposal definitions: morning of = week out + 12 weather inputs (19); two hours out = BTS
+    # inbound inputs + weather refreshed at T-2h (23). Built by src.weather.
+    "morning_of": {"table": "feat_morning_of_{year}.parquet", "cat": CAT, "num": NUM + WX_COLS},
+    "two_hours_out_wx": {"table": "feat_two_hours_out_wx_{year}.parquet", "cat": CAT + ["inbound_status"],
+                         "num": NUM + ["turn_sched_min", "inbound_delay_so_far_min", "inbound_known"] + WX_COLS},
 }
 N_FOLDS = 5
 N_SUB = 1_000_000
 C_GRID = np.logspace(-4, 2, 7)
 PENALTIES = ["l2", "l1"]
 MAX_ITER = 2000
+# --fast-grid: drop lasso C <= 0.01. In the week-out grid those 3 settings never converged in 2000
+# saga iterations (all 10 warnings), took ~27 min per fit, and scored far below the best.
 
 
 def make_preprocessor(cat=CAT, num=NUM) -> ColumnTransformer:
     return ColumnTransformer([
         ("cat", OneHotEncoder(handle_unknown="ignore", dtype=np.float32), cat),
-        ("num", StandardScaler(), num),
+        # median imputation (weather feed gaps) is fit on the training fold, like the scaler;
+        # a no-op for columns without missing values, so week-out results are unchanged
+        ("num", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), num),
     ], sparse_threshold=1.0)
 
 
@@ -72,6 +84,7 @@ def main() -> None:
     ap.add_argument("--n-sub", type=int, default=N_SUB)
     ap.add_argument("--n-jobs", type=int, default=7)
     ap.add_argument("--point", choices=list(POINTS), default="week_out")
+    ap.add_argument("--fast-grid", action="store_true", help="skip lasso with C <= 0.01 (see above)")
     args = ap.parse_args()
     spec = POINTS[args.point]
     cat, num = spec["cat"], spec["num"]
@@ -107,7 +120,8 @@ def main() -> None:
         return
 
     t0 = time.time()
-    tasks = [(k, pen, C) for pen in PENALTIES for C in C_GRID for k in range(N_FOLDS)]
+    settings = [(pen, C) for pen in PENALTIES for C in C_GRID if not (args.fast_grid and pen == "l1" and C <= 0.01 + 1e-12)]
+    tasks = [(k, pen, C) for pen, C in settings for k in range(N_FOLDS)]
     results = Parallel(n_jobs=args.n_jobs, verbose=5)(
         delayed(fit_one)(prepped[k][0], prepped[k][1], prepped[k][2], pen, C) for k, pen, C in tasks)
     grid_seconds = time.time() - t0
@@ -162,7 +176,8 @@ def main() -> None:
         "subsample_delay_rate": float(y.mean()), "n_folds": N_FOLDS, "group": "ISO calendar week",
         "cv_splitter": "sklearn GroupKFold(n_splits=5), shuffle=False (deterministic)",
         "point": args.point, "folds": fold_info, "features": features, "n_inputs": len(features),
-        "grid": {"penalty": PENALTIES, "C": [float(c) for c in C_GRID], "n_settings": len(PENALTIES) * len(C_GRID)},
+        "grid": {"penalty": PENALTIES, "C": [float(c) for c in C_GRID], "n_settings": len(settings),
+                 "fast_grid_dropped_lasso_C_le_0.01": bool(args.fast_grid)},
         "solver": "saga", "max_iter": MAX_ITER, "grid_wall_seconds": grid_seconds, "n_jobs": args.n_jobs,
         "total_convergence_warnings": int(grid["convergence_warnings"].sum()),
         "chosen": {"penalty": best_pen, "C": best_C, "cv_mean_auc": float(best["mean_auc"]),
