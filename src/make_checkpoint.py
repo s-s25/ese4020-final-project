@@ -1,6 +1,6 @@
 """Checkpoint (16 Nov) outputs from results/*.json only:
   figures/three_points.pdf/.png  out-of-fold AUC by prediction point, logistic + route-hour floor
-  paper/gen/numbers.tex          one \\newcommand per number quoted in paper/checkpoint.tex
+  paper/gen/numbers.tex, paper/gen/three_points.pdf          one \\newcommand per number quoted in paper/checkpoint.tex
 Usage: python -m src.make_checkpoint
 """
 import json
@@ -161,6 +161,7 @@ def main() -> None:
     ax.set_axisbelow(True)
     fig.tight_layout()
     fig.savefig(FIG / "three_points.pdf")
+    fig.savefig(GEN / "three_points.pdf")  # copy inside paper/ so the folder compiles on its own (e.g. Overleaf)
     fig.savefig(FIG / "three_points.png", dpi=200)
     print("wrote figures/three_points.pdf/.png")
 
