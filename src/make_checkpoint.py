@@ -132,7 +132,8 @@ def main() -> None:
     print(f"wrote {len(M)} macros to paper/gen/numbers.tex")
 
     # figure: the proposal's key figure, logistic only so far
-    fig, ax = plt.subplots(figsize=(5.5, 3.3))
+    # drawn at print size: the paper includes it at 0.85 x 5.5 in text width, so 8 pt stays 8 pt
+    fig, ax = plt.subplots(figsize=(4.7, 2.9))
     xs = [0, 1, 2]
     labels = ["Week out\n(schedule)", "Morning of\n(+ weather)", "Two hours out\n(+ inbound aircraft)"]
     ax.axhline(fl["auc"]["estimate"], ls="--", lw=1.5, color=GRAY, zorder=1, label="route-and-hour floor (95% band)")
@@ -160,8 +161,8 @@ def main() -> None:
     ax.grid(axis="y", color="#e6e5e1", lw=0.8)
     ax.set_axisbelow(True)
     fig.tight_layout()
-    fig.savefig(FIG / "three_points.pdf")
-    fig.savefig(GEN / "three_points.pdf")  # copy inside paper/ so the folder compiles on its own (e.g. Overleaf)
+    fig.savefig(FIG / "three_points.pdf", metadata={"CreationDate": None})
+    fig.savefig(GEN / "three_points.pdf", metadata={"CreationDate": None})  # copy inside paper/ so the folder compiles on its own (e.g. Overleaf)
     fig.savefig(FIG / "three_points.png", dpi=200)
     print("wrote figures/three_points.pdf/.png")
 
