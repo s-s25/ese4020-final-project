@@ -14,11 +14,16 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{enumitem}
+\usepackage{tabularx}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
 \setlist{nosep, leftmargin=1.4em}
 
 \input{gen/numbers}
 \newcommand{\done}{\textcolor{teal}{\textbf{[have]}}}
 \newcommand{\todo}{\textcolor{orange!80!black}{\textbf{[to do]}}}
+% estimate over its interval, in one table cell
+\newcommand{\ci}[3]{\begin{tabular}[t]{@{}c@{}}#1\\[-1pt]{\scriptsize[#2, #3]}\end{tabular}}
+\newcommand{\stack}[1]{\begin{tabular}[b]{@{}c@{}}#1\end{tabular}}
 \newcommand{\ens}{\textcolor{orange!80!black}{\textbf{[after Module 7]}}}
 
 \title{How Much Do Later Information and Model Flexibility Improve Flight-Delay Prediction?\\[4pt]
@@ -47,8 +52,7 @@ For 2025 flights between the 30 busiest US airports (FAA Core 30), we ask how mu
 \caption{Size and shape of every table the experiments use. Rows are flights unless stated. All tables are built by \texttt{make clean\_data} and \texttt{python -m src.weather}.}
 \label{tab:data}
 \small
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lrrl@{}}
+\begin{tabularx}{\linewidth}{@{}lrr>{\raggedright\arraybackslash}X@{}}
 \toprule
 Table & 2024 & 2025 & Notes \\
 \midrule
@@ -56,13 +60,13 @@ BTS full file (all US airports) & \NFullTwentyFour{} & \NFullTwentyFive{} & \NRa
 Core 30 $\to$ Core 30, flown & \NCoreTwentyFour{} & \NCoreTwentyFive{} & cancelled (\CancelPctTwentyFour{}) and diverted (\DivertPctTwentyFour{}) removed \\
 \quad arrival delay $\geq$ 15 min & \DelayRateTwentyFour{} & \DelayRateTwentyFive{} & the label \texttt{ArrDel15}; no missing tail numbers \\
 Week-out inputs & 7 & 7 & carrier, origin, destination, hour, weekday, month, distance \\
-Morning-of table & \multicolumn{2}{c}{\MorningShapeTwentyFour{} / \MorningShapeTwentyFive{}} & 19 inputs: week out + 6 weather variables $\times$ 2 airports \\
-Two-hours-out table & \multicolumn{2}{c}{\TwoShapeTwentyFour{} / \TwoShapeTwentyFive{}} & 23 inputs: + inbound leg (4) + weather at $T-2$\,h \\
+Morning-of table & \MorningShapeTwentyFour{} & \MorningShapeTwentyFive{} & 19 inputs: week out + 6 weather variables $\times$ 2 airports \\
+Two-hours-out table & \TwoShapeTwentyFour{} & \TwoShapeTwentyFive{} & 23 inputs: + inbound leg (4) + weather at $T-2$\,h \\
 \midrule
-LCDv2 raw, 60 station-years & \multicolumn{2}{c}{\LcdRawRows{} rows $\times$ \LcdRawCols{}} & all report types \\
-Hourly weather table & \multicolumn{2}{c}{\LcdHourlyRows{} $\times$ \LcdHourlyCols{}} & routine + special METARs, UTC; \LcdDupDropped{} duplicate stamps dropped \\
+LCDv2 raw, 60 station-years & \multicolumn{2}{r}{\LcdRawRows{} $\times$ \LcdRawCols{} (both years)} & all report types \\
+Hourly weather table & \multicolumn{2}{r}{\LcdHourlyRows{} $\times$ \LcdHourlyCols{} (both years)} & routine + special METARs, UTC; \LcdDupDropped{} duplicate stamps dropped \\
 \bottomrule
-\end{tabular}}
+\end{tabularx}
 \end{table}
 
 \paragraph{One cutoff rule.} Every time-stamped input passes through one function: an event counts only if its UTC time is strictly before the flight's cutoff. Week out has no time-stamped inputs; morning of uses the earlier of 06:00 origin clock time and $T-2$\,h (they coincide for \MorningIsTwoHrs{} of flights, the early departures); two hours out uses $T-2$\,h, where $T$ is the scheduled departure. BTS times are local clock time and LCDv2 times are local \emph{standard} time; both clocks were verified (Appendix~\ref{app:issues}). The weather for each airport is the latest report before the cutoff (median age \MorningMedianAge{} min in the morning, \TwoMedianAge{} min at $T-2$\,h). A report older than \MaxStale{}\,h counts as missing and is imputed with the training-fold median.
@@ -77,23 +81,22 @@ Hourly weather table & \multicolumn{2}{c}{\LcdHourlyRows{} $\times$ \LcdHourlyCo
 \caption{Out-of-fold 2024 results (95\% day-level bootstrap intervals). Floors: always ``on time'' (AUC 0.5, AP \APOnTime{}) and each route and hour's training-fold delay rate.}
 \label{tab:baseline}
 \small
-\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-Prediction point & Inputs & Chosen penalty, $C$ & ROC AUC & Avg.\ precision & AUC gain over floor \\
+Prediction point & Inputs & \stack{Chosen\\penalty, $C$} & ROC AUC & \stack{Average\\precision} & \stack{AUC gain\\over floor} \\
 \midrule
-Route-and-hour floor & -- & -- & \AUCFloor{} [\AUCLoFloor, \AUCHiFloor] & \APFloor{} & -- \\
-Week out & \NInWeekOut{} & \PenWeekOut, \CWeekOut & \AUCWeekOut{} [\AUCLoWeekOut, \AUCHiWeekOut] & \APWeekOut{} & \GapFloorWeekOut{} [\GapFloorLoWeekOut, \GapFloorHiWeekOut] \\
-Morning of & \NInMorningOf{} & \PenMorningOf, \CMorningOf & \AUCMorningOf{} [\AUCLoMorningOf, \AUCHiMorningOf] & \APMorningOf{} & \GapFloorMorningOf{} [\GapFloorLoMorningOf, \GapFloorHiMorningOf] \\
-Two hours out & \NInTwoHrs{} & \PenTwoHrs, \CTwoHrs & \AUCTwoHrs{} [\AUCLoTwoHrs, \AUCHiTwoHrs] & \APTwoHrs{} & \GapFloorTwoHrs{} [\GapFloorLoTwoHrs, \GapFloorHiTwoHrs] \\
-\quad without weather & \NInTwoHrsBts{} & \PenTwoHrsBts, \CTwoHrsBts & \AUCTwoHrsBts{} [\AUCLoTwoHrsBts, \AUCHiTwoHrsBts] & \APTwoHrsBts{} & \GapFloorTwoHrsBts{} [\GapFloorLoTwoHrsBts, \GapFloorHiTwoHrsBts] \\
+Route-and-hour floor & -- & -- & \ci{\AUCFloor}{\AUCLoFloor}{\AUCHiFloor} & \APFloor{} & -- \\[4pt]
+Week out & \NInWeekOut{} & \PenWeekOut, \CWeekOut & \ci{\AUCWeekOut}{\AUCLoWeekOut}{\AUCHiWeekOut} & \ci{\APWeekOut}{\APLoWeekOut}{\APHiWeekOut} & \ci{\GapFloorWeekOut}{\GapFloorLoWeekOut}{\GapFloorHiWeekOut} \\[4pt]
+Morning of & \NInMorningOf{} & \PenMorningOf, \CMorningOf & \ci{\AUCMorningOf}{\AUCLoMorningOf}{\AUCHiMorningOf} & \ci{\APMorningOf}{\APLoMorningOf}{\APHiMorningOf} & \ci{\GapFloorMorningOf}{\GapFloorLoMorningOf}{\GapFloorHiMorningOf} \\[4pt]
+Two hours out & \NInTwoHrs{} & \PenTwoHrs, \CTwoHrs & \ci{\AUCTwoHrs}{\AUCLoTwoHrs}{\AUCHiTwoHrs} & \ci{\APTwoHrs}{\APLoTwoHrs}{\APHiTwoHrs} & \ci{\GapFloorTwoHrs}{\GapFloorLoTwoHrs}{\GapFloorHiTwoHrs} \\[4pt]
+\quad without weather & \NInTwoHrsBts{} & \PenTwoHrsBts, \CTwoHrsBts & \ci{\AUCTwoHrsBts}{\AUCLoTwoHrsBts}{\AUCHiTwoHrsBts} & \ci{\APTwoHrsBts}{\APLoTwoHrsBts}{\APHiTwoHrsBts} & \ci{\GapFloorTwoHrsBts}{\GapFloorLoTwoHrsBts}{\GapFloorHiTwoHrsBts} \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.72\linewidth]{gen/three_points.pdf}
+\includegraphics[width=0.85\linewidth]{gen/three_points.pdf}
 \caption{The proposal's key figure, logistic regression only so far: 2024 out-of-fold AUC by prediction point with 95\% day-level intervals. The final paper adds random forest and boosting lines and reports 2025 test AUC.}
 \label{fig:points}
 \end{figure}
@@ -125,26 +128,26 @@ Status tags: \done{} result or text exists; \todo{} still to produce; \ens{} nee
 
 \paragraph{References and appendix} (not counted). Time-zone and clock checks; data issues (Appendix~\ref{app:issues}); full tuning grids and chosen settings; per-fold CV scores; per-flight versus per-day bootstrap widths. \done{} mostly in \texttt{results/}.
 
-\paragraph{Video} (5 minutes, both speak). Stephen: question, data and the cutoff rule (2.5 min). Danny: results, the key figure and limitations (2.5 min). \todo{}.
+\paragraph{Video} (5 minutes, both speak). Stephen: question, data and the cutoff rule (2.5 min). Daniel: results, the key figure and limitations (2.5 min). \todo{}.
 
 % ---------------------------------------------------------------------------------------------
 \section{Plan to 11 December}
 
 \begin{center}
 \small
-\begin{tabular}{@{}lll@{}}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
 \toprule
 When & Work & Who \\
 \midrule
 by 16 Nov & this checkpoint; logistic at all three points (done) & both \\
 17--22 Nov & refit logistic and floors on all of 2024; random-search harness shared by all models; timeline diagram & Stephen \\
- & read related work and confirm each claim; draft Sections 1--3 & Danny \\
-week Module 7 is taught & random forest and boosting, 20 trials each at 3 points (scikit-learn's histogram boosting is fast on 2.3M rows) & Stephen \\
+ & read related work and confirm each claim; draft Sections 1--3 & Daniel \\
+Module 7 week & random forest and boosting, 20 trials each at 3 points (scikit-learn's histogram boosting is fast on 2.3M rows) & Stephen \\
 by 4 Dec & refit every model on 2024; the single 2025 test pass; paired bootstraps; key figure and Table 2 & both \\
 4--9 Dec & Sections 4--6, abstract, appendix; record the video & both \\
 11 Dec & submit PDF and video link & both \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 
 \paragraph{Risks and fallbacks.} (1) If the tree models run late, the information half of the question is already answerable with logistic regression and the floors. (2) Random-forest fits on 2.3M rows may be slow: we cap tree depth and sample size and fall back to the \NSub{}-flight subsample for the refit. (3) If the 2025 weather shift hurts test AUC, we report it and add a sensitivity run that treats blank precipitation as zero in both years. (4) A negative result (boosting no better than logistic) is reported as such.
