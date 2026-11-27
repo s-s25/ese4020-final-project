@@ -17,6 +17,7 @@
 \usepackage{enumitem}
 \usepackage{tabularx}
 \usepackage{array}
+\usepackage{float}
 \hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
 \setlist{nosep, leftmargin=1.4em}
 
@@ -39,7 +40,7 @@
 \maketitle
 
 \begin{abstract}
-A delay warning is only useful if it comes early enough to act on, and early warnings have less to go on. For 2025 flights between the 30 busiest US airports (\NCoreTwentyFive{} flights), we measure how the ROC AUC for predicting a 15-minute arrival delay rises as the prediction point moves from a week out (schedule only) to the morning of departure (plus airport weather) to two hours out (plus the status of the inbound aircraft), and whether flexible models gain more from the added information than logistic regression does. Every input passes one cutoff rule, every model is tuned on 2024 with the same week-grouped folds and budget, and 2025 is scored once. Logistic regression rises from \AUCTestLogWeek{} to \AUCTestLogMorning{} to \AUCTestLogTwo{}; gradient boosting from \AUCTestHGBWeek{} to \AUCTestHGBMorning{} to \AUCTestHGBTwo{}. Boosting's lead over logistic regression changes by \GAUCTestDogHGBTwo{} (95\% day-level bootstrap interval \GAUCTestDogHGBTwoLo{} to \GAUCTestDogHGBTwoHi{}) between a week out and two hours out.
+A delay warning is only useful if it comes early enough to act on, and early warnings have less to go on. For 2025 flights between the 30 busiest US airports (\NCoreTwentyFive{} flights), we measure how the ROC AUC for predicting a 15-minute arrival delay rises as the prediction point moves from a week out (schedule only) to the morning of departure (plus airport weather) to two hours out (plus the status of the inbound aircraft), and whether flexible models gain more from the added information than logistic regression does. Every input passes one cutoff rule, every model is tuned on 2024 with the same week-grouped folds and budget, and 2025 is scored once. Logistic regression rises from \AUCTestLogWeek{} to \AUCTestLogMorning{} to \AUCTestLogTwo{}; gradient boosting from \AUCTestHGBWeek{} to \AUCTestHGBMorning{} to \AUCTestHGBTwo{}. Information helps most: the inbound aircraft adds three to five times as much as the weather. Flexibility helps more as information is added: boosting's lead over logistic regression grows from \GAUCTestFlexWeekHGBLog{} a week out to \GAUCTestFlexTwoHGBLog{} two hours out, a difference of \GAUCTestDogHGBTwo{} (95\% day-level bootstrap interval \GAUCTestDogHGBTwoLo{} to \GAUCTestDogHGBTwoHi{}). A week out, logistic regression cannot be distinguished from each route and hour's historical delay rate.
 \end{abstract}
 
 % =============================================================================================
@@ -47,7 +48,7 @@ A delay warning is only useful if it comes early enough to act on, and early war
 
 Travellers choosing a connection buffer and airlines planning crews and gates do not only need a delay forecast; they need to know \emph{when} a forecast becomes reliable. A week ahead, only the schedule is known. On the morning of departure the weather at both airports is known. Two hours before departure the airline also knows where the aircraft that will fly the flight is, and whether it is already late. Each step adds information, and each step leaves less time to act.
 
-Two different investments can improve such a forecast: better information (waiting for, or buying, later data) and a more flexible model. They are easy to confuse. A flexible model evaluated only with rich late inputs can look like a modelling advance when most of its gain comes from the inputs, and the reverse. We separate the two with a $3 \times 3$ design: three prediction points crossed with three models of increasing flexibility (logistic regression, random forest, gradient boosting), all fit to the same flights, the same folds and the same tuning budget. The rise across prediction points for a fixed model is the value of information; the gap between models at a fixed point is the value of flexibility; and whether that gap widens from left to right answers whether flexibility matters more when there is more to learn from.
+Two different investments can improve such a forecast: better information (waiting for, or buying, later data) and a more flexible model. They are easy to confuse. A flexible model evaluated only with rich late inputs can look like a modelling advance when most of its gain comes from the inputs, and the reverse. We separate the two with a $3 \times 3$ design: three prediction points crossed with three models of increasing flexibility (logistic regression, random forest, gradient boosting), all fit to the same flights with the same folds. The rise across prediction points for a fixed model is the value of information; the gap between models at a fixed point is the value of flexibility; and whether that gap widens from left to right answers whether flexibility matters more when there is more to learn from.
 
 Our question is: \emph{for 2025 flights between the FAA Core 30 airports, how much does test ROC AUC for a 15+ minute arrival delay rise from a week out to the morning of departure to two hours out, and does gradient boosting's lead over logistic regression grow as information is added?}
 
@@ -102,18 +103,24 @@ Reviews of flight-delay prediction~\cite{sternberg2017,carvalho2021} survey stat
 \centering
 \caption{Paired AUC gaps with 95\% bootstrap intervals, resampling whole days or whole weeks of 2025 (same replicates for every model and point), and the same gaps on 2024 out-of-fold predictions.}
 \label{tab:gaps}
-\small
-\setlength{\tabcolsep}{4pt}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 \input{gen/table_gaps}
 \end{table}
 
-% RESULTS-PROSE (written after the 2025 pass)
+\paragraph{Information.} Every model improves at each later point (Figure~\ref{fig:key}a, Table~\ref{tab:results}). For logistic regression, the morning-of weather adds \GAUCTestInfoLogMorningWeek{} [\GAUCTestInfoLogMorningWeekLo, \GAUCTestInfoLogMorningWeekHi] in AUC, and the inbound aircraft with refreshed weather adds \GAUCTestInfoLogTwoMorning{} [\GAUCTestInfoLogTwoMorningLo, \GAUCTestInfoLogTwoMorningHi] on top of that, so two hours out beats a week out by \GAUCTestInfoLogTwoWeek{} [\GAUCTestInfoLogTwoWeekLo, \GAUCTestInfoLogTwoWeekHi]. For boosting the total gain is \GAUCTestInfoHGBTwoWeek{} [\GAUCTestInfoHGBTwoWeekLo, \GAUCTestInfoHGBTwoWeekHi]. For every model the step to two hours out is three to five times the step to the morning of. Average precision shows the same pattern more sharply: against a base rate of \DelayRateTwentyFive{}, boosting's AP rises from \APTestHGBWeek{} a week out to \APTestHGBTwo{} two hours out.
+
+\paragraph{Flexibility, and whether it grows.} Boosting beats logistic regression at every point: by \GAUCTestFlexWeekHGBLog{} [\GAUCTestFlexWeekHGBLogLo, \GAUCTestFlexWeekHGBLogHi] a week out, \GAUCTestFlexMorningHGBLog{} [\GAUCTestFlexMorningHGBLogLo, \GAUCTestFlexMorningHGBLogHi] the morning of, and \GAUCTestFlexTwoHGBLog{} [\GAUCTestFlexTwoHGBLogLo, \GAUCTestFlexTwoHGBLogHi] two hours out (Figure~\ref{fig:key}b). Its lead grows. The difference of gaps between two hours out and a week out is \GAUCTestDogHGBTwo{} [\GAUCTestDogHGBTwoLo, \GAUCTestDogHGBTwoHi] with day blocks and \GAUCTestWkDogHGBTwo{} [\GAUCTestWkDogHGBTwoLo, \GAUCTestWkDogHGBTwoHi] with week blocks (Table~\ref{tab:gaps}). In average precision it is \GAPTestDogHGBTwo{} [\GAPTestDogHGBTwoLo, \GAPTestDogHGBTwoHi]. Almost all of the growth arrives with the inbound aircraft. Between a week out and the morning of, boosting's lead grows by only \GAUCTestDogHGBMorning{} [\GAUCTestDogHGBMorningLo, \GAUCTestDogHGBMorningHi], and the forest's lead does not grow at all (\GAUCTestDogRFMorning{} [\GAUCTestDogRFMorningLo, \GAUCTestDogRFMorningHi]). The random forest sits between the other two models at every point; boosting beats it by \GAUCTestFlexTwoHGBRF{} [\GAUCTestFlexTwoHGBRFLo, \GAUCTestFlexTwoHGBRFHi] two hours out.
+
+\paragraph{The floor.} A week out, logistic regression beats the route-and-hour floor by only \GAUCTestFloorGapLog{} [\GAUCTestFloorGapLogLo, \GAUCTestFloorGapLogHi] on 2025, a tie, although it led by \GAUCCVFloorGapLog{} [\GAUCCVFloorGapLogLo, \GAUCCVFloorGapLogHi] in 2024 cross-validation. Boosting clears the floor by \GAUCTestFloorGapHGB{} [\GAUCTestFloorGapHGBLo, \GAUCTestFloorGapHGBHi]. With the schedule alone, a model barely improves on knowing each route and hour's past delay rate.
+
+\paragraph{Robustness.} Resampling whole weeks widens the intervals for single AUCs and for the gains across points by a factor of 1.5 to 2, because neighbouring days share weather and traffic. The gaps between models and the difference of gaps widen much less, and no conclusion changes (Table~\ref{tab:gaps}). On matched-inbound flights only (\MatchedShareTest{} of 2025 flights), which removes ``inbound unknown'' as a channel for swap leakage, two hours out still beats a week out by \GAUCTestMatchedInfoLogTwoWeek{} [\GAUCTestMatchedInfoLogTwoWeekLo, \GAUCTestMatchedInfoLogTwoWeekHi] for logistic regression and \GAUCTestMatchedInfoHGBTwoWeek{} [\GAUCTestMatchedInfoHGBTwoWeekLo, \GAUCTestMatchedInfoHGBTwoWeekHi] for boosting, and boosting's lead still grows by \GAUCTestMatchedDogHGBTwo{} [\GAUCTestMatchedDogHGBTwoLo, \GAUCTestMatchedDogHGBTwoHi]. Every 2025 AUC is 0.015 to 0.031 lower than its 2024 out-of-fold value (Appendix Table~\ref{tab:cv}), for example \AUCTestLogWeek{} against \AUCCVLogWeek{} for logistic regression a week out, but the gaps between points and between models are close to their 2024 values. The drop is a shift between years, which cross-validation within 2024 cannot show.
 
 % =============================================================================================
 \section{Discussion and limitations}
 \label{sec:limits}
 
-% DISCUSSION-PROSE (written after the 2025 pass)
+For a traveller, a delay warning a week out is weak. Its AUC of about 0.65 is barely above what the route and hour alone give. The morning-of weather helps a little. The warning becomes useful two hours out, when the inbound aircraft's status is known, and there a flexible model adds about half as much as the information itself (\GAUCTestFlexTwoHGBLog{} on top of logistic regression's gain of \GAUCTestInfoLogTwoWeek{}). So the two investments are not separate. Information is worth the most, and a flexible model is worth the most where the information is richest. One reading is that an inbound delay matters only relative to the scheduled turn: a 40-minute late inbound aircraft is harmless with a two-hour turn and passes straight through with a 45-minute one. Trees can represent that threshold, while a model additive in its inputs cannot. We have not tested this explanation; adding the slack (turn time minus delay so far) as an input to logistic regression, checked by 2024 cross-validation, would test it.
 
 \paragraph{Limitations.}
 \begin{itemize}
@@ -121,7 +128,8 @@ Reviews of flight-delay prediction~\cite{sternberg2017,carvalho2021} survey stat
 \item \textbf{Observed weather, not forecasts.} The morning-of and two-hours-out inputs are the latest observation at each airport, not a forecast for the time of departure or arrival, so the value of weather is understated relative to a forecaster who has forecasts, and conditions at the destination at arrival time are not used.
 \item \textbf{The 2025 weather feed change.} From September 2025 LCDv2 writes ``none'' as a blank. Our rule (blank = none, fixed before testing) matches the new coding, but before the switch some blanks are true gaps that the rule also sets to none, and sky conditions are blank more often after the switch, so the weather inputs shift between training and test.
 \item \textbf{Scope.} Core 30 routes only, one training year, and arrival delays of at least 15 minutes; cancelled and diverted flights are excluded although they are the worst outcomes for a traveller. We assess ranking (AUC, AP), not calibration.
-\item \textbf{Tuning budget.} The tree models got 20 random trials; logistic regression got its full 11- or 14-setting grid over its two hyperparameters. Neither budget is exhaustive.
+\item \textbf{Tuning budget.} The tree models got 20 random trials; logistic regression got its full 11- or 14-setting grid over its two hyperparameters. Neither budget is exhaustive. Two chosen settings sit at the edge of their ranges: the forest's minimum leaf size (11, against a lower bound of 10) at every point, and boosting's number of rounds at two hours out (496 of at most 500). Both trees might do somewhat better with wider ranges, which would widen rather than close the gaps we report.
+\item \textbf{One test year.} 2025 AUCs are 0.015 to 0.031 below the 2024 cross-validation values. Our intervals cover resampling of days within 2025, not a different year.
 \end{itemize}
 
 \begin{ack}
@@ -146,7 +154,7 @@ Reviews of flight-delay prediction~\cite{sternberg2017,carvalho2021} survey stat
 \label{app:tuning}
 Random forest: 200 trees; \texttt{min\_samples\_leaf} log-uniform on [10, 500]; \texttt{max\_features} uniform on [0.2, 0.6]; rows per tree uniform on [40{,}000, 200{,}000]; \texttt{max\_depth} $\in$ \{none, 15, 25\}. Gradient boosting: learning rate log-uniform on [0.02, 0.3]; 100 to 500 rounds (no early stopping, whose internal validation split would ignore the week grouping); 15 to 127 leaves; \texttt{min\_samples\_leaf} log-uniform on [20, 2000]; L2 penalty log-uniform on [$10^{-3}$, 10]; feature fraction uniform on [0.5, 1]. Chosen settings and every trial are in \texttt{results/trees\_*}. Table~\ref{tab:cv} gives the 2024 out-of-fold AUC of the chosen settings on the tuning subsample.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \caption{2024 out-of-fold ROC AUC on the 1M-flight tuning subsample (95\% day-level intervals).}
 \label{tab:cv}

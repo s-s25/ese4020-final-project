@@ -346,6 +346,28 @@
        "ci_high": 0.024234296993927058,
        "boot_sd": 0.0031609958425598216,
        "share_above_zero": 1.0
+      },
+      "floor:rf@week-floor": {
+       "terms": {
+        "rf@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.028344539268902902,
+       "ci_low": 0.02220512945076252,
+       "ci_high": 0.034144781190118344,
+       "boot_sd": 0.003001572552075284,
+       "share_above_zero": 1.0
+      },
+      "floor:hgb@week-floor": {
+       "terms": {
+        "hgb@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.03493068045674619,
+       "ci_low": 0.02859538878343293,
+       "ci_high": 0.0409084764323253,
+       "boot_sd": 0.003071898401437811,
+       "share_above_zero": 1.0
       }
      }
     },
@@ -672,6 +694,28 @@
        "ci_low": 0.01603087972467416,
        "ci_high": 0.03329593640864686,
        "boot_sd": 0.004364382214151475,
+       "share_above_zero": 1.0
+      },
+      "floor:rf@week-floor": {
+       "terms": {
+        "rf@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.043435486130867174,
+       "ci_low": 0.03427217697675479,
+       "ci_high": 0.05243350874214955,
+       "boot_sd": 0.004572888968025249,
+       "share_above_zero": 1.0
+      },
+      "floor:hgb@week-floor": {
+       "terms": {
+        "hgb@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.05170588922385322,
+       "ci_low": 0.042900424521592116,
+       "ci_high": 0.06061019615302884,
+       "boot_sd": 0.004597789704456691,
        "share_above_zero": 1.0
       }
      }
@@ -1010,6 +1054,28 @@
        "ci_high": 0.026673255198016912,
        "boot_sd": 0.004795998618015205,
        "share_above_zero": 1.0
+      },
+      "floor:rf@week-floor": {
+       "terms": {
+        "rf@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.028344539268902902,
+       "ci_low": 0.0187861646124728,
+       "ci_high": 0.0373800294368207,
+       "boot_sd": 0.004619297779986705,
+       "share_above_zero": 1.0
+      },
+      "floor:hgb@week-floor": {
+       "terms": {
+        "hgb@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.03493068045674619,
+       "ci_low": 0.025676301647224144,
+       "ci_high": 0.04339678947935422,
+       "boot_sd": 0.004538577389885413,
+       "share_above_zero": 1.0
       }
      }
     },
@@ -1336,6 +1402,28 @@
        "ci_low": 0.009932138944970232,
        "ci_high": 0.03779366497082955,
        "boot_sd": 0.006923472105481062,
+       "share_above_zero": 1.0
+      },
+      "floor:rf@week-floor": {
+       "terms": {
+        "rf@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.043435486130867174,
+       "ci_low": 0.028396769638807537,
+       "ci_high": 0.05820090480571772,
+       "boot_sd": 0.0074499207840344845,
+       "share_above_zero": 1.0
+      },
+      "floor:hgb@week-floor": {
+       "terms": {
+        "hgb@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.05170588922385322,
+       "ci_low": 0.03687408114186308,
+       "ci_high": 0.06575758421397873,
+       "boot_sd": 0.007221738599712924,
        "share_above_zero": 1.0
       }
      }
@@ -1674,6 +1762,28 @@
        "ci_high": 0.022815666364256346,
        "boot_sd": 0.0031745967298800535,
        "share_above_zero": 1.0
+      },
+      "floor:rf@week-floor": {
+       "terms": {
+        "rf@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.0281717579082168,
+       "ci_low": 0.022190890632621956,
+       "ci_high": 0.03387711612294794,
+       "boot_sd": 0.0030258373229737085,
+       "share_above_zero": 1.0
+      },
+      "floor:hgb@week-floor": {
+       "terms": {
+        "hgb@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.03515602387593442,
+       "ci_low": 0.029193814742510326,
+       "ci_high": 0.04104172639821874,
+       "boot_sd": 0.0030740143497486033,
+       "share_above_zero": 1.0
       }
      }
     },
@@ -2000,6 +2110,28 @@
        "ci_low": 0.014180328470601949,
        "ci_high": 0.03051464389840157,
        "boot_sd": 0.004235135579641708,
+       "share_above_zero": 1.0
+      },
+      "floor:rf@week-floor": {
+       "terms": {
+        "rf@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.041919495604526846,
+       "ci_low": 0.033025324192432495,
+       "ci_high": 0.05104680215305371,
+       "boot_sd": 0.004554639182578938,
+       "share_above_zero": 1.0
+      },
+      "floor:hgb@week-floor": {
+       "terms": {
+        "hgb@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.05091186718669821,
+       "ci_low": 0.04174142658582156,
+       "ci_high": 0.06029435706711781,
+       "boot_sd": 0.004578414343139862,
        "share_above_zero": 1.0
       }
      }

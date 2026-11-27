@@ -1,0 +1,2144 @@
+{
+ "set": "test",
+ "year": 2025,
+ "n_rows": 2319320,
+ "delay_rate": 0.23886268389010573,
+ "models": [
+  "floor",
+  "logistic@week",
+  "logistic@morning",
+  "logistic@two",
+  "rf@week",
+  "rf@morning",
+  "rf@two",
+  "hgb@week",
+  "hgb@morning",
+  "hgb@two"
+ ],
+ "runs": {
+  "day": {
+   "n_rows": 2319320,
+   "n_blocks": 365,
+   "n_boot": 1000,
+   "seed": 4020,
+   "metrics": {
+    "auc": {
+     "models": {
+      "floor": {
+       "estimate": 0.6366471020691643,
+       "ci_low": 0.6319527547163662,
+       "ci_high": 0.6411016058838664,
+       "boot_sd": 0.002380468260107916
+      },
+      "logistic@week": {
+       "estimate": 0.6429456786427759,
+       "ci_low": 0.6338551754862993,
+       "ci_high": 0.6511233294215261,
+       "boot_sd": 0.004384880435551856
+      },
+      "logistic@morning": {
+       "estimate": 0.6658787183575383,
+       "ci_low": 0.6583973711129266,
+       "ci_high": 0.6727967286900252,
+       "boot_sd": 0.003646802365958604
+      },
+      "logistic@two": {
+       "estimate": 0.7382881027009706,
+       "ci_low": 0.7335560044250016,
+       "ci_high": 0.7428104294499328,
+       "boot_sd": 0.002376835271069554
+      },
+      "rf@week": {
+       "estimate": 0.6526280377660406,
+       "ci_low": 0.6435488777991737,
+       "ci_high": 0.6613576917696018,
+       "boot_sd": 0.0046689928265460975
+      },
+      "rf@morning": {
+       "estimate": 0.6753502616751358,
+       "ci_low": 0.6677255456780106,
+       "ci_high": 0.6833236097600255,
+       "boot_sd": 0.0039439584898577264
+      },
+      "rf@two": {
+       "estimate": 0.7789329530531763,
+       "ci_low": 0.7747634933526487,
+       "ci_high": 0.7829097866043703,
+       "boot_sd": 0.002056044563492377
+      },
+      "hgb@week": {
+       "estimate": 0.6555857925088123,
+       "ci_low": 0.6465303212173458,
+       "ci_high": 0.664290546152177,
+       "boot_sd": 0.004598303791908235
+      },
+      "hgb@morning": {
+       "estimate": 0.683501915265425,
+       "ci_low": 0.6762057084746077,
+       "ci_high": 0.6909915689565691,
+       "boot_sd": 0.0037156364615907084
+      },
+      "hgb@two": {
+       "estimate": 0.7872551801913334,
+       "ci_low": 0.7831249767596163,
+       "ci_high": 0.7910733890075533,
+       "boot_sd": 0.002051241256415249
+      }
+     },
+     "contrasts": {
+      "info:logistic:morning-week": {
+       "terms": {
+        "logistic@morning": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.02293303971476246,
+       "ci_low": 0.018646900022292988,
+       "ci_high": 0.027456321420553768,
+       "boot_sd": 0.0023094057720650153,
+       "share_above_zero": 1.0
+      },
+      "info:logistic:two-morning": {
+       "terms": {
+        "logistic@two": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.07240938434343225,
+       "ci_low": 0.06920690894806596,
+       "ci_high": 0.07578595697335173,
+       "boot_sd": 0.0016888165625239897,
+       "share_above_zero": 1.0
+      },
+      "info:logistic:two-week": {
+       "terms": {
+        "logistic@two": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.09534242405819471,
+       "ci_low": 0.08972478181144626,
+       "ci_high": 0.10184139499529662,
+       "boot_sd": 0.003127405217030597,
+       "share_above_zero": 1.0
+      },
+      "info:rf:morning-week": {
+       "terms": {
+        "rf@morning": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.022722223909095174,
+       "ci_low": 0.017479991572254903,
+       "ci_high": 0.028478596475071817,
+       "boot_sd": 0.0029261976648240133,
+       "share_above_zero": 1.0
+      },
+      "info:rf:two-morning": {
+       "terms": {
+        "rf@two": 1,
+        "rf@morning": -1
+       },
+       "estimate": 0.10358269137804055,
+       "ci_low": 0.09900452534540542,
+       "ci_high": 0.1080970566735737,
+       "boot_sd": 0.002385231061975534,
+       "share_above_zero": 1.0
+      },
+      "info:rf:two-week": {
+       "terms": {
+        "rf@two": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.12630491528713572,
+       "ci_low": 0.11878007359788495,
+       "ci_high": 0.13463676745757353,
+       "boot_sd": 0.003987663112719648,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:morning-week": {
+       "terms": {
+        "hgb@morning": 1,
+        "hgb@week": -1
+       },
+       "estimate": 0.027916122756612705,
+       "ci_low": 0.022811694078210855,
+       "ci_high": 0.03366198659229929,
+       "boot_sd": 0.0027760872584217965,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:two-morning": {
+       "terms": {
+        "hgb@two": 1,
+        "hgb@morning": -1
+       },
+       "estimate": 0.10375326492590842,
+       "ci_low": 0.09940179040841711,
+       "ci_high": 0.10774645924832014,
+       "boot_sd": 0.0021132890744640404,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:two-week": {
+       "terms": {
+        "hgb@two": 1,
+        "hgb@week": -1
+       },
+       "estimate": 0.13166938768252112,
+       "ci_low": 0.12462829504246967,
+       "ci_high": 0.13981720016736837,
+       "boot_sd": 0.0037987551583037425,
+       "share_above_zero": 1.0
+      },
+      "flex:week:rf-logistic": {
+       "terms": {
+        "rf@week": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.009682359123264761,
+       "ci_low": 0.0066233474380021145,
+       "ci_high": 0.012606570996964894,
+       "boot_sd": 0.0015298655143615289,
+       "share_above_zero": 1.0
+      },
+      "flex:week:hgb-logistic": {
+       "terms": {
+        "hgb@week": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.012640113866036473,
+       "ci_low": 0.009728364149599886,
+       "ci_high": 0.015764743173398533,
+       "boot_sd": 0.0015574942953669652,
+       "share_above_zero": 1.0
+      },
+      "flex:week:hgb-rf": {
+       "terms": {
+        "hgb@week": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.002957754742771712,
+       "ci_low": 0.001320259339079488,
+       "ci_high": 0.0047199553447767936,
+       "boot_sd": 0.0008818800817360009,
+       "share_above_zero": 1.0
+      },
+      "flex:morning:rf-logistic": {
+       "terms": {
+        "rf@morning": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.009471543317597475,
+       "ci_low": 0.0063534595406245006,
+       "ci_high": 0.01236851406270303,
+       "boot_sd": 0.0014831782200957306,
+       "share_above_zero": 1.0
+      },
+      "flex:morning:hgb-logistic": {
+       "terms": {
+        "hgb@morning": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.017623196907886718,
+       "ci_low": 0.01520863700620142,
+       "ci_high": 0.020212119340282643,
+       "boot_sd": 0.0013051888433806634,
+       "share_above_zero": 1.0
+      },
+      "flex:morning:hgb-rf": {
+       "terms": {
+        "hgb@morning": 1,
+        "rf@morning": -1
+       },
+       "estimate": 0.008151653590289243,
+       "ci_low": 0.005986304392296427,
+       "ci_high": 0.010369324163741145,
+       "boot_sd": 0.0010885054050736671,
+       "share_above_zero": 1.0
+      },
+      "flex:two:rf-logistic": {
+       "terms": {
+        "rf@two": 1,
+        "logistic@two": -1
+       },
+       "estimate": 0.040644850352205775,
+       "ci_low": 0.038676540505806906,
+       "ci_high": 0.04265580553214409,
+       "boot_sd": 0.0010026710710963976,
+       "share_above_zero": 1.0
+      },
+      "flex:two:hgb-logistic": {
+       "terms": {
+        "hgb@two": 1,
+        "logistic@two": -1
+       },
+       "estimate": 0.04896707749036289,
+       "ci_low": 0.047173123987948866,
+       "ci_high": 0.05087765137058191,
+       "boot_sd": 0.0009594129050183006,
+       "share_above_zero": 1.0
+      },
+      "flex:two:hgb-rf": {
+       "terms": {
+        "hgb@two": 1,
+        "rf@two": -1
+       },
+       "estimate": 0.008322227138157112,
+       "ci_low": 0.007089491516608984,
+       "ci_high": 0.009538411604084751,
+       "boot_sd": 0.0006127942282043182,
+       "share_above_zero": 1.0
+      },
+      "dog:hgb:two-week": {
+       "terms": {
+        "hgb@two": 1,
+        "logistic@two": -1,
+        "hgb@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.036326963624326414,
+       "ci_low": 0.033629023249368256,
+       "ci_high": 0.039069857060418704,
+       "boot_sd": 0.0014005544496087324,
+       "share_above_zero": 1.0
+      },
+      "dog:hgb:morning-week": {
+       "terms": {
+        "hgb@morning": 1,
+        "logistic@morning": -1,
+        "hgb@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.004983083041850245,
+       "ci_low": 0.0024865372986377088,
+       "ci_high": 0.007561482050055775,
+       "boot_sd": 0.0012982404064680942,
+       "share_above_zero": 1.0
+      },
+      "dog:rf:two-week": {
+       "terms": {
+        "rf@two": 1,
+        "logistic@two": -1,
+        "rf@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.030962491228941014,
+       "ci_low": 0.027883615977068822,
+       "ci_high": 0.03421246718512547,
+       "boot_sd": 0.001636922728607626,
+       "share_above_zero": 1.0
+      },
+      "dog:rf:morning-week": {
+       "terms": {
+        "rf@morning": 1,
+        "logistic@morning": -1,
+        "rf@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": -0.00021081580566728597,
+       "ci_low": -0.0029864388996343307,
+       "ci_high": 0.0026248502509940677,
+       "boot_sd": 0.0014116792948163797,
+       "share_above_zero": 0.428
+      },
+      "floor:logistic@week-floor": {
+       "terms": {
+        "logistic@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.006298576573611547,
+       "ci_low": -0.0005581535950506144,
+       "ci_high": 0.01305514746170579,
+       "boot_sd": 0.0033647106091480327,
+       "share_above_zero": 0.962
+      },
+      "floor:rf@week-floor": {
+       "terms": {
+        "rf@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.01598093569687631,
+       "ci_low": 0.009177694684186749,
+       "ci_high": 0.022897768980230767,
+       "boot_sd": 0.0035185284009965324,
+       "share_above_zero": 1.0
+      },
+      "floor:hgb@week-floor": {
+       "terms": {
+        "hgb@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.01893869043964802,
+       "ci_low": 0.01208097801192089,
+       "ci_high": 0.02577956005553665,
+       "boot_sd": 0.0035353360879983448,
+       "share_above_zero": 1.0
+      }
+     }
+    },
+    "ap": {
+     "models": {
+      "floor": {
+       "estimate": 0.3264872345022104,
+       "ci_low": 0.3123518690059669,
+       "ci_high": 0.33912375741173467,
+       "boot_sd": 0.006748972187575494
+      },
+      "logistic@week": {
+       "estimate": 0.3537265323394314,
+       "ci_low": 0.33734223254932133,
+       "ci_high": 0.36950517347752576,
+       "boot_sd": 0.007884203891995664
+      },
+      "logistic@morning": {
+       "estimate": 0.37710940133670545,
+       "ci_low": 0.3600185434728609,
+       "ci_high": 0.3925218816675605,
+       "boot_sd": 0.008132587296469327
+      },
+      "logistic@two": {
+       "estimate": 0.5076532456570219,
+       "ci_low": 0.4919314347580562,
+       "ci_high": 0.5211683622744371,
+       "boot_sd": 0.007167522881609644
+      },
+      "rf@week": {
+       "estimate": 0.36684379501475783,
+       "ci_low": 0.34983435230992815,
+       "ci_high": 0.38419597190600946,
+       "boot_sd": 0.008545988804242028
+      },
+      "rf@morning": {
+       "estimate": 0.39448365912205435,
+       "ci_low": 0.37500276667192367,
+       "ci_high": 0.4125325541761533,
+       "boot_sd": 0.009057661723714366
+      },
+      "rf@two": {
+       "estimate": 0.6205834328368001,
+       "ci_low": 0.607036111564358,
+       "ci_high": 0.6323511024918266,
+       "boot_sd": 0.006200727473811595
+      },
+      "hgb@week": {
+       "estimate": 0.3669333227588132,
+       "ci_low": 0.3500205763412901,
+       "ci_high": 0.38357454879592895,
+       "boot_sd": 0.008447434032789901
+      },
+      "hgb@morning": {
+       "estimate": 0.4031523024431505,
+       "ci_low": 0.3837585788057479,
+       "ci_high": 0.42072654218769107,
+       "boot_sd": 0.00905896969504906
+      },
+      "hgb@two": {
+       "estimate": 0.6302844506051292,
+       "ci_low": 0.6168051673287384,
+       "ci_high": 0.6421082984897505,
+       "boot_sd": 0.006255980888759068
+      }
+     },
+     "contrasts": {
+      "info:logistic:morning-week": {
+       "terms": {
+        "logistic@morning": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.023382868997274042,
+       "ci_low": 0.01717503193784164,
+       "ci_high": 0.03051904969754981,
+       "boot_sd": 0.003306233414736595,
+       "share_above_zero": 1.0
+      },
+      "info:logistic:two-morning": {
+       "terms": {
+        "logistic@two": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.1305438443203164,
+       "ci_low": 0.12578199763902528,
+       "ci_high": 0.1360304966950238,
+       "boot_sd": 0.0026069751146465124,
+       "share_above_zero": 1.0
+      },
+      "info:logistic:two-week": {
+       "terms": {
+        "logistic@two": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.15392671331759045,
+       "ci_low": 0.14697499252717064,
+       "ci_high": 0.1617009948157388,
+       "boot_sd": 0.0038073750779564677,
+       "share_above_zero": 1.0
+      },
+      "info:rf:morning-week": {
+       "terms": {
+        "rf@morning": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.02763986410729652,
+       "ci_low": 0.021004341975770193,
+       "ci_high": 0.03483274386829649,
+       "boot_sd": 0.0036861234310129015,
+       "share_above_zero": 1.0
+      },
+      "info:rf:two-morning": {
+       "terms": {
+        "rf@two": 1,
+        "rf@morning": -1
+       },
+       "estimate": 0.2260997737147457,
+       "ci_low": 0.21768743070404076,
+       "ci_high": 0.23402347706851684,
+       "boot_sd": 0.004120527854202175,
+       "share_above_zero": 1.0
+      },
+      "info:rf:two-week": {
+       "terms": {
+        "rf@two": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.25373963782204223,
+       "ci_low": 0.2444241385736301,
+       "ci_high": 0.26380986993169087,
+       "boot_sd": 0.004774045453478605,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:morning-week": {
+       "terms": {
+        "hgb@morning": 1,
+        "hgb@week": -1
+       },
+       "estimate": 0.036218979684337294,
+       "ci_low": 0.029299652724013588,
+       "ci_high": 0.04335586365190541,
+       "boot_sd": 0.0037437269530457107,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:two-morning": {
+       "terms": {
+        "hgb@two": 1,
+        "hgb@morning": -1
+       },
+       "estimate": 0.2271321481619787,
+       "ci_low": 0.21927689923843013,
+       "ci_high": 0.23458203599720157,
+       "boot_sd": 0.0039562755853403755,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:two-week": {
+       "terms": {
+        "hgb@two": 1,
+        "hgb@week": -1
+       },
+       "estimate": 0.263351127846316,
+       "ci_low": 0.2549624005013902,
+       "ci_high": 0.27281350602724314,
+       "boot_sd": 0.004472860119977826,
+       "share_above_zero": 1.0
+      },
+      "flex:week:rf-logistic": {
+       "terms": {
+        "rf@week": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.013117262675326424,
+       "ci_low": 0.009232809202873862,
+       "ci_high": 0.017343694727055537,
+       "boot_sd": 0.002150283658129252,
+       "share_above_zero": 1.0
+      },
+      "flex:week:hgb-logistic": {
+       "terms": {
+        "hgb@week": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.013206790419381775,
+       "ci_low": 0.009102959079332845,
+       "ci_high": 0.017817031858566642,
+       "boot_sd": 0.0022646453355504234,
+       "share_above_zero": 1.0
+      },
+      "flex:week:hgb-rf": {
+       "terms": {
+        "hgb@week": 1,
+        "rf@week": -1
+       },
+       "estimate": 8.952774405535102e-05,
+       "ci_low": -0.0023199166684825454,
+       "ci_high": 0.00246102483165455,
+       "boot_sd": 0.001203155852335343,
+       "share_above_zero": 0.509
+      },
+      "flex:morning:rf-logistic": {
+       "terms": {
+        "rf@morning": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.0173742577853489,
+       "ci_low": 0.011873124890283098,
+       "ci_high": 0.02296066203642345,
+       "boot_sd": 0.002675363023540616,
+       "share_above_zero": 1.0
+      },
+      "flex:morning:hgb-logistic": {
+       "terms": {
+        "hgb@morning": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.026042901106445027,
+       "ci_low": 0.020546696197684344,
+       "ci_high": 0.031489528496890976,
+       "boot_sd": 0.002712255162282173,
+       "share_above_zero": 1.0
+      },
+      "flex:morning:hgb-rf": {
+       "terms": {
+        "hgb@morning": 1,
+        "rf@morning": -1
+       },
+       "estimate": 0.008668643321096126,
+       "ci_low": 0.004893656255545877,
+       "ci_high": 0.012369855789388462,
+       "boot_sd": 0.001901748331737268,
+       "share_above_zero": 1.0
+      },
+      "flex:two:rf-logistic": {
+       "terms": {
+        "rf@two": 1,
+        "logistic@two": -1
+       },
+       "estimate": 0.11293018717977821,
+       "ci_low": 0.10935320258618925,
+       "ci_high": 0.11671755151266044,
+       "boot_sd": 0.0018628969860702619,
+       "share_above_zero": 1.0
+      },
+      "flex:two:hgb-logistic": {
+       "terms": {
+        "hgb@two": 1,
+        "logistic@two": -1
+       },
+       "estimate": 0.12263120494810731,
+       "ci_low": 0.119402635916232,
+       "ci_high": 0.12628559879172366,
+       "boot_sd": 0.0017841181899661482,
+       "share_above_zero": 1.0
+      },
+      "flex:two:hgb-rf": {
+       "terms": {
+        "hgb@two": 1,
+        "rf@two": -1
+       },
+       "estimate": 0.009701017768329101,
+       "ci_low": 0.008093789841912285,
+       "ci_high": 0.011208476591058615,
+       "boot_sd": 0.0008001189484329431,
+       "share_above_zero": 1.0
+      },
+      "dog:hgb:two-week": {
+       "terms": {
+        "hgb@two": 1,
+        "logistic@two": -1,
+        "hgb@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.10942441452872553,
+       "ci_low": 0.10447936780928115,
+       "ci_high": 0.11449616702991713,
+       "boot_sd": 0.0025115872881857947,
+       "share_above_zero": 1.0
+      },
+      "dog:hgb:morning-week": {
+       "terms": {
+        "hgb@morning": 1,
+        "logistic@morning": -1,
+        "hgb@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.012836110687063251,
+       "ci_low": 0.008285080825383932,
+       "ci_high": 0.01721408249595112,
+       "boot_sd": 0.0022653664287846853,
+       "share_above_zero": 1.0
+      },
+      "dog:rf:two-week": {
+       "terms": {
+        "rf@two": 1,
+        "logistic@two": -1,
+        "rf@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.09981292450445178,
+       "ci_low": 0.09467647328056178,
+       "ci_high": 0.10553377110122068,
+       "boot_sd": 0.0027785546153039804,
+       "share_above_zero": 1.0
+      },
+      "dog:rf:morning-week": {
+       "terms": {
+        "rf@morning": 1,
+        "logistic@morning": -1,
+        "rf@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.004256995110022477,
+       "ci_low": -0.00020589649674575256,
+       "ci_high": 0.00875681010839923,
+       "boot_sd": 0.002345793142713518,
+       "share_above_zero": 0.965
+      },
+      "floor:logistic@week-floor": {
+       "terms": {
+        "logistic@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.02723929783722101,
+       "ci_low": 0.019040517455638607,
+       "ci_high": 0.03513384070586578,
+       "boot_sd": 0.0040537183990133,
+       "share_above_zero": 1.0
+      },
+      "floor:rf@week-floor": {
+       "terms": {
+        "rf@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.040356560512547435,
+       "ci_low": 0.031083123413571494,
+       "ci_high": 0.049092326491492956,
+       "boot_sd": 0.004615059680004591,
+       "share_above_zero": 1.0
+      },
+      "floor:hgb@week-floor": {
+       "terms": {
+        "hgb@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.040446088256602786,
+       "ci_low": 0.031549081383854836,
+       "ci_high": 0.048968956927119126,
+       "boot_sd": 0.00445716742804839,
+       "share_above_zero": 1.0
+      }
+     }
+    }
+   },
+   "share_of_rows": 1.0,
+   "delay_rate": 0.23886268389010573
+  },
+  "week": {
+   "n_rows": 2319320,
+   "n_blocks": 53,
+   "n_boot": 1000,
+   "seed": 4020,
+   "metrics": {
+    "auc": {
+     "models": {
+      "floor": {
+       "estimate": 0.6366471020691643,
+       "ci_low": 0.6274278352710825,
+       "ci_high": 0.6457247444116838,
+       "boot_sd": 0.00458248486869119
+      },
+      "logistic@week": {
+       "estimate": 0.6429456786427759,
+       "ci_low": 0.6274396474894206,
+       "ci_high": 0.6586589073463108,
+       "boot_sd": 0.00798807122214269
+      },
+      "logistic@morning": {
+       "estimate": 0.6658787183575383,
+       "ci_low": 0.6554044990762518,
+       "ci_high": 0.6768950793681535,
+       "boot_sd": 0.005459035609935306
+      },
+      "logistic@two": {
+       "estimate": 0.7382881027009706,
+       "ci_low": 0.7314312434908261,
+       "ci_high": 0.7450293937989131,
+       "boot_sd": 0.0034953355494372063
+      },
+      "rf@week": {
+       "estimate": 0.6526280377660406,
+       "ci_low": 0.6360141552392012,
+       "ci_high": 0.6696661383082854,
+       "boot_sd": 0.008584338483087399
+      },
+      "rf@morning": {
+       "estimate": 0.6753502616751358,
+       "ci_low": 0.6627192446291729,
+       "ci_high": 0.6876585558770174,
+       "boot_sd": 0.006247893522179698
+      },
+      "rf@two": {
+       "estimate": 0.7789329530531763,
+       "ci_low": 0.7720660204378845,
+       "ci_high": 0.7854694328156946,
+       "boot_sd": 0.003360023888445146
+      },
+      "hgb@week": {
+       "estimate": 0.6555857925088123,
+       "ci_low": 0.6391558172941857,
+       "ci_high": 0.6720900429339796,
+       "boot_sd": 0.008440301415062907
+      },
+      "hgb@morning": {
+       "estimate": 0.683501915265425,
+       "ci_low": 0.6719841648267468,
+       "ci_high": 0.6952088865836752,
+       "boot_sd": 0.005720005394428611
+      },
+      "hgb@two": {
+       "estimate": 0.7872551801913334,
+       "ci_low": 0.7812354743528422,
+       "ci_high": 0.7932689445892951,
+       "boot_sd": 0.0031134273999144104
+      }
+     },
+     "contrasts": {
+      "info:logistic:morning-week": {
+       "terms": {
+        "logistic@morning": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.02293303971476246,
+       "ci_low": 0.01588368783112696,
+       "ci_high": 0.030616178775816624,
+       "boot_sd": 0.0036982618614536116,
+       "share_above_zero": 1.0
+      },
+      "info:logistic:two-morning": {
+       "terms": {
+        "logistic@two": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.07240938434343225,
+       "ci_low": 0.06764202805737393,
+       "ci_high": 0.07726366011912185,
+       "boot_sd": 0.002489244365537447,
+       "share_above_zero": 1.0
+      },
+      "info:logistic:two-week": {
+       "terms": {
+        "logistic@two": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.09534242405819471,
+       "ci_low": 0.0844638673743308,
+       "ci_high": 0.10674377881624379,
+       "boot_sd": 0.005642311251965793,
+       "share_above_zero": 1.0
+      },
+      "info:rf:morning-week": {
+       "terms": {
+        "rf@morning": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.022722223909095174,
+       "ci_low": 0.013338045541899235,
+       "ci_high": 0.03203482085894984,
+       "boot_sd": 0.004605809178796841,
+       "share_above_zero": 1.0
+      },
+      "info:rf:two-morning": {
+       "terms": {
+        "rf@two": 1,
+        "rf@morning": -1
+       },
+       "estimate": 0.10358269137804055,
+       "ci_low": 0.09656224972963,
+       "ci_high": 0.11073294454968105,
+       "boot_sd": 0.0035638339108645346,
+       "share_above_zero": 1.0
+      },
+      "info:rf:two-week": {
+       "terms": {
+        "rf@two": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.12630491528713572,
+       "ci_low": 0.11220914411936928,
+       "ci_high": 0.1405422435810659,
+       "boot_sd": 0.00707011435920422,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:morning-week": {
+       "terms": {
+        "hgb@morning": 1,
+        "hgb@week": -1
+       },
+       "estimate": 0.027916122756612705,
+       "ci_low": 0.019836846786548665,
+       "ci_high": 0.03675351409808626,
+       "boot_sd": 0.004285752999438298,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:two-morning": {
+       "terms": {
+        "hgb@two": 1,
+        "hgb@morning": -1
+       },
+       "estimate": 0.10375326492590842,
+       "ci_low": 0.09729105451168216,
+       "ci_high": 0.11047172503185239,
+       "boot_sd": 0.0032493697626304594,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:two-week": {
+       "terms": {
+        "hgb@two": 1,
+        "hgb@week": -1
+       },
+       "estimate": 0.13166938768252112,
+       "ci_low": 0.11798490976469045,
+       "ci_high": 0.14548322886080275,
+       "boot_sd": 0.006818022141169078,
+       "share_above_zero": 1.0
+      },
+      "flex:week:rf-logistic": {
+       "terms": {
+        "rf@week": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.009682359123264761,
+       "ci_low": 0.005984936292248552,
+       "ci_high": 0.012976614940677375,
+       "boot_sd": 0.0017376766107279101,
+       "share_above_zero": 1.0
+      },
+      "flex:week:hgb-logistic": {
+       "terms": {
+        "hgb@week": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.012640113866036473,
+       "ci_low": 0.00905738715208427,
+       "ci_high": 0.0157914455757995,
+       "boot_sd": 0.0017557007324551235,
+       "share_above_zero": 1.0
+      },
+      "flex:week:hgb-rf": {
+       "terms": {
+        "hgb@week": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.002957754742771712,
+       "ci_low": 0.000574799032603135,
+       "ci_high": 0.005349403026598137,
+       "boot_sd": 0.0012628049340713363,
+       "share_above_zero": 0.991
+      },
+      "flex:morning:rf-logistic": {
+       "terms": {
+        "rf@morning": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.009471543317597475,
+       "ci_low": 0.005279983640724617,
+       "ci_high": 0.013151672070573927,
+       "boot_sd": 0.0020014269058574534,
+       "share_above_zero": 1.0
+      },
+      "flex:morning:hgb-logistic": {
+       "terms": {
+        "hgb@morning": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.017623196907886718,
+       "ci_low": 0.01466772290210865,
+       "ci_high": 0.02066091552255104,
+       "boot_sd": 0.0016106453980688858,
+       "share_above_zero": 1.0
+      },
+      "flex:morning:hgb-rf": {
+       "terms": {
+        "hgb@morning": 1,
+        "rf@morning": -1
+       },
+       "estimate": 0.008151653590289243,
+       "ci_low": 0.0051729789861514695,
+       "ci_high": 0.011331924550598746,
+       "boot_sd": 0.001586146394046168,
+       "share_above_zero": 1.0
+      },
+      "flex:two:rf-logistic": {
+       "terms": {
+        "rf@two": 1,
+        "logistic@two": -1
+       },
+       "estimate": 0.040644850352205775,
+       "ci_low": 0.03800706266230913,
+       "ci_high": 0.04342641546151726,
+       "boot_sd": 0.0013580372803234937,
+       "share_above_zero": 1.0
+      },
+      "flex:two:hgb-logistic": {
+       "terms": {
+        "hgb@two": 1,
+        "logistic@two": -1
+       },
+       "estimate": 0.04896707749036289,
+       "ci_low": 0.04680054422711866,
+       "ci_high": 0.05140590039708385,
+       "boot_sd": 0.0011562915659262885,
+       "share_above_zero": 1.0
+      },
+      "flex:two:hgb-rf": {
+       "terms": {
+        "hgb@two": 1,
+        "rf@two": -1
+       },
+       "estimate": 0.008322227138157112,
+       "ci_low": 0.006671129655246816,
+       "ci_high": 0.00998689800210383,
+       "boot_sd": 0.000837685049089686,
+       "share_above_zero": 1.0
+      },
+      "dog:hgb:two-week": {
+       "terms": {
+        "hgb@two": 1,
+        "logistic@two": -1,
+        "hgb@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.036326963624326414,
+       "ci_low": 0.033019408452395586,
+       "ci_high": 0.04001444990834083,
+       "boot_sd": 0.0017562096660968722,
+       "share_above_zero": 1.0
+      },
+      "dog:hgb:morning-week": {
+       "terms": {
+        "hgb@morning": 1,
+        "logistic@morning": -1,
+        "hgb@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.004983083041850245,
+       "ci_low": 0.0018494042115675957,
+       "ci_high": 0.00825234094460564,
+       "boot_sd": 0.0016080580767916667,
+       "share_above_zero": 0.998
+      },
+      "dog:rf:two-week": {
+       "terms": {
+        "rf@two": 1,
+        "logistic@two": -1,
+        "rf@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.030962491228941014,
+       "ci_low": 0.027148774426456336,
+       "ci_high": 0.035100998489081485,
+       "boot_sd": 0.0020467152539962582,
+       "share_above_zero": 1.0
+      },
+      "dog:rf:morning-week": {
+       "terms": {
+        "rf@morning": 1,
+        "logistic@morning": -1,
+        "rf@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": -0.00021081580566728597,
+       "ci_low": -0.003916598828113451,
+       "ci_high": 0.0034087591880263097,
+       "boot_sd": 0.0018492091727533128,
+       "share_above_zero": 0.468
+      },
+      "floor:logistic@week-floor": {
+       "terms": {
+        "logistic@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.006298576573611547,
+       "ci_low": -0.004491792893516949,
+       "ci_high": 0.016427541884540084,
+       "boot_sd": 0.005439937394616995,
+       "share_above_zero": 0.872
+      },
+      "floor:rf@week-floor": {
+       "terms": {
+        "rf@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.01598093569687631,
+       "ci_low": 0.004443670610310524,
+       "ci_high": 0.027357665807764973,
+       "boot_sd": 0.005769202913081256,
+       "share_above_zero": 0.999
+      },
+      "floor:hgb@week-floor": {
+       "terms": {
+        "hgb@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.01893869043964802,
+       "ci_low": 0.007362111227834637,
+       "ci_high": 0.02982671333696116,
+       "boot_sd": 0.00581587475014277,
+       "share_above_zero": 0.999
+      }
+     }
+    },
+    "ap": {
+     "models": {
+      "floor": {
+       "estimate": 0.3264872345022104,
+       "ci_low": 0.3050023675450762,
+       "ci_high": 0.3509989493018988,
+       "boot_sd": 0.011685179473651046
+      },
+      "logistic@week": {
+       "estimate": 0.3537265323394314,
+       "ci_low": 0.3257306452438891,
+       "ci_high": 0.38255557418360586,
+       "boot_sd": 0.014391715226555161
+      },
+      "logistic@morning": {
+       "estimate": 0.37710940133670545,
+       "ci_low": 0.3524924651554771,
+       "ci_high": 0.40249529684075463,
+       "boot_sd": 0.01256839514569683
+      },
+      "logistic@two": {
+       "estimate": 0.5076532456570219,
+       "ci_low": 0.48793551281015496,
+       "ci_high": 0.5276684813953273,
+       "boot_sd": 0.010261383085668228
+      },
+      "rf@week": {
+       "estimate": 0.36684379501475783,
+       "ci_low": 0.33604140965337725,
+       "ci_high": 0.398936692638574,
+       "boot_sd": 0.01596893645669098
+      },
+      "rf@morning": {
+       "estimate": 0.39448365912205435,
+       "ci_low": 0.36587222403488245,
+       "ci_high": 0.42379972070498173,
+       "boot_sd": 0.014737464172663266
+      },
+      "rf@two": {
+       "estimate": 0.6205834328368001,
+       "ci_low": 0.6011397277082686,
+       "ci_high": 0.6397112536169723,
+       "boot_sd": 0.009911038189324026
+      },
+      "hgb@week": {
+       "estimate": 0.3669333227588132,
+       "ci_low": 0.3373045311822775,
+       "ci_high": 0.3972822223812914,
+       "boot_sd": 0.015529877861686097
+      },
+      "hgb@morning": {
+       "estimate": 0.4031523024431505,
+       "ci_low": 0.3759806138107361,
+       "ci_high": 0.43204264721780633,
+       "boot_sd": 0.014165618517567792
+      },
+      "hgb@two": {
+       "estimate": 0.6302844506051292,
+       "ci_low": 0.611306763614072,
+       "ci_high": 0.6493750952896873,
+       "boot_sd": 0.00970920597084213
+      }
+     },
+     "contrasts": {
+      "info:logistic:morning-week": {
+       "terms": {
+        "logistic@morning": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.023382868997274042,
+       "ci_low": 0.01417528470100094,
+       "ci_high": 0.033393089748928705,
+       "boot_sd": 0.004757805722920067,
+       "share_above_zero": 1.0
+      },
+      "info:logistic:two-morning": {
+       "terms": {
+        "logistic@two": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.1305438443203164,
+       "ci_low": 0.12405266618966104,
+       "ci_high": 0.1378094008364754,
+       "boot_sd": 0.0035655085349780235,
+       "share_above_zero": 1.0
+      },
+      "info:logistic:two-week": {
+       "terms": {
+        "logistic@two": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.15392671331759045,
+       "ci_low": 0.14042208426021777,
+       "ci_high": 0.16777444995144045,
+       "boot_sd": 0.006968072959125618,
+       "share_above_zero": 1.0
+      },
+      "info:rf:morning-week": {
+       "terms": {
+        "rf@morning": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.02763986410729652,
+       "ci_low": 0.017710925247926536,
+       "ci_high": 0.03821212841160531,
+       "boot_sd": 0.005221582187911513,
+       "share_above_zero": 1.0
+      },
+      "info:rf:two-morning": {
+       "terms": {
+        "rf@two": 1,
+        "rf@morning": -1
+       },
+       "estimate": 0.2260997737147457,
+       "ci_low": 0.21461106084302983,
+       "ci_high": 0.23917202083078237,
+       "boot_sd": 0.0062108275592190725,
+       "share_above_zero": 1.0
+      },
+      "info:rf:two-week": {
+       "terms": {
+        "rf@two": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.25373963782204223,
+       "ci_low": 0.23615023095727186,
+       "ci_high": 0.2708936394787967,
+       "boot_sd": 0.008741664894129527,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:morning-week": {
+       "terms": {
+        "hgb@morning": 1,
+        "hgb@week": -1
+       },
+       "estimate": 0.036218979684337294,
+       "ci_low": 0.02599977284940464,
+       "ci_high": 0.04666034646023763,
+       "boot_sd": 0.005118413740727906,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:two-morning": {
+       "terms": {
+        "hgb@two": 1,
+        "hgb@morning": -1
+       },
+       "estimate": 0.2271321481619787,
+       "ci_low": 0.21672698843287572,
+       "ci_high": 0.23836241248153123,
+       "boot_sd": 0.005526115664855241,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:two-week": {
+       "terms": {
+        "hgb@two": 1,
+        "hgb@week": -1
+       },
+       "estimate": 0.263351127846316,
+       "ci_low": 0.2467017416270547,
+       "ci_high": 0.27954407067281106,
+       "boot_sd": 0.00820640533974092,
+       "share_above_zero": 1.0
+      },
+      "flex:week:rf-logistic": {
+       "terms": {
+        "rf@week": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.013117262675326424,
+       "ci_low": 0.007403382713771657,
+       "ci_high": 0.019066678363516,
+       "boot_sd": 0.0030114074026578084,
+       "share_above_zero": 1.0
+      },
+      "flex:week:hgb-logistic": {
+       "terms": {
+        "hgb@week": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.013206790419381775,
+       "ci_low": 0.007478664791644748,
+       "ci_high": 0.019231150142274025,
+       "boot_sd": 0.003015211469420245,
+       "share_above_zero": 1.0
+      },
+      "flex:week:hgb-rf": {
+       "terms": {
+        "hgb@week": 1,
+        "rf@week": -1
+       },
+       "estimate": 8.952774405535102e-05,
+       "ci_low": -0.0030843148082679364,
+       "ci_high": 0.0032671779407877797,
+       "boot_sd": 0.0016342944863351585,
+       "share_above_zero": 0.533
+      },
+      "flex:morning:rf-logistic": {
+       "terms": {
+        "rf@morning": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.0173742577853489,
+       "ci_low": 0.009833005378235225,
+       "ci_high": 0.024896897533283325,
+       "boot_sd": 0.0037856771232208674,
+       "share_above_zero": 1.0
+      },
+      "flex:morning:hgb-logistic": {
+       "terms": {
+        "hgb@morning": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.026042901106445027,
+       "ci_low": 0.019661824227438784,
+       "ci_high": 0.03264332864049082,
+       "boot_sd": 0.00338619689656126,
+       "share_above_zero": 1.0
+      },
+      "flex:morning:hgb-rf": {
+       "terms": {
+        "hgb@morning": 1,
+        "rf@morning": -1
+       },
+       "estimate": 0.008668643321096126,
+       "ci_low": 0.004500751489890921,
+       "ci_high": 0.012985417863690736,
+       "boot_sd": 0.0022040876363088645,
+       "share_above_zero": 1.0
+      },
+      "flex:two:rf-logistic": {
+       "terms": {
+        "rf@two": 1,
+        "logistic@two": -1
+       },
+       "estimate": 0.11293018717977821,
+       "ci_low": 0.10985184974621952,
+       "ci_high": 0.11659848173520393,
+       "boot_sd": 0.0016703518705472415,
+       "share_above_zero": 1.0
+      },
+      "flex:two:hgb-logistic": {
+       "terms": {
+        "hgb@two": 1,
+        "logistic@two": -1
+       },
+       "estimate": 0.12263120494810731,
+       "ci_low": 0.119425775026148,
+       "ci_high": 0.1261933777285973,
+       "boot_sd": 0.0017540627575502676,
+       "share_above_zero": 1.0
+      },
+      "flex:two:hgb-rf": {
+       "terms": {
+        "hgb@two": 1,
+        "rf@two": -1
+       },
+       "estimate": 0.009701017768329101,
+       "ci_low": 0.008030045139798717,
+       "ci_high": 0.01145011465437332,
+       "boot_sd": 0.0008877249700354494,
+       "share_above_zero": 1.0
+      },
+      "dog:hgb:two-week": {
+       "terms": {
+        "hgb@two": 1,
+        "logistic@two": -1,
+        "hgb@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.10942441452872553,
+       "ci_low": 0.10348055321694324,
+       "ci_high": 0.11558145383876954,
+       "boot_sd": 0.0031242284103281713,
+       "share_above_zero": 1.0
+      },
+      "dog:hgb:morning-week": {
+       "terms": {
+        "hgb@morning": 1,
+        "logistic@morning": -1,
+        "hgb@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.012836110687063251,
+       "ci_low": 0.006939617534889891,
+       "ci_high": 0.01848521340489838,
+       "boot_sd": 0.0028775806956538716,
+       "share_above_zero": 1.0
+      },
+      "dog:rf:two-week": {
+       "terms": {
+        "rf@two": 1,
+        "logistic@two": -1,
+        "rf@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.09981292450445178,
+       "ci_low": 0.09335178185730847,
+       "ci_high": 0.10641207777162662,
+       "boot_sd": 0.003405423111596535,
+       "share_above_zero": 1.0
+      },
+      "dog:rf:morning-week": {
+       "terms": {
+        "rf@morning": 1,
+        "logistic@morning": -1,
+        "rf@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.004256995110022477,
+       "ci_low": -0.0013641158527048904,
+       "ci_high": 0.009333207074553993,
+       "boot_sd": 0.002885785421307715,
+       "share_above_zero": 0.925
+      },
+      "floor:logistic@week-floor": {
+       "terms": {
+        "logistic@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.02723929783722101,
+       "ci_low": 0.013940783959779286,
+       "ci_high": 0.0396157364145836,
+       "boot_sd": 0.006452740277679731,
+       "share_above_zero": 1.0
+      },
+      "floor:rf@week-floor": {
+       "terms": {
+        "rf@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.040356560512547435,
+       "ci_low": 0.024222996396708746,
+       "ci_high": 0.055822977983145,
+       "boot_sd": 0.007824586120976116,
+       "share_above_zero": 1.0
+      },
+      "floor:hgb@week-floor": {
+       "terms": {
+        "hgb@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.040446088256602786,
+       "ci_low": 0.02552079122243402,
+       "ci_high": 0.055399184751104565,
+       "boot_sd": 0.007364647709535158,
+       "share_above_zero": 1.0
+      }
+     }
+    }
+   },
+   "share_of_rows": 1.0,
+   "delay_rate": 0.23886268389010573
+  },
+  "day_matched_inbound": {
+   "n_rows": 2180169,
+   "n_blocks": 365,
+   "n_boot": 1000,
+   "seed": 4020,
+   "metrics": {
+    "auc": {
+     "models": {
+      "floor": {
+       "estimate": 0.6372966956442564,
+       "ci_low": 0.6324504004277327,
+       "ci_high": 0.6417695819382667,
+       "boot_sd": 0.002417359045446224
+      },
+      "logistic@week": {
+       "estimate": 0.6432991563132503,
+       "ci_low": 0.6338234229696782,
+       "ci_high": 0.6520519278420638,
+       "boot_sd": 0.004595948049394496
+      },
+      "logistic@morning": {
+       "estimate": 0.6671098478224382,
+       "ci_low": 0.6590516473458364,
+       "ci_high": 0.6739937601070077,
+       "boot_sd": 0.0038031780567418173
+      },
+      "logistic@two": {
+       "estimate": 0.7307316187649109,
+       "ci_low": 0.7255211123724375,
+       "ci_high": 0.7358222209916391,
+       "boot_sd": 0.002700233954856083
+      },
+      "rf@week": {
+       "estimate": 0.6531640700369996,
+       "ci_low": 0.6433619461331233,
+       "ci_high": 0.6624547013061836,
+       "boot_sd": 0.004828602594857312
+      },
+      "rf@morning": {
+       "estimate": 0.6768690195711778,
+       "ci_low": 0.668562323319041,
+       "ci_high": 0.6845472798915037,
+       "boot_sd": 0.0040608035392998764
+      },
+      "rf@two": {
+       "estimate": 0.7724842401602836,
+       "ci_low": 0.7679338665978259,
+       "ci_high": 0.7769732401506484,
+       "boot_sd": 0.0023276097913575936
+      },
+      "hgb@week": {
+       "estimate": 0.656299397835344,
+       "ci_low": 0.6467858030892372,
+       "ci_high": 0.6655652114148984,
+       "boot_sd": 0.004771027412556319
+      },
+      "hgb@morning": {
+       "estimate": 0.6851251776074565,
+       "ci_low": 0.6776125590574344,
+       "ci_high": 0.6921169484576218,
+       "boot_sd": 0.003802651871731095
+      },
+      "hgb@two": {
+       "estimate": 0.7811914664993217,
+       "ci_low": 0.7767552630127035,
+       "ci_high": 0.7854944442259302,
+       "boot_sd": 0.00227320089077341
+      }
+     },
+     "contrasts": {
+      "info:logistic:morning-week": {
+       "terms": {
+        "logistic@morning": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.02381069150918791,
+       "ci_low": 0.01921902321863785,
+       "ci_high": 0.02877004899605561,
+       "boot_sd": 0.0024196269346849117,
+       "share_above_zero": 1.0
+      },
+      "info:logistic:two-morning": {
+       "terms": {
+        "logistic@two": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.06362177094247268,
+       "ci_low": 0.06072974260050668,
+       "ci_high": 0.06679168226783258,
+       "boot_sd": 0.0015913685247492474,
+       "share_above_zero": 1.0
+      },
+      "info:logistic:two-week": {
+       "terms": {
+        "logistic@two": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.08743246245166059,
+       "ci_low": 0.08120466416240855,
+       "ci_high": 0.09401913406334204,
+       "boot_sd": 0.00321032821893429,
+       "share_above_zero": 1.0
+      },
+      "info:rf:morning-week": {
+       "terms": {
+        "rf@morning": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.023704949534178232,
+       "ci_low": 0.017830830068122826,
+       "ci_high": 0.029752170903335665,
+       "boot_sd": 0.003018975533390849,
+       "share_above_zero": 1.0
+      },
+      "info:rf:two-morning": {
+       "terms": {
+        "rf@two": 1,
+        "rf@morning": -1
+       },
+       "estimate": 0.09561522058910576,
+       "ci_low": 0.09113007911668008,
+       "ci_high": 0.10018016022032561,
+       "boot_sd": 0.0023072744959391337,
+       "share_above_zero": 1.0
+      },
+      "info:rf:two-week": {
+       "terms": {
+        "rf@two": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.119320170123284,
+       "ci_low": 0.11131065149699816,
+       "ci_high": 0.12743322005148147,
+       "boot_sd": 0.00406300199806646,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:morning-week": {
+       "terms": {
+        "hgb@morning": 1,
+        "hgb@week": -1
+       },
+       "estimate": 0.028825779772112536,
+       "ci_low": 0.023042593910182808,
+       "ci_high": 0.03463357319183196,
+       "boot_sd": 0.0028836602444384,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:two-morning": {
+       "terms": {
+        "hgb@two": 1,
+        "hgb@morning": -1
+       },
+       "estimate": 0.09606628889186519,
+       "ci_low": 0.09212009083087919,
+       "ci_high": 0.10038078627601467,
+       "boot_sd": 0.0020616627125277787,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:two-week": {
+       "terms": {
+        "hgb@two": 1,
+        "hgb@week": -1
+       },
+       "estimate": 0.12489206866397773,
+       "ci_low": 0.11724918614257734,
+       "ci_high": 0.13270718288545943,
+       "boot_sd": 0.003912986892092452,
+       "share_above_zero": 1.0
+      },
+      "flex:week:rf-logistic": {
+       "terms": {
+        "rf@week": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.009864913723749313,
+       "ci_low": 0.006960582220189618,
+       "ci_high": 0.012898982759998989,
+       "boot_sd": 0.001521547556254659,
+       "share_above_zero": 1.0
+      },
+      "flex:week:hgb-logistic": {
+       "terms": {
+        "hgb@week": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.01300024152209367,
+       "ci_low": 0.010230107556075063,
+       "ci_high": 0.0159869068862204,
+       "boot_sd": 0.0015252800813241529,
+       "share_above_zero": 1.0
+      },
+      "flex:week:hgb-rf": {
+       "terms": {
+        "hgb@week": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.003135327798344356,
+       "ci_low": 0.0014748222065872675,
+       "ci_high": 0.0049107796701229195,
+       "boot_sd": 0.0008777693206268802,
+       "share_above_zero": 1.0
+      },
+      "flex:morning:rf-logistic": {
+       "terms": {
+        "rf@morning": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.009759171748739637,
+       "ci_low": 0.006816822723049407,
+       "ci_high": 0.012822338129715585,
+       "boot_sd": 0.0015381580882921262,
+       "share_above_zero": 1.0
+      },
+      "flex:morning:hgb-logistic": {
+       "terms": {
+        "hgb@morning": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.018015329785018297,
+       "ci_low": 0.015321165522917245,
+       "ci_high": 0.020622661575828285,
+       "boot_sd": 0.001381032661617203,
+       "share_above_zero": 1.0
+      },
+      "flex:morning:hgb-rf": {
+       "terms": {
+        "hgb@morning": 1,
+        "rf@morning": -1
+       },
+       "estimate": 0.00825615803627866,
+       "ci_low": 0.006066829264346654,
+       "ci_high": 0.010590560929034492,
+       "boot_sd": 0.0011554671419170062,
+       "share_above_zero": 1.0
+      },
+      "flex:two:rf-logistic": {
+       "terms": {
+        "rf@two": 1,
+        "logistic@two": -1
+       },
+       "estimate": 0.041752621395372724,
+       "ci_low": 0.03966771534161709,
+       "ci_high": 0.043936918668833744,
+       "boot_sd": 0.0010941693933516077,
+       "share_above_zero": 1.0
+      },
+      "flex:two:hgb-logistic": {
+       "terms": {
+        "hgb@two": 1,
+        "logistic@two": -1
+       },
+       "estimate": 0.05045984773441081,
+       "ci_low": 0.0484384806043244,
+       "ci_high": 0.05273700860809862,
+       "boot_sd": 0.0010629624954977886,
+       "share_above_zero": 1.0
+      },
+      "flex:two:hgb-rf": {
+       "terms": {
+        "hgb@two": 1,
+        "rf@two": -1
+       },
+       "estimate": 0.008707226339038088,
+       "ci_low": 0.007473158964617979,
+       "ci_high": 0.010036361272874642,
+       "boot_sd": 0.0006602195993240585,
+       "share_above_zero": 1.0
+      },
+      "dog:hgb:two-week": {
+       "terms": {
+        "hgb@two": 1,
+        "logistic@two": -1,
+        "hgb@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.03745960621231714,
+       "ci_low": 0.03480684252382107,
+       "ci_high": 0.04026899155573887,
+       "boot_sd": 0.00142976373156687,
+       "share_above_zero": 1.0
+      },
+      "dog:hgb:morning-week": {
+       "terms": {
+        "hgb@morning": 1,
+        "logistic@morning": -1,
+        "hgb@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.005015088262924627,
+       "ci_low": 0.0025086692452203933,
+       "ci_high": 0.007619938520268088,
+       "boot_sd": 0.0013132028164473204,
+       "share_above_zero": 1.0
+      },
+      "dog:rf:two-week": {
+       "terms": {
+        "rf@two": 1,
+        "logistic@two": -1,
+        "rf@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.03188770767162341,
+       "ci_low": 0.028704536188967116,
+       "ci_high": 0.03515883812106302,
+       "boot_sd": 0.0016866564547559566,
+       "share_above_zero": 1.0
+      },
+      "dog:rf:morning-week": {
+       "terms": {
+        "rf@morning": 1,
+        "logistic@morning": -1,
+        "rf@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": -0.00010574197500967664,
+       "ci_low": -0.00299164905832332,
+       "ci_high": 0.0025604732823490146,
+       "boot_sd": 0.0014431695667146175,
+       "share_above_zero": 0.484
+      },
+      "floor:logistic@week-floor": {
+       "terms": {
+        "logistic@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.006002460668993903,
+       "ci_low": -0.00103176675756744,
+       "ci_high": 0.012817985873206601,
+       "boot_sd": 0.003600988304487631,
+       "share_above_zero": 0.955
+      },
+      "floor:rf@week-floor": {
+       "terms": {
+        "rf@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.015867374392743216,
+       "ci_low": 0.00894850418514955,
+       "ci_high": 0.023172361397476717,
+       "boot_sd": 0.003682535960828732,
+       "share_above_zero": 1.0
+      },
+      "floor:hgb@week-floor": {
+       "terms": {
+        "hgb@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.019002702191087573,
+       "ci_low": 0.011929712696937642,
+       "ci_high": 0.026328511475534975,
+       "boot_sd": 0.003705584396111468,
+       "share_above_zero": 1.0
+      }
+     }
+    },
+    "ap": {
+     "models": {
+      "floor": {
+       "estimate": 0.3108881393827641,
+       "ci_low": 0.29797638442037433,
+       "ci_high": 0.3238534231643991,
+       "boot_sd": 0.006667231754109
+      },
+      "logistic@week": {
+       "estimate": 0.33725993860286074,
+       "ci_low": 0.3214366053811159,
+       "ci_high": 0.3529009977647973,
+       "boot_sd": 0.007867460311038466
+      },
+      "logistic@morning": {
+       "estimate": 0.3606905145256201,
+       "ci_low": 0.34385369451391173,
+       "ci_high": 0.3751506965303932,
+       "boot_sd": 0.008077478269846713
+      },
+      "logistic@two": {
+       "estimate": 0.48864816486023827,
+       "ci_low": 0.47374746176926014,
+       "ci_high": 0.5020897458510157,
+       "boot_sd": 0.007400503413558781
+      },
+      "rf@week": {
+       "estimate": 0.3497745558974383,
+       "ci_low": 0.33280083750922285,
+       "ci_high": 0.3663404759532402,
+       "boot_sd": 0.008584869797871623
+      },
+      "rf@morning": {
+       "estimate": 0.37833395223411664,
+       "ci_low": 0.36057922617477794,
+       "ci_high": 0.39581616504751516,
+       "boot_sd": 0.009083253103812656
+      },
+      "rf@two": {
+       "estimate": 0.6069669304671202,
+       "ci_low": 0.5941042354083184,
+       "ci_high": 0.6185159229973836,
+       "boot_sd": 0.006447973929564216
+      },
+      "hgb@week": {
+       "estimate": 0.35034681490340813,
+       "ci_low": 0.33347629337702434,
+       "ci_high": 0.3667458023772993,
+       "boot_sd": 0.008489742159750548
+      },
+      "hgb@morning": {
+       "estimate": 0.3870505530929118,
+       "ci_low": 0.3693881017511647,
+       "ci_high": 0.4040845653624707,
+       "boot_sd": 0.00908778744310609
+      },
+      "hgb@two": {
+       "estimate": 0.6163312411477107,
+       "ci_low": 0.6035033521265046,
+       "ci_high": 0.6284687166730221,
+       "boot_sd": 0.006485233954065046
+      }
+     },
+     "contrasts": {
+      "info:logistic:morning-week": {
+       "terms": {
+        "logistic@morning": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.023430575922759378,
+       "ci_low": 0.017077654295638692,
+       "ci_high": 0.03004421848071262,
+       "boot_sd": 0.0033277912887339583,
+       "share_above_zero": 1.0
+      },
+      "info:logistic:two-morning": {
+       "terms": {
+        "logistic@two": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.12795765033461814,
+       "ci_low": 0.1231281507676371,
+       "ci_high": 0.13330083026797995,
+       "boot_sd": 0.0025555329396145985,
+       "share_above_zero": 1.0
+      },
+      "info:logistic:two-week": {
+       "terms": {
+        "logistic@two": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.15138822625737752,
+       "ci_low": 0.14346278577904195,
+       "ci_high": 0.15915087227072186,
+       "boot_sd": 0.003964115265596217,
+       "share_above_zero": 1.0
+      },
+      "info:rf:morning-week": {
+       "terms": {
+        "rf@morning": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.028559396336678367,
+       "ci_low": 0.021469929109168794,
+       "ci_high": 0.035993185093611435,
+       "boot_sd": 0.0037274152743362672,
+       "share_above_zero": 1.0
+      },
+      "info:rf:two-morning": {
+       "terms": {
+        "rf@two": 1,
+        "rf@morning": -1
+       },
+       "estimate": 0.2286329782330036,
+       "ci_low": 0.22116255646487826,
+       "ci_high": 0.23656778589346716,
+       "boot_sd": 0.004065493944792887,
+       "share_above_zero": 1.0
+      },
+      "info:rf:two-week": {
+       "terms": {
+        "rf@two": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.25719237456968197,
+       "ci_low": 0.24739442688003502,
+       "ci_high": 0.2664033338681657,
+       "boot_sd": 0.004815523171255038,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:morning-week": {
+       "terms": {
+        "hgb@morning": 1,
+        "hgb@week": -1
+       },
+       "estimate": 0.036703738189503676,
+       "ci_low": 0.02937082315095997,
+       "ci_high": 0.04434061474373928,
+       "boot_sd": 0.0038432719926594413,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:two-morning": {
+       "terms": {
+        "hgb@two": 1,
+        "hgb@morning": -1
+       },
+       "estimate": 0.22928068805479884,
+       "ci_low": 0.22201622442312155,
+       "ci_high": 0.23685822406728343,
+       "boot_sd": 0.003900434968236002,
+       "share_above_zero": 1.0
+      },
+      "info:hgb:two-week": {
+       "terms": {
+        "hgb@two": 1,
+        "hgb@week": -1
+       },
+       "estimate": 0.2659844262443025,
+       "ci_low": 0.25747161114684186,
+       "ci_high": 0.27508128784501146,
+       "boot_sd": 0.004530763445326501,
+       "share_above_zero": 1.0
+      },
+      "flex:week:rf-logistic": {
+       "terms": {
+        "rf@week": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.012514617294577535,
+       "ci_low": 0.008576066267130724,
+       "ci_high": 0.017027909138647063,
+       "boot_sd": 0.002193014830196923,
+       "share_above_zero": 1.0
+      },
+      "flex:week:hgb-logistic": {
+       "terms": {
+        "hgb@week": 1,
+        "logistic@week": -1
+       },
+       "estimate": 0.01308687630054739,
+       "ci_low": 0.008984527070078862,
+       "ci_high": 0.017616241380327084,
+       "boot_sd": 0.002256451957691901,
+       "share_above_zero": 1.0
+      },
+      "flex:week:hgb-rf": {
+       "terms": {
+        "hgb@week": 1,
+        "rf@week": -1
+       },
+       "estimate": 0.0005722590059698551,
+       "ci_low": -0.002020096917066852,
+       "ci_high": 0.0029357399864529212,
+       "boot_sd": 0.0012347858822385665,
+       "share_above_zero": 0.685
+      },
+      "flex:morning:rf-logistic": {
+       "terms": {
+        "rf@morning": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.017643437708496523,
+       "ci_low": 0.012102709942566969,
+       "ci_high": 0.023150167617221752,
+       "boot_sd": 0.0028616319055422804,
+       "share_above_zero": 1.0
+      },
+      "flex:morning:hgb-logistic": {
+       "terms": {
+        "hgb@morning": 1,
+        "logistic@morning": -1
+       },
+       "estimate": 0.026360038567291688,
+       "ci_low": 0.020701036033073848,
+       "ci_high": 0.031930263678229244,
+       "boot_sd": 0.0028322957608906854,
+       "share_above_zero": 1.0
+      },
+      "flex:morning:hgb-rf": {
+       "terms": {
+        "hgb@morning": 1,
+        "rf@morning": -1
+       },
+       "estimate": 0.008716600858795165,
+       "ci_low": 0.004704469678834769,
+       "ci_high": 0.012885890838582851,
+       "boot_sd": 0.002074001739988863,
+       "share_above_zero": 1.0
+      },
+      "flex:two:rf-logistic": {
+       "terms": {
+        "rf@two": 1,
+        "logistic@two": -1
+       },
+       "estimate": 0.11831876560688198,
+       "ci_low": 0.11452079885361383,
+       "ci_high": 0.12252366141852299,
+       "boot_sd": 0.0019601963579819687,
+       "share_above_zero": 1.0
+      },
+      "flex:two:hgb-logistic": {
+       "terms": {
+        "hgb@two": 1,
+        "logistic@two": -1
+       },
+       "estimate": 0.12768307628747239,
+       "ci_low": 0.12423649803355159,
+       "ci_high": 0.13152531308404125,
+       "boot_sd": 0.001908496356339603,
+       "share_above_zero": 1.0
+      },
+      "flex:two:hgb-rf": {
+       "terms": {
+        "hgb@two": 1,
+        "rf@two": -1
+       },
+       "estimate": 0.009364310680590404,
+       "ci_low": 0.007850021407540212,
+       "ci_high": 0.010888154843100283,
+       "boot_sd": 0.0007878359127692588,
+       "share_above_zero": 1.0
+      },
+      "dog:hgb:two-week": {
+       "terms": {
+        "hgb@two": 1,
+        "logistic@two": -1,
+        "hgb@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.114596199986925,
+       "ci_low": 0.10925935188993077,
+       "ci_high": 0.1196031087343875,
+       "boot_sd": 0.002604258706239867,
+       "share_above_zero": 1.0
+      },
+      "dog:hgb:morning-week": {
+       "terms": {
+        "hgb@morning": 1,
+        "logistic@morning": -1,
+        "hgb@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.013273162266744298,
+       "ci_low": 0.008683374351970639,
+       "ci_high": 0.01784013323938845,
+       "boot_sd": 0.002372109927202262,
+       "share_above_zero": 1.0
+      },
+      "dog:rf:two-week": {
+       "terms": {
+        "rf@two": 1,
+        "logistic@two": -1,
+        "rf@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.10580414831230445,
+       "ci_low": 0.10014722749392582,
+       "ci_high": 0.11154729788649322,
+       "boot_sd": 0.002864117376136554,
+       "share_above_zero": 1.0
+      },
+      "dog:rf:morning-week": {
+       "terms": {
+        "rf@morning": 1,
+        "logistic@morning": -1,
+        "rf@week": -1,
+        "logistic@week": 1
+       },
+       "estimate": 0.005128820413918989,
+       "ci_low": 0.0003147041892252291,
+       "ci_high": 0.00972158371680123,
+       "boot_sd": 0.0024592522798356363,
+       "share_above_zero": 0.981
+      },
+      "floor:logistic@week-floor": {
+       "terms": {
+        "logistic@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.026371799220096637,
+       "ci_low": 0.01812651526928936,
+       "ci_high": 0.03463910044608767,
+       "boot_sd": 0.004280282316806624,
+       "share_above_zero": 1.0
+      },
+      "floor:rf@week-floor": {
+       "terms": {
+        "rf@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.03888641651467417,
+       "ci_low": 0.02927303445657556,
+       "ci_high": 0.048497696794936686,
+       "boot_sd": 0.004790663008924252,
+       "share_above_zero": 1.0
+      },
+      "floor:hgb@week-floor": {
+       "terms": {
+        "hgb@week": 1,
+        "floor": -1
+       },
+       "estimate": 0.039458675520644027,
+       "ci_low": 0.03059396376512023,
+       "ci_high": 0.04874061512953588,
+       "boot_sd": 0.0045640077207196525,
+       "share_above_zero": 1.0
+      }
+     }
+    }
+   },
+   "share_of_rows": 0.9400035355190315,
+   "delay_rate": 0.2253247339999789
+  }
+ }
+}

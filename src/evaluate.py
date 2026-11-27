@@ -48,7 +48,8 @@ def contrasts() -> dict:
         for later in ("two_hours_out_wx", "morning_of"):
             c[f"dog:{m}:{SHORT[later]}-week"] = {key(m, later): 1, key("logistic", later): -1,
                                                  key(m, "week_out"): -1, key("logistic", "week_out"): 1}
-    c["floor:logistic@week-floor"] = {key("logistic", "week_out"): 1, "floor": -1}
+    for m in MODELS:  # each model a week out against the route-and-hour floor
+        c[f"floor:{m}@week-floor"] = {key(m, "week_out"): 1, "floor": -1}
     return c
 
 
