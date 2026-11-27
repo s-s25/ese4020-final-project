@@ -70,3 +70,45 @@ def test_day_bootstrap_reproducible_and_wider_than_per_flight():
     d = day_bootstrap(dates, y, p, "auc", p2=p2, n_boot=200)
     assert abs(d["diff_estimate"] - (roc_auc_score(y, p) - roc_auc_score(y, p2))) < 1e-12
     assert d["diff_ci_low"] <= d["diff_estimate"] <= d["diff_ci_high"]
+
+
+def test_contrast_bootstrap_matches_paired_day_bootstrap():
+    from src.bootstrap import contrast_bootstrap, day_bootstrap
+    rng = np.random.default_rng(1)
+    n = 4000
+    dates = pd.to_datetime("2024-01-01") + pd.to_timedelta(rng.integers(0, 60, n), unit="D")
+    y = rng.random(n) < 0.25
+    p1 = y * 0.5 + rng.random(n)
+    p2 = y * 0.2 + rng.random(n)
+    ref = day_bootstrap(dates, y, p1, "auc", p2=p2, n_boot=200, seed=7)
+    # blocks given as day labels in the same order as day_bootstrap factorizes them
+    days = pd.Series(dates).dt.normalize().to_numpy()
+    out = contrast_bootstrap(days, y, {"a": p1, "b": p2}, {"a-b": {"a": 1, "b": -1}}, metrics=("auc",),
+                             n_boot=200, seed=7)
+    c = out["metrics"]["auc"]["contrasts"]["a-b"]
+    assert np.isclose(c["estimate"], ref["diff_estimate"])
+    assert np.isclose(c["ci_low"], ref["diff_ci_low"]) and np.isclose(c["ci_high"], ref["diff_ci_high"])
+
+
+def test_difference_of_gaps_of_identical_gaps_is_zero():
+    from src.bootstrap import contrast_bootstrap
+    rng = np.random.default_rng(2)
+    n = 3000
+    blocks = rng.integers(0, 40, n)
+    y = rng.random(n) < 0.3
+    a, b = y + rng.random(n), rng.random(n)
+    dog = {"dog": {"m1": 1, "l1": -1, "m2": -1, "l2": 1}}
+    out = contrast_bootstrap(blocks, y, {"m1": a, "l1": b, "m2": a, "l2": b}, dog, metrics=("auc", "ap"), n_boot=100)
+    for m in ("auc", "ap"):
+        c = out["metrics"][m]["contrasts"]["dog"]
+        assert max(abs(c["estimate"]), abs(c["ci_low"]), abs(c["ci_high"])) < 1e-12
+
+
+def test_auc_ap_matches_separate_metrics():
+    rng = np.random.default_rng(3)
+    y = rng.random(5000) < 0.2
+    p = np.round(y * 0.3 + rng.random(5000), 2)  # ties
+    wm = WeightedMetrics(y, p)
+    w = rng.integers(0, 4, 5000).astype(float)
+    auc, ap = wm.auc_ap(w)
+    assert np.isclose(auc, wm.auc(w)) and np.isclose(ap, wm.average_precision(w))

@@ -43,3 +43,19 @@ def test_join_uses_only_reports_strictly_before_cutoff():
     assert np.isnan(out["wx_o_temp"].iloc[2])
     assert out["wx_d_temp"].iloc[0] == 0.0 and np.isnan(out["wx_d_temp"].iloc[2])
     assert info["min_report_age_min"] > 0
+
+
+def test_blank_precip_and_sky_mean_none():
+    """Rule fixed before the 2025 pass (src/weather.py "Blank fields"): blank precipitation -> 0 mm,
+    blank sky condition -> no ceiling; a measured value or 'T' is kept as before."""
+    from src.weather import CEIL_CAP_KM, parse_station_year
+    raw = pd.DataFrame({"DATE": ["2025-10-01T00:51:00", "2025-10-01T01:51:00", "2025-10-01T02:51:00"],
+                        "REPORT_TYPE": ["FM-15", "FM-15", "FM-15"],
+                        "HourlyDryBulbTemperature": ["10.0", "11.0", "12.0"], "HourlyVisibility": ["16.093"] * 3,
+                        "HourlyWindSpeed": ["3.1"] * 3, "HourlyPrecipitation": [None, "T", "2.5"],
+                        "HourlySkyConditions": [None, "OVC:08 6.1", "FEW:02 30.48"],
+                        "HourlyPresentWeatherType": [None, "-RA:02 |RA |RA", None]})
+    out = parse_station_year(raw, "ORD")
+    assert out["wx_precip"].tolist()[:2] == [0.0, 0.0] and np.isclose(out["wx_precip"].iloc[2], np.log1p(2.5))
+    assert out["wx_ceil"].iloc[0] == CEIL_CAP_KM and np.isclose(out["wx_ceil"].iloc[1], 0.61)
+    assert out["wx_ceil"].iloc[2] == CEIL_CAP_KM

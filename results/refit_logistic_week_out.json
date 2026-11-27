@@ -1,0 +1,24 @@
+{
+ "model": "logistic",
+ "point": "week_out",
+ "train_year": 2024,
+ "n_rows": 2349446,
+ "seed": 4020,
+ "params": {
+  "penalty": "l2",
+  "C": 100.0
+ },
+ "features": [
+  "Reporting_Airline",
+  "Origin",
+  "Dest",
+  "dep_hour",
+  "DayOfWeek",
+  "Month",
+  "Distance"
+ ],
+ "fit_seconds": 14.063408136367798,
+ "convergence_warnings": 0,
+ "n_iter": 17,
+ "train_delay_rate": 0.22685220260435865
+}
