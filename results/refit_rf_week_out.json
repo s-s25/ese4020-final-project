@@ -1,0 +1,26 @@
+{
+ "model": "rf",
+ "point": "week_out",
+ "train_year": 2024,
+ "n_rows": 2349446,
+ "seed": 4020,
+ "params": {
+  "max_depth": null,
+  "max_features": 0.3166258031274454,
+  "max_samples": 129767,
+  "min_samples_leaf": 11
+ },
+ "features": [
+  "Reporting_Airline",
+  "Origin",
+  "Dest",
+  "dep_hour",
+  "DayOfWeek",
+  "Month",
+  "Distance"
+ ],
+ "fit_seconds": 12.619876861572266,
+ "convergence_warnings": 0,
+ "n_iter": null,
+ "train_delay_rate": 0.22685220260435865
+}

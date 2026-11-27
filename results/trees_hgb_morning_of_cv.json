@@ -1,0 +1,67 @@
+{
+ "model": "hgb",
+ "point": "morning_of",
+ "train_year": 2024,
+ "seed": 4020,
+ "n_subsample": 1000000,
+ "n_folds": 5,
+ "group": "ISO calendar week",
+ "n_trials": 20,
+ "features": [
+  "Reporting_Airline",
+  "Origin",
+  "Dest",
+  "dep_hour",
+  "DayOfWeek",
+  "Month",
+  "Distance",
+  "wx_o_temp",
+  "wx_o_vis",
+  "wx_o_wind",
+  "wx_o_precip",
+  "wx_o_ceil",
+  "wx_o_adverse",
+  "wx_d_temp",
+  "wx_d_vis",
+  "wx_d_wind",
+  "wx_d_precip",
+  "wx_d_ceil",
+  "wx_d_adverse"
+ ],
+ "n_inputs": 19,
+ "space": {
+  "learning_rate": "<scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x1170a7a10>",
+  "max_iter": "<scipy.stats._distn_infrastructure.rv_discrete_frozen object at 0x117ad4050>",
+  "max_leaf_nodes": "<scipy.stats._distn_infrastructure.rv_discrete_frozen object at 0x117a896d0>",
+  "min_samples_leaf": "<src.models.IntLogUniform object at 0x117ad41a0>",
+  "l2_regularization": "<scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x117a89a90>",
+  "max_features": "<scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x11798d810>"
+ },
+ "rf_trees": null,
+ "wall_seconds": 1174.7678179740906,
+ "chosen": {
+  "trial": 1,
+  "params": {
+   "l2_regularization": 2.469645489244828,
+   "learning_rate": 0.03299435555239834,
+   "max_features": 0.9132682221598758,
+   "max_iter": 319,
+   "max_leaf_nodes": 119,
+   "min_samples_leaf": 282
+  },
+  "cv_mean_auc": 0.7083456383934625,
+  "cv_sd_auc": 0.004840112595406146,
+  "cv_se_auc": 0.002164564156416216,
+  "cv_fold_aucs": [
+   0.7060112522198224,
+   0.7118245925699075,
+   0.7113741725266876,
+   0.7008611771251769,
+   0.7116569975257184
+  ]
+ },
+ "gap_best_minus_second_auc": 0.0002772810811727533,
+ "gap_best_minus_worst_auc": 0.006508756750416733,
+ "n_trials_within_one_se_of_best": 12,
+ "oof_auc": 0.7077151816350973
+}

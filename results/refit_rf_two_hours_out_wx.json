@@ -1,0 +1,42 @@
+{
+ "model": "rf",
+ "point": "two_hours_out_wx",
+ "train_year": 2024,
+ "n_rows": 2349446,
+ "seed": 4020,
+ "params": {
+  "max_depth": 25,
+  "max_features": 0.5483191156442639,
+  "max_samples": 159476,
+  "min_samples_leaf": 11
+ },
+ "features": [
+  "Reporting_Airline",
+  "Origin",
+  "Dest",
+  "dep_hour",
+  "DayOfWeek",
+  "Month",
+  "inbound_status",
+  "Distance",
+  "turn_sched_min",
+  "inbound_delay_so_far_min",
+  "inbound_known",
+  "wx_o_temp",
+  "wx_o_vis",
+  "wx_o_wind",
+  "wx_o_precip",
+  "wx_o_ceil",
+  "wx_o_adverse",
+  "wx_d_temp",
+  "wx_d_vis",
+  "wx_d_wind",
+  "wx_d_precip",
+  "wx_d_ceil",
+  "wx_d_adverse"
+ ],
+ "fit_seconds": 53.55614471435547,
+ "convergence_warnings": 0,
+ "n_iter": null,
+ "train_delay_rate": 0.22685220260435865
+}

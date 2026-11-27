@@ -1,0 +1,28 @@
+{
+ "model": "hgb",
+ "point": "week_out",
+ "train_year": 2024,
+ "n_rows": 2349446,
+ "seed": 4020,
+ "params": {
+  "l2_regularization": 0.46327682821982363,
+  "learning_rate": 0.06494157522996331,
+  "max_features": 0.6232719267003555,
+  "max_iter": 210,
+  "max_leaf_nodes": 66,
+  "min_samples_leaf": 902
+ },
+ "features": [
+  "Reporting_Airline",
+  "Origin",
+  "Dest",
+  "dep_hour",
+  "DayOfWeek",
+  "Month",
+  "Distance"
+ ],
+ "fit_seconds": 22.54775619506836,
+ "convergence_warnings": 0,
+ "n_iter": 210,
+ "train_delay_rate": 0.22685220260435865
+}
