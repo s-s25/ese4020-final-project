@@ -61,6 +61,17 @@ class WeightedMetrics:
     def metric(self, name: str, w: np.ndarray) -> float:
         return {"auc": self.auc, "ap": self.average_precision, "brier": self.brier}[name](w)
 
+    def auc_ap(self, w: np.ndarray) -> tuple[float, float]:
+        """Both ranking metrics from one pass over the groups (same values as auc() and average_precision())."""
+        pos, tot = self._group_sums(w)
+        neg = tot - pos
+        P, N = pos.sum(), neg.sum()
+        auc = float(np.sum(pos * (N - np.cumsum(neg) + 0.5 * neg)) / (P * N))
+        tp, n_pred = np.cumsum(pos), np.cumsum(tot)
+        precision = np.divide(tp, n_pred, out=np.zeros_like(tp), where=n_pred > 0)
+        ap = float(np.sum(np.diff(np.r_[0.0, tp / tp[-1]]) * precision))
+        return auc, ap
+
 
 def day_weights(day_id: np.ndarray, n_days: int, rng: np.random.Generator) -> np.ndarray:
     """Resample whole days with replacement; return per-row multiplicity weights."""
@@ -109,4 +120,48 @@ def day_bootstrap(dates, y, p, metric: str = "auc", p2=None, n_boot: int = N_BOO
         out["diff_ci_low"] = float(np.percentile(diffs, 2.5))
         out["diff_ci_high"] = float(np.percentile(diffs, 97.5))
         out["diff_boot_sd"] = float(diffs.std(ddof=1))
+    return out
+
+
+def contrast_bootstrap(blocks, y, scores: dict, contrasts: dict, metrics=("auc", "ap"),
+                       n_boot: int = N_BOOT, seed: int = SEED) -> dict:
+    """Every model's metric and every linear contrast of them, on the same resampled blocks.
+
+    blocks: one label per row (calendar day for the day-level bootstrap, ISO week for the week-block one);
+    scores: name -> predicted scores on the same rows; contrasts: name -> {score name: coefficient}, e.g. the
+    difference of gaps {"hgb@two": 1, "logistic@two": -1, "hgb@week": -1, "logistic@week": 1}.
+    Each replicate draws the blocks once and scores every model with those weights, so all intervals are
+    paired. With one block per day and a two-term contrast this reproduces day_bootstrap(p2=...) exactly
+    (same seed, same draws; tests/test_bootstrap.py).
+    """
+    y = np.asarray(y)
+    codes, uniq = pd.factorize(pd.Series(blocks).to_numpy())
+    n_blocks = len(uniq)
+    wm = {k: WeightedMetrics(y, np.asarray(p)) for k, p in scores.items()}
+    ones = np.ones(len(y))
+    rng = np.random.default_rng(seed)
+    reps = {m: {k: np.empty(n_boot) for k in scores} for m in metrics}
+    both = set(metrics) == {"auc", "ap"}
+    for b in range(n_boot):
+        w = day_weights(codes, n_blocks, rng)
+        for k in scores:
+            if both:
+                reps["auc"][k][b], reps["ap"][k][b] = wm[k].auc_ap(w)
+            else:
+                for m in metrics:
+                    reps[m][k][b] = wm[k].metric(m, w)
+    out = {"n_rows": int(len(y)), "n_blocks": int(n_blocks), "n_boot": int(n_boot), "seed": int(seed), "metrics": {}}
+    for m in metrics:
+        est = {k: wm[k].metric(m, ones) for k in scores}
+        res = {"models": {}, "contrasts": {}}
+        for k in scores:
+            r = reps[m][k]
+            res["models"][k] = {"estimate": est[k], "ci_low": float(np.percentile(r, 2.5)),
+                                "ci_high": float(np.percentile(r, 97.5)), "boot_sd": float(r.std(ddof=1))}
+        for name, coef in contrasts.items():
+            r = sum(c * reps[m][k] for k, c in coef.items())
+            res["contrasts"][name] = {"terms": coef, "estimate": float(sum(c * est[k] for k, c in coef.items())),
+                                      "ci_low": float(np.percentile(r, 2.5)), "ci_high": float(np.percentile(r, 97.5)),
+                                      "boot_sd": float(r.std(ddof=1)), "share_above_zero": float((r > 0).mean())}
+        out["metrics"][m] = res
     return out

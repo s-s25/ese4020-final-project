@@ -2,7 +2,7 @@
 PY := .venv/bin/python
 SHELL := /bin/bash
 
-.PHONY: all venv download verify_data clean_data test baseline bootstrap figure txt weather morning_of two_hours_out_wx check_inbound compare checkpoint pdf
+.PHONY: all venv download verify_data clean_data test baseline bootstrap figure txt weather morning_of two_hours_out_wx check_inbound compare checkpoint pdf check_lcd_blanks tune_trees refit compare_cv test_pass compare_test draft draft_pdf
 
 all: download clean_data test baseline bootstrap figure txt
 
@@ -61,3 +61,29 @@ checkpoint:          ## figures/three_points.pdf + paper/gen/numbers.tex from re
 
 pdf: checkpoint      ## paper/checkpoint.pdf (needs a LaTeX engine: tectonic or latexmk)
 	cd paper && (command -v tectonic >/dev/null && tectonic checkpoint.tex || latexmk -pdf checkpoint.tex)
+
+# ---- 30 November: Analysis Complete (trees, refit, the single 2025 pass, draft paper) ----
+check_lcd_blanks:    ## how LCDv2 codes "none" before/after the Sept 2025 switch -> results/lcd_blank_check.json
+	$(PY) -m src.check_lcd_blanks 2>&1 | tee logs/check_lcd_blanks.log
+
+tune_trees:          ## 20-trial random search, random forest then boosting, all three points (~1.5 h on an M4)
+	$(PY) -m src.tune_trees --model rf --n-jobs 10 2>&1 | tee logs/tune_rf.log
+	OMP_NUM_THREADS=10 $(PY) -m src.tune_trees --model hgb 2>&1 | tee logs/tune_hgb.log
+
+refit:               ## chosen setting of every model refit on all of 2024 -> models/ (gitignored)
+	for m in logistic rf hgb; do $(PY) -m src.refit --model $$m 2>&1 | tee logs/refit_$$m.log; done
+
+compare_cv:          ## paired gaps on 2024 out-of-fold predictions (day and week blocks, matched inbound)
+	$(PY) -m src.evaluate --set cv 2>&1 | tee logs/compare_cv.log
+
+test_pass:           ## THE single 2025 pass (refuses on a dirty tree or if it already ran)
+	$(PY) -m src.test_pass 2>&1 | tee logs/test_pass.log
+
+compare_test:        ## paired gaps on the 2025 predictions
+	$(PY) -m src.evaluate --set test 2>&1 | tee logs/compare_test.log
+
+draft:               ## paper/gen/* (numbers, tables, key figure) from results/*.json
+	$(PY) -m src.make_draft
+
+draft_pdf: draft     ## paper/draft.pdf (tectonic)
+	cd paper && tectonic -X compile draft.tex

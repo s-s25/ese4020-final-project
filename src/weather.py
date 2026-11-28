@@ -14,6 +14,18 @@ Six variables per airport (v2 units are metric):
   wx_adverse  1 if the present-weather code reports thunder, snow, freezing precipitation, ice
               pellets or hail (TS, SN, FZ, PL, GR, GS, IC, SG), else 0
 
+Blank fields (rule fixed on 2026-11-27, before any 2025 label was used; evidence in
+results/lcd_blank_check.json, from src.check_lcd_blanks):
+  A blank HourlyPrecipitation in a report counts as 0 mm, and a blank HourlySkyConditions as no ceiling
+  (CEIL_CAP_KM), in both years. The LCDv2 documentation (p. 12, "Precipitation Indicators") says
+  "Blank = Value is missing or unreported; do not assume 0.0 precipitation", and clear sky is written
+  "CLR-00" (p. 10). That holds through August 2025 (blanks are 1-10% of routine reports and "0.00" is
+  common), but from the 2 September 2025 v2 switch the files contain no "0.00" and no "CLR" at all, while
+  ~91% of routine reports have blank precipitation and blank sky rises by about the old CLR share. So after
+  the switch a blank is the feed's zero / clear sky. Before the switch, setting the rare blanks to 0 mm / no
+  ceiling equals the training-fold median the baseline already imputed (0 mm and 3.7 km in every fold), so
+  the 2024 inputs every model sees are unchanged by this rule.
+
 Join: for each flight and each end (o = origin, d = destination), the latest report at that airport
 strictly before the flight's cutoff (src.cutoff.latest_before_cutoff, merge_asof with
 allow_exact_matches=False). A report older than MAX_STALE_HOURS before the cutoff counts as missing
@@ -76,8 +88,9 @@ def parse_station_year(raw: pd.DataFrame, iata: str) -> pd.DataFrame:
         "wx_temp": to_num(raw["HourlyDryBulbTemperature"]).clip(-45, 55),
         "wx_vis": to_num(raw["HourlyVisibility"]).clip(0, 16.1),
         "wx_wind": to_num(raw["HourlyWindSpeed"]).clip(0, 50),
-        "wx_precip": np.log1p(to_num(raw["HourlyPrecipitation"]).clip(0, 100)),
-        "wx_ceil": ceiling_km(raw["HourlySkyConditions"]),
+        # blank field -> none (0 mm / no ceiling): see "Blank fields" above
+        "wx_precip": np.log1p(to_num(raw["HourlyPrecipitation"]).fillna(0.0).clip(0, 100)),
+        "wx_ceil": ceiling_km(raw["HourlySkyConditions"]).fillna(CEIL_CAP_KM),
         "wx_adverse": adverse(raw["HourlyPresentWeatherType"]),
     }, index=raw.index)
     # out-of-range raw values (e.g. dry bulb 272) are errors, not extremes: treat as missing, not clipped

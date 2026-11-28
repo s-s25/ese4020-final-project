@@ -1,0 +1,63 @@
+{
+ "model": "rf",
+ "point": "morning_of",
+ "train_year": 2024,
+ "seed": 4020,
+ "n_subsample": 1000000,
+ "n_folds": 5,
+ "group": "ISO calendar week",
+ "n_trials": 20,
+ "features": [
+  "Reporting_Airline",
+  "Origin",
+  "Dest",
+  "dep_hour",
+  "DayOfWeek",
+  "Month",
+  "Distance",
+  "wx_o_temp",
+  "wx_o_vis",
+  "wx_o_wind",
+  "wx_o_precip",
+  "wx_o_ceil",
+  "wx_o_adverse",
+  "wx_d_temp",
+  "wx_d_vis",
+  "wx_d_wind",
+  "wx_d_precip",
+  "wx_d_ceil",
+  "wx_d_adverse"
+ ],
+ "n_inputs": 19,
+ "space": {
+  "min_samples_leaf": "<src.models.IntLogUniform object at 0x11303dd10>",
+  "max_features": "<scipy.stats._distn_infrastructure.rv_continuous_frozen object at 0x1130585f0>",
+  "max_samples": "<scipy.stats._distn_infrastructure.rv_discrete_frozen object at 0x11303df90>",
+  "max_depth": "[None, 15, 25]"
+ },
+ "rf_trees": 200,
+ "wall_seconds": 760.2212600708008,
+ "chosen": {
+  "trial": 15,
+  "params": {
+   "max_depth": 25,
+   "max_features": 0.5483191156442639,
+   "max_samples": 159476,
+   "min_samples_leaf": 11
+  },
+  "cv_mean_auc": 0.6957611499025239,
+  "cv_sd_auc": 0.008836055351406281,
+  "cv_se_auc": 0.003951604083739047,
+  "cv_fold_aucs": [
+   0.6896765215039237,
+   0.7018287452075206,
+   0.6989617430850975,
+   0.683606374141439,
+   0.7047323655746387
+  ]
+ },
+ "gap_best_minus_second_auc": 0.0003952919929439691,
+ "gap_best_minus_worst_auc": 0.019022524450857836,
+ "n_trials_within_one_se_of_best": 7,
+ "oof_auc": 0.6956034565285025
+}

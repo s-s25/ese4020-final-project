@@ -1,0 +1,268 @@
+{
+ "switch_date": "2025-09-02",
+ "report_type": "FM-15",
+ "n_reports": 521321,
+ "documentation": {
+  "source": "LCDv2 dataset documentation (NCEI), lcdv2_DOCUMENTATION.pdf, downloaded 2026-11-27",
+  "precip_p12": "0 = Precipitation measurement taken; no measurable precipitation ... Blank = Value is missing or unreported; do not assume 0.0 precipitation",
+  "sky_p10": "by definition when clear skies are reported it will be reported as only one layer as CLR-00"
+ },
+ "by_period": {
+  "after_switch": {
+   "precip_blank": 0.9063,
+   "precip_zero": 0.0,
+   "precip_trace": 0.049,
+   "precip_positive": 0.0448,
+   "sky_blank": 0.1453,
+   "sky_clr": 0.0
+  },
+  "before_switch": {
+   "precip_blank": 0.0309,
+   "precip_zero": 0.8654,
+   "precip_trace": 0.0535,
+   "precip_positive": 0.0502,
+   "sky_blank": 0.009,
+   "sky_clr": 0.1183
+  }
+ },
+ "by_month": {
+  "2024-01": {
+   "precip_blank": 0.0103,
+   "precip_zero": 0.8075,
+   "precip_trace": 0.0882,
+   "precip_positive": 0.094,
+   "sky_blank": 0.0013,
+   "sky_clr": 0.1069
+  },
+  "2024-02": {
+   "precip_blank": 0.0089,
+   "precip_zero": 0.8768,
+   "precip_trace": 0.0537,
+   "precip_positive": 0.0606,
+   "sky_blank": 0.0008,
+   "sky_clr": 0.1508
+  },
+  "2024-03": {
+   "precip_blank": 0.0082,
+   "precip_zero": 0.8544,
+   "precip_trace": 0.0623,
+   "precip_positive": 0.0751,
+   "sky_blank": 0.0022,
+   "sky_clr": 0.0919
+  },
+  "2024-04": {
+   "precip_blank": 0.0834,
+   "precip_zero": 0.7938,
+   "precip_trace": 0.0666,
+   "precip_positive": 0.0561,
+   "sky_blank": 0.1005,
+   "sky_clr": 0.1281
+  },
+  "2024-05": {
+   "precip_blank": 0.0096,
+   "precip_zero": 0.8855,
+   "precip_trace": 0.053,
+   "precip_positive": 0.0519,
+   "sky_blank": 0.0003,
+   "sky_clr": 0.0947
+  },
+  "2024-06": {
+   "precip_blank": 0.0021,
+   "precip_zero": 0.9258,
+   "precip_trace": 0.037,
+   "precip_positive": 0.0351,
+   "sky_blank": 0.0006,
+   "sky_clr": 0.0861
+  },
+  "2024-07": {
+   "precip_blank": 0.0064,
+   "precip_zero": 0.9192,
+   "precip_trace": 0.0407,
+   "precip_positive": 0.0338,
+   "sky_blank": 0.0023,
+   "sky_clr": 0.0929
+  },
+  "2024-08": {
+   "precip_blank": 0.0083,
+   "precip_zero": 0.9055,
+   "precip_trace": 0.0427,
+   "precip_positive": 0.0435,
+   "sky_blank": 0.0023,
+   "sky_clr": 0.1011
+  },
+  "2024-09": {
+   "precip_blank": 0.012,
+   "precip_zero": 0.899,
+   "precip_trace": 0.0461,
+   "precip_positive": 0.0429,
+   "sky_blank": 0.0013,
+   "sky_clr": 0.1343
+  },
+  "2024-10": {
+   "precip_blank": 0.0272,
+   "precip_zero": 0.9253,
+   "precip_trace": 0.0229,
+   "precip_positive": 0.0245,
+   "sky_blank": 0.0045,
+   "sky_clr": 0.2321
+  },
+  "2024-11": {
+   "precip_blank": 0.0598,
+   "precip_zero": 0.8294,
+   "precip_trace": 0.057,
+   "precip_positive": 0.0538,
+   "sky_blank": 0.0334,
+   "sky_clr": 0.1504
+  },
+  "2024-12": {
+   "precip_blank": 0.039,
+   "precip_zero": 0.8336,
+   "precip_trace": 0.0578,
+   "precip_positive": 0.0696,
+   "sky_blank": 0.0103,
+   "sky_clr": 0.1241
+  },
+  "2025-01": {
+   "precip_blank": 0.0802,
+   "precip_zero": 0.8154,
+   "precip_trace": 0.0624,
+   "precip_positive": 0.0421,
+   "sky_blank": 0.013,
+   "sky_clr": 0.1773
+  },
+  "2025-02": {
+   "precip_blank": 0.0333,
+   "precip_zero": 0.8344,
+   "precip_trace": 0.0687,
+   "precip_positive": 0.0637,
+   "sky_blank": 0.0007,
+   "sky_clr": 0.1126
+  },
+  "2025-03": {
+   "precip_blank": 0.0229,
+   "precip_zero": 0.8689,
+   "precip_trace": 0.0598,
+   "precip_positive": 0.0484,
+   "sky_blank": 0.0016,
+   "sky_clr": 0.136
+  },
+  "2025-04": {
+   "precip_blank": 0.0312,
+   "precip_zero": 0.8686,
+   "precip_trace": 0.0555,
+   "precip_positive": 0.0447,
+   "sky_blank": 0.0001,
+   "sky_clr": 0.1168
+  },
+  "2025-05": {
+   "precip_blank": 0.0409,
+   "precip_zero": 0.8315,
+   "precip_trace": 0.0632,
+   "precip_positive": 0.0644,
+   "sky_blank": 0.0009,
+   "sky_clr": 0.0766
+  },
+  "2025-06": {
+   "precip_blank": 0.0173,
+   "precip_zero": 0.8906,
+   "precip_trace": 0.0539,
+   "precip_positive": 0.0382,
+   "sky_blank": 0.0009,
+   "sky_clr": 0.0979
+  },
+  "2025-07": {
+   "precip_blank": 0.0195,
+   "precip_zero": 0.9082,
+   "precip_trace": 0.0407,
+   "precip_positive": 0.0317,
+   "sky_blank": 0.0023,
+   "sky_clr": 0.0791
+  },
+  "2025-08": {
+   "precip_blank": 0.1051,
+   "precip_zero": 0.8273,
+   "precip_trace": 0.0377,
+   "precip_positive": 0.0299,
+   "sky_blank": 0.005,
+   "sky_clr": 0.0766
+  },
+  "2025-09": {
+   "precip_blank": 0.9238,
+   "precip_zero": 0.0,
+   "precip_trace": 0.0412,
+   "precip_positive": 0.035,
+   "sky_blank": 0.1101,
+   "sky_clr": 0.0
+  },
+  "2025-10": {
+   "precip_blank": 0.9095,
+   "precip_zero": 0.0,
+   "precip_trace": 0.0449,
+   "precip_positive": 0.0456,
+   "sky_blank": 0.2155,
+   "sky_clr": 0.0
+  },
+  "2025-11": {
+   "precip_blank": 0.9107,
+   "precip_zero": 0.0,
+   "precip_trace": 0.0448,
+   "precip_positive": 0.0445,
+   "sky_blank": 0.1314,
+   "sky_clr": 0.0
+  },
+  "2025-12": {
+   "precip_blank": 0.8829,
+   "precip_zero": 0.0,
+   "precip_trace": 0.064,
+   "precip_positive": 0.0531,
+   "sky_blank": 0.121,
+   "sky_clr": 0.0
+  }
+ },
+ "rain_or_snow_reported_when": {
+  "after_switch": {
+   "precip_blank": 0.0027027719424091816,
+   "precip_positive": 0.7330222913426646,
+   "any_report": 0.05916905610438457
+  },
+  "before_switch": {
+   "precip_blank": 0.024292400267439267,
+   "precip_positive": 0.7878455061321619,
+   "any_report": 0.06543759105469486
+  }
+ },
+ "airports_with_any_zero_after_switch": [],
+ "airports_with_any_clr_after_switch": [],
+ "sky_blank_after_switch_by_airport": {
+  "ATL": 0.178,
+  "BOS": 0.113,
+  "BWI": 0.092,
+  "CLT": 0.191,
+  "DCA": 0.098,
+  "DEN": 0.134,
+  "DFW": 0.289,
+  "DTW": 0.049,
+  "EWR": 0.049,
+  "FLL": 0.072,
+  "HNL": 0.012,
+  "IAD": 0.149,
+  "IAH": 0.234,
+  "JFK": 0.042,
+  "LAS": 0.352,
+  "LAX": 0.176,
+  "LGA": 0.068,
+  "MCO": 0.154,
+  "MDW": 0.142,
+  "MEM": 0.264,
+  "MIA": 0.071,
+  "MSP": 0.189,
+  "ORD": 0.125,
+  "PHL": 0.084,
+  "PHX": 0.336,
+  "SAN": 0.118,
+  "SEA": 0.076,
+  "SFO": 0.142,
+  "SLC": 0.157,
+  "TPA": 0.204
+ }
+}

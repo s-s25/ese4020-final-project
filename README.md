@@ -47,3 +47,16 @@ The submitted file is `paper/checkpoint.pdf` (official NeurIPS 2026 style, `prep
 Long steps are best run under `nohup ... > logs/x.log &`. Random seed 4020 everywhere.
 `results/timezones.md` records what we found about each source's clock. `AI_LOG.md` logs AI use.
 Layout: `src/` scripts, `tests/` pytest, `data/` (ignored), `results/` machine-written outputs.
+
+## Analysis Complete, 30 November (trees, the 2025 test pass, draft paper)
+
+```
+make check_lcd_blanks   # evidence for the blank-field rule now in src/weather.py (blank = none, both years)
+make weather            # rebuild weather tables with that rule (2024 model inputs unchanged after imputation)
+make tune_trees         # random forest + boosting, 20 random-search trials each, same subsample and folds
+make refit              # every chosen setting refit on all of 2024 -> models/
+make compare_cv         # paired gaps on 2024 out-of-fold predictions
+make test_pass          # the single 2025 pass, only from a clean, committed tree (tag frozen-before-2025)
+make compare_test       # paired 2025 gaps: day and week blocks, matched-inbound subset, difference of gaps
+make draft_pdf          # paper/draft.pdf; every number from results/*.json via src/make_draft.py
+```
