@@ -62,3 +62,4 @@ def test_end_to_end_status_labels(tmp_path, monkeypatch):
     assert out.loc["N3", "inbound_status"] == "not_departed" and out.loc["N3", "inbound_delay_so_far_min"] == 90.0  # already 90 min past its scheduled departure
     assert out.loc["N4", "inbound_status"] == "unknown" and out.loc["N4", "inbound_known"] == 0
     assert out.loc["N2", "turn_sched_min"] == (15 * 60) - (7 * 60 + 10)
+    assert pd.isna(out.loc["N4", "turn_sched_min"])

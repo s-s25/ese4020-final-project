@@ -63,7 +63,7 @@ def build(year: int) -> dict:
                         "sched_dep_utc", "cutoff_two_hours_out_utc"]].drop_duplicates(key)
     out = core.merge(feats, on=key, how="left", validate="m:1")
     assert len(out) == len(core)
-    out["turn_sched_min"] = out["turn_sched_min"].fillna(out["turn_sched_min"].median()).astype(np.float32)
+    out["turn_sched_min"] = out["turn_sched_min"].astype(np.float32)
     out["inbound_status"] = out["inbound_status"].fillna("unknown")
     out["inbound_delay_so_far_min"] = out["inbound_delay_so_far_min"].fillna(0).astype(np.float32)
     out["inbound_known"] = out["inbound_known"].fillna(0).astype(np.int8)
