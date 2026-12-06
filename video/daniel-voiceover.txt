@@ -1,0 +1,16 @@
+DANIEL MENDELSON | VOICE MEMO
+Read the script straight through. Leave about one second at [PAUSE] and take a quick breath at [BREATH]. Skip the cues when speaking.
+
+Imagine you’re booked on a flight a week from now, and you’re wondering whether you’ve left yourself enough time to make your connection. This far out, you still have time to switch flights, but a delay forecast has little more to go on than the schedule. [BREATH] On the day of departure, the weather and the status of your incoming aircraft can tell you more about whether you’ll be late, even as your options for changing plans start to narrow.
+
+[PAUSE]
+
+Stephen and I wanted to know how much that extra information improves the forecast, and whether a more flexible model makes better use of it. We studied more than two point three million flights between thirty major U.S. airports and asked whether each flight would arrive at least fifteen minutes late.
+
+[PAUSE]
+
+To see what the additional information was worth, we kept the flights the same and changed what the models could see. A week before departure, they had the scheduled route, airline, and departure time. On the morning of departure, they also had recent weather observations from both airports. Two hours before the flight was scheduled to leave, they got updated weather and information about the incoming aircraft, with weather reports and flight events cut off at the prediction time.
+
+[PAUSE]
+
+We compared logistic regression, random forest, and gradient boosting with a simple benchmark based on how often flights on each route ran late at that hour. We trained the models on twenty twenty-four flights, held out entire weeks during validation, and evaluated all three on the same flights from twenty twenty-five. [BREATH] Stephen will show what changed as the models got more information.

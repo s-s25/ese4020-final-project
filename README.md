@@ -1,4 +1,9 @@
 # ese4020-final-project
+
+[Submitted final paper](paper.pdf) · [Four-minute project video](https://drive.google.com/file/d/1u7mR2jefwXossUEPkgKKUcgvYQGfBVpK/view) · [1080p MP4 and captions](video/)
+
+The PDF is the exact Canvas submission. The repository is now public. The corrected 2025 reanalysis uses the original model settings and training-only turn-time imputation. After rebuilding the corrected two-hour features and weather tables, run `python -m src.replay_two_hour_cv` to regenerate the 2024 two-hour out-of-fold predictions using the original settings and week groups. The paired estimates are in [results/compare_test.json](results/compare_test.json).
+
 @s-s25 @Danny | Repository for ESE 4020 final project.
 
 Question: how much do later information (week out -> morning of -> two hours out) and model

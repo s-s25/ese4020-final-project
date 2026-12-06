@@ -1,0 +1,129 @@
+[
+  {
+    "start": 0.0,
+    "shot": "takeoff",
+    "media": "media/montreal.mp4",
+    "offset": 25.4,
+    "style": "intro"
+  },
+  {
+    "start": 7.6,
+    "shot": "terminal",
+    "media": "media/3736783.mp4",
+    "offset": 2.0
+  },
+  {
+    "start": 12.65,
+    "shot": "connection"
+  },
+  {
+    "start": 18.65,
+    "shot": "ramp",
+    "media": "media/19959328.mp4",
+    "offset": 2.0
+  },
+  {
+    "start": 27.55,
+    "shot": "research",
+    "media": "media/3723438.mp4",
+    "offset": 0.7,
+    "style": "question"
+  },
+  {
+    "start": 40.85,
+    "shot": "network"
+  },
+  {
+    "start": 47.0,
+    "shot": "target"
+  },
+  {
+    "start": 56.1,
+    "shot": "week"
+  },
+  {
+    "start": 68.25,
+    "shot": "day"
+  },
+  {
+    "start": 75.9,
+    "shot": "hours"
+  },
+  {
+    "start": 83.55,
+    "shot": "cutoff",
+    "media": "media/19959328.mp4",
+    "offset": 8.0,
+    "style": "cutoff"
+  },
+  {
+    "start": 90.5,
+    "shot": "models"
+  },
+  {
+    "start": 104.4,
+    "shot": "validation"
+  },
+  {
+    "start": 116.85,
+    "shot": "handoff",
+    "media": "media/3736783.mp4",
+    "offset": 9.0,
+    "style": "handoff"
+  },
+  {
+    "start": 123.5,
+    "shot": "auc"
+  },
+  {
+    "start": 140.7,
+    "shot": "ranking"
+  },
+  {
+    "start": 146.78,
+    "shot": "baseline"
+  },
+  {
+    "start": 159.1,
+    "shot": "gap"
+  },
+  {
+    "start": 170.05,
+    "shot": "interval"
+  },
+  {
+    "start": 182.2,
+    "shot": "calendar"
+  },
+  {
+    "start": 188.9,
+    "shot": "interval",
+    "offset_time": 3.0
+  },
+  {
+    "start": 193.6,
+    "shot": "limits"
+  },
+  {
+    "start": 205.45,
+    "shot": "matched"
+  },
+  {
+    "start": 213.55,
+    "shot": "weather-window",
+    "media": "media/27541008.mp4",
+    "offset": 2.0,
+    "style": "weatherpanel"
+  },
+  {
+    "start": 222.35,
+    "shot": "takeaway"
+  },
+  {
+    "start": 231.65,
+    "shot": "climb",
+    "media": "media/cloudy.mp4",
+    "offset": 0.7,
+    "style": "credits_end"
+  }
+]

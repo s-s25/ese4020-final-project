@@ -1,9 +1,7 @@
 {
  "test_year": 2025,
- "commit": "578c82ee4b4acd30523943798c7541e49ac16380",
- "tags_at_commit": [
-  "frozen-before-2025"
- ],
+ "commit": "37fbb39a7c004afbbc59984d203b90a1135443d9",
+ "tags_at_commit": [],
  "n_rows": 2319320,
  "n_days": 365,
  "n_weeks": 53,
@@ -23,5 +21,5 @@
   "p_floor_route_hour",
   "p_floor_ontime"
  ],
- "wall_seconds": 52.4447078704834
+ "wall_seconds": 44.18141794204712
 }

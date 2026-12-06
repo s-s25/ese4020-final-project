@@ -1,0 +1,9 @@
+STEPHEN SCHMIDT | RECORDING SCRIPT | APPROX. 2 MINUTES
+
+The biggest jump came in the last step. Watch the green line for gradient boosting. Its A-U-C went from point six five six a week out, to point six eight four in the morning, to point seven eight seven two hours out. A higher A-U-C means delayed flights tend to move higher up the model’s ranking. At a week out, logistic regression was only slightly ahead of the route-and-hour benchmark, and that gap’s uncertainty interval included zero.
+
+Now watch what happens to boosting’s lead over logistic regression. It starts at point zero one three and ends at point zero four nine. That’s an increase of point zero three six A-U-C. Our ninety-five percent interval was point zero three four to point zero three nine. We resampled whole days because flights share things like storms and traffic. Resampling whole weeks gave a similar answer.
+
+There’s a catch with the two-hour result. The records tell us which aircraft actually flew the route, so a last-minute swap may give the historical model information it wouldn’t have had live. The pattern held when we looked only at flights with a matched inbound leg, though that check can’t tell us when the assignment was made. We also refreshed the weather at the same cutoff, so the final jump captures both changes together.
+
+That’s the trade-off from the opening. The schedule gives you an early signal. Closer to departure, the extra information improves the ranking, and the more flexible model pulls further ahead. You get a better warning, with less time to use it.

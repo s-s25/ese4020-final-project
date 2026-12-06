@@ -1,0 +1,301 @@
+1
+00:00:02,018 --> 00:00:04,769
+[Daniel] Imagine you are booked on a
+flight a week from now,
+
+2
+00:00:04,809 --> 00:00:07,606
+and you're wondering whether you've left
+yourself
+
+3
+00:00:07,646 --> 00:00:09,733
+enough time to make your connection.
+
+4
+00:00:10,437 --> 00:00:13,291
+This far out, you still have time to
+switch flights,
+
+5
+00:00:13,530 --> 00:00:16,444
+but a delay forecast has little more to
+go on
+
+6
+00:00:16,484 --> 00:00:17,826
+than the schedule itself.
+
+7
+00:00:18,832 --> 00:00:20,908
+On the day of departure, the weather
+
+8
+00:00:20,948 --> 00:00:22,932
+and the status of your incoming aircraft
+
+9
+00:00:22,972 --> 00:00:25,431
+can tell you more about whether you'll be
+late,
+
+10
+00:00:25,693 --> 00:00:28,803
+though your options for changing plans
+start to narrow.
+
+11
+00:00:32,016 --> 00:00:33,720
+Stephen and I wanted to know how much
+
+12
+00:00:33,760 --> 00:00:37,069
+that extra information actually improves
+the forecast,
+
+13
+00:00:37,109 --> 00:00:40,545
+and whether a more flexible model might
+make better use of it.
+
+14
+00:00:41,341 --> 00:00:43,836
+We studied more than 2.3 million flights
+
+15
+00:00:43,876 --> 00:00:46,046
+between 30 major U.S. airports,
+
+16
+00:00:46,086 --> 00:00:50,940
+and asked whether each flight would arrive
+at least 15 minutes late.
+
+17
+00:00:55,066 --> 00:00:58,013
+To see what the additional information was
+worth,
+
+18
+00:00:58,136 --> 00:00:59,863
+we kept the flights the same
+
+19
+00:00:59,903 --> 00:01:01,851
+and changed what the model could see.
+
+20
+00:01:02,322 --> 00:01:05,711
+A week before departure, they had the
+scheduled route,
+
+21
+00:01:06,066 --> 00:01:07,851
+airline, and departure time.
+
+22
+00:01:08,415 --> 00:01:11,119
+On the morning of departure, they also had
+
+23
+00:01:11,159 --> 00:01:13,781
+recent weather observations from both
+airports.
+
+24
+00:01:16,376 --> 00:01:19,091
+Two hours before the flight was scheduled
+to leave,
+
+25
+00:01:19,422 --> 00:01:20,568
+they got updated weather
+
+26
+00:01:20,608 --> 00:01:23,196
+and information about the incoming
+aircraft,
+
+27
+00:01:23,236 --> 00:01:25,661
+with weather reports and flight events
+
+28
+00:01:25,701 --> 00:01:27,556
+cut off at the prediction time.
+
+29
+00:01:31,563 --> 00:01:35,848
+We compared logistic regression, random
+forest, and gradient boosting
+
+30
+00:01:35,888 --> 00:01:38,825
+with a simple benchmark based on how often
+
+31
+00:01:38,865 --> 00:01:42,510
+flights on each route ran late at that
+hour.
+
+32
+00:01:45,546 --> 00:01:48,540
+We trained the model on 2024 flights,
+
+33
+00:01:48,778 --> 00:01:51,586
+held out entire weeks during validation,
+
+34
+00:01:52,476 --> 00:01:56,400
+and evaluated all three on the same
+flights from 2025.
+
+35
+00:01:57,499 --> 00:01:58,994
+Stephen will show what changed
+
+36
+00:01:59,034 --> 00:02:01,470
+as the models got more information.
+
+37
+00:02:04,651 --> 00:02:06,787
+[Stephen] The biggest jump came in the
+last step.
+
+38
+00:02:06,827 --> 00:02:08,941
+Watch the green line for gradient
+boosting.
+
+39
+00:02:09,200 --> 00:02:12,611
+Its AUC went from 0.656 a week out,
+
+40
+00:02:12,651 --> 00:02:14,809
+to 0.684 in the morning,
+
+41
+00:02:14,849 --> 00:02:18,238
+to 0.787 two hours out.
+
+42
+00:02:21,627 --> 00:02:23,587
+A higher AUC means delayed flights
+
+43
+00:02:23,627 --> 00:02:26,357
+tend to move higher up the model's
+ranking.
+
+44
+00:02:26,858 --> 00:02:30,093
+At a week out, logistic regression was
+only slightly ahead
+
+45
+00:02:30,133 --> 00:02:31,719
+of the route-and-hour benchmark.
+
+46
+00:02:31,759 --> 00:02:35,961
+And that gap’s uncertainty interval
+included zero.
+
+47
+00:02:40,131 --> 00:02:44,575
+Now watch what happens to boosting’s lead
+over logistic regression.
+
+48
+00:02:44,901 --> 00:02:49,894
+It starts at 0.013 and ends at 0.049.
+
+49
+00:02:50,197 --> 00:02:53,630
+That's an increase of 0.036 AUC.
+
+50
+00:02:57,346 --> 00:03:02,164
+Our 95% interval was 0.034 to 0.039.
+
+51
+00:03:02,204 --> 00:03:04,471
+We resampled whole days,
+
+52
+00:03:04,511 --> 00:03:07,460
+because flights share things like storms
+and traffic.
+
+53
+00:03:08,072 --> 00:03:10,450
+Resampling whole weeks gave a similar
+answer.
+
+54
+00:03:14,106 --> 00:03:16,638
+There is a catch with the two-hour result.
+
+55
+00:03:17,007 --> 00:03:20,286
+The records tell us which aircraft
+actually flew the route,
+
+56
+00:03:20,348 --> 00:03:23,165
+so a last-minute swap may give the
+historical model
+
+57
+00:03:23,205 --> 00:03:25,253
+information it wouldn't have had.
+
+58
+00:03:25,513 --> 00:03:28,528
+The pattern held when we looked only at
+flights
+
+59
+00:03:28,568 --> 00:03:30,264
+with a matched inbound leg,
+
+60
+00:03:30,414 --> 00:03:33,385
+though the check can't tell us when the
+assignment was made.
+
+61
+00:03:33,578 --> 00:03:36,198
+We also refreshed the weather at the same
+cut off,
+
+62
+00:03:36,282 --> 00:03:39,319
+so the final jump captures both changes
+together.
+
+63
+00:03:42,876 --> 00:03:45,056
+That's the trade-off from the opening.
+
+64
+00:03:45,294 --> 00:03:47,583
+The schedule gives you an early signal.
+
+65
+00:03:47,623 --> 00:03:50,968
+Closer to departure, the extra information
+improves the ranking,
+
+66
+00:03:51,382 --> 00:03:54,199
+and the more flexible model pulls further
+ahead.
+
+67
+00:03:54,568 --> 00:03:57,386
+You get a better warning, with less time
+to use it.
